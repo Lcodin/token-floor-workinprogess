@@ -1,0 +1,28 @@
+{
+  "classification": "ASSUMED",
+  "model": "original DeepSeek-V3, deepseek-chat direct API",
+  "period": [
+    "2023-01-01",
+    "2026-12-02"
+  ],
+  "first_week_end": "2024-12-29",
+  "last_week_end": "2025-03-23",
+  "input_tokens": 1024,
+  "output_tokens": 128,
+  "other_mix_inputs": [
+    128,
+    4096
+  ],
+  "gross_margins": [
+    0,
+    0.2,
+    0.5
+  ],
+  "scale_factors": [
+    0.8,
+    1,
+    1.2
+  ],
+  "log_tolerance": 1e-8,
+  "minimum_training_dates": 4
+}
