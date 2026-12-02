@@ -1,0 +1,1 @@
+Read AGENTS.md and reports/M1_independent_review.md. Resolve only verified M0/M1 findings; explain disagreements with evidence. Do not relax gate criteria, invent missing data, or proceed to M2. Update DECISIONS.md and DATA_GAPS.md, rerun tests and regenerate reports/M1_decomposition.md. Stop with gate status and remaining blockers. If independent review is missing, stop.
