@@ -1,0 +1,29 @@
+source,date,date_role,provider,model_or_tier,service,event,context,input,output,cache_read,write_5m,write_1h,combined
+openai23,2023-06-13,announcement,OpenAI,gpt-3.5-turbo,standard,regular tariff reduction,4K,1.5,2,,,,
+openai23,2023-06-13,announcement,OpenAI,gpt-3.5-turbo-16k,standard,launch announcement,16K,3,4,,,,
+together_aug,2023-08-11,announcement,Together AI,Llama 2 7B,standard,regular tariff schedule,out-of-box,,,,,,0.2
+together_aug,2023-08-11,announcement,Together AI,Llama 2 13B,standard,regular tariff schedule,out-of-box,,,,,,0.4
+together_aug,2023-08-11,announcement,Together AI,Llama 2 70B,standard,regular tariff schedule,out-of-box,,,,,,3
+together_nov,2023-11-13,announcement,Together AI,Llama 2 7B,standard,regular tariff schedule,out-of-box,,,,,,0.2
+together_nov,2023-11-13,announcement,Together AI,Llama 2 13B,standard,regular tariff schedule,out-of-box,,,,,,0.225
+together_nov,2023-11-13,announcement,Together AI,Llama 2 70B,standard,regular tariff schedule,out-of-box,,,,,,0.9
+anthropic,2024-03-04,announcement,Anthropic,Claude 3 Opus,standard,family announcement,200K,15,75,,,,
+anthropic,2024-03-04,announcement,Anthropic,Claude 3 Sonnet,standard,family announcement,200K,3,15,,,,
+anthropic,2024-03-04,announcement,Anthropic,Claude 3 Haiku,standard,family announcement,200K,0.25,1.25,,,,
+fire_capture,2024-07-25,archive capture,Fireworks,Meta Llama 3.1 405B,standard,snapshot,serverless,3,3,,,,
+google,2024-08-12,effective,Google,Gemini 1.5 Flash,standard,regular tariff reduction,prompt <128K,0.075,0.3,,,,
+openai24,2024-10-01,effective,OpenAI,gpt-4o-2024-08-06,standard,cache tariff introduction,eligible repeated prefix,2.5,10,1.25,,,
+openai24,2024-10-01,effective,OpenAI,gpt-4o-mini-2024-07-18,standard,cache tariff introduction,eligible repeated prefix,0.15,0.6,0.075,,,
+tariff-capture,2025-01-03,archive capture,DeepSeek,original V3,standard,launch promotion,until Feb 8 16:00 UTC,0.14,0.28,0.014,,,
+post-20250209180613,2025-02-09,archive capture,DeepSeek,original V3,standard,post-promotion,direct API,0.27,1.1,0.07,,,
+post-20250226111135,2025-02-26,archive capture,DeepSeek,original V3,off-peak,time-of-day discount,16:30–00:30 UTC,0.135,0.55,0.035,,,
+sonnet,2025-09-29,announcement,Anthropic,Claude Sonnet 4.5,standard,launch,base tier,3,15,,,,
+anthropic26,2026-05-27,dated price sheet p2,Anthropic,Claude Sonnet 4.5,standard,snapshot,global <=200K,3,15,0.3,3.75,6,
+anthropic26,2026-05-27,dated price sheet p2,Anthropic,Claude Sonnet 4.5,batch,snapshot,global <=200K,1.5,7.5,0.15,1.875,3,
+ds_current,2026-12-02,retrieval snapshot,DeepSeek,DeepSeek-V4.1-Flash-1017,peak,time-of-day tariff,direct API,0.3,1.2,0.006,,,
+ds_current,2026-12-02,retrieval snapshot,DeepSeek,DeepSeek-V4.1-Flash-1017,off-peak,time-of-day tariff,direct API,0.15,0.6,0.003,,,
+ds_current,2026-12-02,retrieval snapshot,DeepSeek,DeepSeek-V4-Pro-0813,peak,time-of-day tariff,direct API,1.32,3.96,0.044,,,
+ds_current,2026-12-02,retrieval snapshot,DeepSeek,DeepSeek-V4-Pro-0813,off-peak,time-of-day tariff,direct API,0.66,1.98,0.022,,,
+fire_pricing,2026-12-02,retrieval snapshot,Fireworks,OpenAI GPT OSS 120B,standard,snapshot,serverless,0.15,0.6,0.015,,,
+flash8,2024-10-14,effective,Google,Gemini 1.5 Flash-8B,standard,paid billing starts,prompt <128K,0.0375,0.15,0.01,,,
+flash25,2025-06-17,announcement,Google,Gemini 2.5 Flash,standard,stable release tariff,thinking and non-thinking unified,0.30,2.50,,,,

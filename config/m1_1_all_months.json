@@ -1,0 +1,20 @@
+{
+  "br_2025-09": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250926191349/us-west-2/index.csv",
+  "br_2025-11": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251128182851/us-west-2/index.csv",
+  "br_2025-12": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-west-2/index.csv",
+  "br_2026-01": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260128220111/us-west-2/index.csv",
+  "br_2026-02": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/us-west-2/index.csv",
+  "br_2026-03": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260326230352/us-west-2/index.csv",
+  "br_2026-04": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260504235304/us-west-2/index.csv",
+  "br_2026-06": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260619225109/us-west-2/index.csv",
+  "br_2026-07": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260804165549/us-west-2/index.csv",
+  "sm_2025-09": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20250926230948/us-west-2/index.csv",
+  "sm_2025-11": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251203153000/us-west-2/index.csv",
+  "sm_2025-12": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251230180019/us-west-2/index.csv",
+  "sm_2026-01": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260129193507/us-west-2/index.csv",
+  "sm_2026-02": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260304011554/us-west-2/index.csv",
+  "sm_2026-03": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260325184007/us-west-2/index.csv",
+  "sm_2026-04": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260428162912/us-west-2/index.csv",
+  "sm_2026-06": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260630014256/us-west-2/index.csv",
+  "sm_2026-07": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260730231530/us-west-2/index.csv"
+}

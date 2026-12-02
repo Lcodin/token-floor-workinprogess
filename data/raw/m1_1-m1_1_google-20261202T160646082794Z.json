@@ -1,0 +1,35 @@
+[
+  {
+    "key": "flash8",
+    "url": "https://developers.googleblog.com/en/gemini-15-flash-8b-is-now-generally-available-for-use/",
+    "retrieved": "2026-12-02T16:06:44.675689+00:00",
+    "status": 200,
+    "sha256": "7a5df7e72e417ff9f948a10914f58d6bfebd25ddd84351de884ff37109e575b1",
+    "license": "unverified; local evidence only",
+    "final_url": "https://developers.googleblog.com/en/gemini-15-flash-8b-is-now-generally-available-for-use/",
+    "path": "data/raw/private/7a5df7e72e417ff9f948a10914f58d6bfebd25ddd84351de884ff37109e575b1",
+    "bytes": 38685
+  },
+  {
+    "key": "flash25",
+    "url": "https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/",
+    "retrieved": "2026-12-02T16:06:44.676249+00:00",
+    "status": 200,
+    "sha256": "2ef906855ea958f98bfde988ba81b649d3a883eb3b3f0253aaa5a48960a3bf34",
+    "license": "unverified; local evidence only",
+    "final_url": "https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/",
+    "path": "data/raw/private/2ef906855ea958f98bfde988ba81b649d3a883eb3b3f0253aaa5a48960a3bf34",
+    "bytes": 43316
+  },
+  {
+    "key": "aa_runs",
+    "url": "https://artificialanalysis.ai/methodology#performance-benchmarking",
+    "retrieved": "2026-12-02T16:06:44.676684+00:00",
+    "status": 200,
+    "sha256": "eb7b9119b021762de90c9769aeceb6bb11d9bd154989ada1002a79b0e72ad41f",
+    "license": "unverified; local evidence only",
+    "final_url": "https://artificialanalysis.ai/methodology#performance-benchmarking",
+    "path": "data/raw/private/eb7b9119b021762de90c9769aeceb6bb11d9bd154989ada1002a79b0e72ad41f",
+    "bytes": 327219
+  }
+]

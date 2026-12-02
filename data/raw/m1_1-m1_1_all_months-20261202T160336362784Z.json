@@ -1,0 +1,200 @@
+[
+  {
+    "key": "br_2025-09",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250926191349/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.044558+00:00",
+    "status": 200,
+    "sha256": "19627c4fb2dcdeb457aacb9ce2f457bd610c0d666b980c22a9774254ace0ebc9",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20250926191349/us-west-2/index.csv",
+    "path": "data/raw/private/19627c4fb2dcdeb457aacb9ce2f457bd610c0d666b980c22a9774254ace0ebc9",
+    "bytes": 115679
+  },
+  {
+    "key": "br_2025-11",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251128182851/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.045198+00:00",
+    "status": 200,
+    "sha256": "e1bcd40cc2ad5901af54346c16c69f9cc1891876af28ceda3ce6d52ca3849677",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251128182851/us-west-2/index.csv",
+    "path": "data/raw/private/e1bcd40cc2ad5901af54346c16c69f9cc1891876af28ceda3ce6d52ca3849677",
+    "bytes": 136874
+  },
+  {
+    "key": "br_2025-12",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.046203+00:00",
+    "status": 200,
+    "sha256": "327307303d69b9d973b448c15f1af382da501046c34391480271471d8a4add33",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251223190155/us-west-2/index.csv",
+    "path": "data/raw/private/327307303d69b9d973b448c15f1af382da501046c34391480271471d8a4add33",
+    "bytes": 257484
+  },
+  {
+    "key": "br_2026-01",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260128220111/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.046581+00:00",
+    "status": 200,
+    "sha256": "2a0029ddcfc5a8364a7d94ce19747f365a3ec3e2d6e95e4c1287c6a5b6521ae9",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260128220111/us-west-2/index.csv",
+    "path": "data/raw/private/2a0029ddcfc5a8364a7d94ce19747f365a3ec3e2d6e95e4c1287c6a5b6521ae9",
+    "bytes": 257484
+  },
+  {
+    "key": "br_2026-02",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.759133+00:00",
+    "status": 200,
+    "sha256": "ab23d06d6eccc67826320fc8fae315682264c733438f563abd8c6b9bad73597c",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260313162108/us-west-2/index.csv",
+    "path": "data/raw/private/ab23d06d6eccc67826320fc8fae315682264c733438f563abd8c6b9bad73597c",
+    "bytes": 399443
+  },
+  {
+    "key": "br_2026-03",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260326230352/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.781488+00:00",
+    "status": 200,
+    "sha256": "c0beabb5b44858239d86cd60e5603a749f20f00d9e53f0de29ed576458914e3e",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260326230352/us-west-2/index.csv",
+    "path": "data/raw/private/c0beabb5b44858239d86cd60e5603a749f20f00d9e53f0de29ed576458914e3e",
+    "bytes": 434260
+  },
+  {
+    "key": "br_2026-04",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260504235304/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.873115+00:00",
+    "status": 200,
+    "sha256": "519cb3696413965687c4f9c9e7790749311964c2b433675f83bd029150d37682",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260504235304/us-west-2/index.csv",
+    "path": "data/raw/private/519cb3696413965687c4f9c9e7790749311964c2b433675f83bd029150d37682",
+    "bytes": 434260
+  },
+  {
+    "key": "br_2026-06",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260619225109/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:32.916396+00:00",
+    "status": 200,
+    "sha256": "e9459eea49cd594b017afdeb717787b3218a49269df564ada01fc9b98542dfac",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260619225109/us-west-2/index.csv",
+    "path": "data/raw/private/e9459eea49cd594b017afdeb717787b3218a49269df564ada01fc9b98542dfac",
+    "bytes": 453823
+  },
+  {
+    "key": "br_2026-07",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260804165549/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:33.499660+00:00",
+    "status": 200,
+    "sha256": "201ebf8f9fc4a34c484f96a9b91536cd003fd854f5e34b7897c02e22cbb0bf02",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260804165549/us-west-2/index.csv",
+    "path": "data/raw/private/201ebf8f9fc4a34c484f96a9b91536cd003fd854f5e34b7897c02e22cbb0bf02",
+    "bytes": 454174
+  },
+  {
+    "key": "sm_2025-09",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20250926230948/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:33.562379+00:00",
+    "status": 200,
+    "sha256": "f79e885225d178da810018b6a8c4cdfd95da70683868ea19aea939c34a03d18f",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20250926230948/us-west-2/index.csv",
+    "path": "data/raw/private/f79e885225d178da810018b6a8c4cdfd95da70683868ea19aea939c34a03d18f",
+    "bytes": 1051860
+  },
+  {
+    "key": "sm_2025-11",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251203153000/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:33.649691+00:00",
+    "status": 200,
+    "sha256": "d6ed9976729dd88bbf2f2c28d4dadc23f7d2cf16da876f0eee8f88a2a14dee4c",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251203153000/us-west-2/index.csv",
+    "path": "data/raw/private/d6ed9976729dd88bbf2f2c28d4dadc23f7d2cf16da876f0eee8f88a2a14dee4c",
+    "bytes": 1186097
+  },
+  {
+    "key": "sm_2025-12",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251230180019/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:33.663241+00:00",
+    "status": 200,
+    "sha256": "364d07d95c3480722376d8dbf97ecdfab9c2bab0ef8e23f596244b95ae7e46bd",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251230180019/us-west-2/index.csv",
+    "path": "data/raw/private/364d07d95c3480722376d8dbf97ecdfab9c2bab0ef8e23f596244b95ae7e46bd",
+    "bytes": 1185582
+  },
+  {
+    "key": "sm_2026-01",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260129193507/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:34.450026+00:00",
+    "status": 200,
+    "sha256": "ff366c59721fbd1b1104bc4b86761c2be1ac805b5adaf31ef20783ba53b39b6f",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260129193507/us-west-2/index.csv",
+    "path": "data/raw/private/ff366c59721fbd1b1104bc4b86761c2be1ac805b5adaf31ef20783ba53b39b6f",
+    "bytes": 1189617
+  },
+  {
+    "key": "sm_2026-02",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260304011554/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:34.491552+00:00",
+    "status": 200,
+    "sha256": "a7c895b3416bb87c335e0cc667d6fd43b176e3e41e5f41e49eeb4b7e4af50a49",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260304011554/us-west-2/index.csv",
+    "path": "data/raw/private/a7c895b3416bb87c335e0cc667d6fd43b176e3e41e5f41e49eeb4b7e4af50a49",
+    "bytes": 1210489
+  },
+  {
+    "key": "sm_2026-03",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260325184007/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:34.545302+00:00",
+    "status": 200,
+    "sha256": "2170d6c3fc492ee5d3836b6e86082087c26be2ad5eb1d905e8c250eb0e077c99",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260325184007/us-west-2/index.csv",
+    "path": "data/raw/private/2170d6c3fc492ee5d3836b6e86082087c26be2ad5eb1d905e8c250eb0e077c99",
+    "bytes": 1255668
+  },
+  {
+    "key": "sm_2026-04",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260428162912/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:34.567055+00:00",
+    "status": 200,
+    "sha256": "0194ab2d5d6149f4156357a6609f6a297e74140396d206663fa7b312748f9aa9",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260428162912/us-west-2/index.csv",
+    "path": "data/raw/private/0194ab2d5d6149f4156357a6609f6a297e74140396d206663fa7b312748f9aa9",
+    "bytes": 1265826
+  },
+  {
+    "key": "sm_2026-06",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260630014256/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:35.310337+00:00",
+    "status": 200,
+    "sha256": "f054726f81740ccab75ec1a25279b284641de1672ffd7e4024f46dbe00ff7419",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260630014256/us-west-2/index.csv",
+    "path": "data/raw/private/f054726f81740ccab75ec1a25279b284641de1672ffd7e4024f46dbe00ff7419",
+    "bytes": 1284788
+  },
+  {
+    "key": "sm_2026-07",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260730231530/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:03:35.473710+00:00",
+    "status": 200,
+    "sha256": "08b08586d71132d57c604c53efba1eff68adbef4a7b9fe652ba2be15f46de9d4",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260730231530/us-west-2/index.csv",
+    "path": "data/raw/private/08b08586d71132d57c604c53efba1eff68adbef4a7b9fe652ba2be15f46de9d4",
+    "bytes": 1407360
+  }
+]
