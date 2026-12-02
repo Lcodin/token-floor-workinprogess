@@ -1,0 +1,7 @@
+{
+  "sm_oct": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251029172802/us-west-2/index.csv",
+  "sm_may": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260608204037/us-west-2/index.csv",
+  "bedrock_versions": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/index.json",
+  "p5_specs": "https://aws.amazon.com/ec2/instance-types/p5/",
+  "fire_oct": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20251001&to=20251031&output=json&filter=statuscode:200&collapse=digest"
+}

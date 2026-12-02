@@ -1,0 +1,7 @@
+{
+  "ix_gptoss": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gpt-oss-120b&isl=1024&osl=1024&view=calculator",
+  "ix_r1": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-R1-0528&isl=1024&osl=1024&view=calculator",
+  "ds_current": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "together_now": "https://www.together.ai/pricing",
+  "fire_llama23": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest"
+}

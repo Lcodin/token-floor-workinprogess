@@ -1,0 +1,46 @@
+[
+  {
+    "key": "ix_v4",
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-V4-Pro&isl=1024&osl=1024&view=calculator",
+    "retrieved": "2026-12-02T15:59:25.231009+00:00",
+    "status": 200,
+    "sha256": "76788d91e5b5c985a413127a2c2049a56528ebd7c5a28bb125bf60387642a905",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-V4-Pro&isl=1024&osl=1024&view=calculator",
+    "path": "data/raw/private/76788d91e5b5c985a413127a2c2049a56528ebd7c5a28bb125bf60387642a905",
+    "bytes": 1088708
+  },
+  {
+    "key": "poc_b200",
+    "url": "https://priceofcompute.com/api/v1/history/b200?format=csv",
+    "retrieved": "2026-12-02T15:59:25.231521+00:00",
+    "status": 200,
+    "sha256": "2687e83898837a3475046e440c08288d9c7e4d3aa25b03540df9a9f005f0ba63",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api/v1/history/b200?format=csv",
+    "path": "data/raw/private/2687e83898837a3475046e440c08288d9c7e4d3aa25b03540df9a9f005f0ba63",
+    "bytes": 7574
+  },
+  {
+    "key": "poc_b300",
+    "url": "https://priceofcompute.com/api/v1/history/b300?format=csv",
+    "retrieved": "2026-12-02T15:59:25.232188+00:00",
+    "status": 200,
+    "sha256": "e227e6df9868f4c7b9fa15061b0a0b3878924537a6c507d53b51fd4a9a130e12",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api/v1/history/b300?format=csv",
+    "path": "data/raw/private/e227e6df9868f4c7b9fa15061b0a0b3878924537a6c507d53b51fd4a9a130e12",
+    "bytes": 7455
+  },
+  {
+    "key": "poc_mi300",
+    "url": "https://priceofcompute.com/api/v1/history/mi300x?format=csv",
+    "retrieved": "2026-12-02T15:59:25.232607+00:00",
+    "status": 200,
+    "sha256": "895b1845bcbf02b8468d43fcfb7cd6c59f68873d7246520fc352168e51c82b5a",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api/v1/history/mi300x?format=csv",
+    "path": "data/raw/private/895b1845bcbf02b8468d43fcfb7cd6c59f68873d7246520fc352168e51c82b5a",
+    "bytes": 3048
+  }
+]

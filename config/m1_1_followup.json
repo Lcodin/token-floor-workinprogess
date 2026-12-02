@@ -1,0 +1,13 @@
+{
+  "hf_commit": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?until=2023-09-27T00:00:00Z&per_page=1",
+  "hf_dates": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?path=results/sagemaker.csv&per_page=10",
+  "ix_history": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct&isl=1024&osl=1024",
+  "ml_results": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents/closed/NVIDIA/results",
+  "run_capture": "https://web.archive.org/web/20230924195056id_/https://www.runpod.io/gpu-instance/pricing",
+  "fire_capture": "https://web.archive.org/web/20240725130017id_/https://fireworks.ai/pricing",
+  "ds_flash": "https://api-docs.deepseek.com/news/news260424/",
+  "hf_ledger_card": "https://huggingface.co/datasets/apipriceindex/llm-api-prices/raw/main/README.md",
+  "vast_docs": "https://docs.vast.ai/documentation/instances/pricing",
+  "price_compute_api": "https://priceofcompute.com/api",
+  "lambda_ml": "https://lambda.com/blog/lambda-mlperf-inference-v5.1"
+}

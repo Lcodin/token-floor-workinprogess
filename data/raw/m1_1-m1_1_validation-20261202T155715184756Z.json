@@ -1,0 +1,88 @@
+[
+  {
+    "key": "hf_2023",
+    "url": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/6c48cb1faab558fce6b32ef76ed702217a64f8d6",
+    "retrieved": "2026-12-02T15:57:13.920715+00:00",
+    "status": 200,
+    "sha256": "ff0a32d38fff11feb09786d02b81f2e9dc6396c8ec307962404a78912895f41c",
+    "license": "unverified; local evidence only",
+    "final_url": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/6c48cb1faab558fce6b32ef76ed702217a64f8d6",
+    "path": "data/raw/private/ff0a32d38fff11feb09786d02b81f2e9dc6396c8ec307962404a78912895f41c",
+    "bytes": 529455
+  },
+  {
+    "key": "poc_h200",
+    "url": "https://priceofcompute.com/api/v1/history/h200-sxm?format=csv",
+    "retrieved": "2026-12-02T15:57:13.921430+00:00",
+    "status": 200,
+    "sha256": "f1f38bc61bc86ae086ad5ac281b683e560f9fec226d266a20905644adfb7ccc7",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api/v1/history/h200-sxm?format=csv",
+    "path": "data/raw/private/f1f38bc61bc86ae086ad5ac281b683e560f9fec226d266a20905644adfb7ccc7",
+    "bytes": 7583
+  },
+  {
+    "key": "poc_h100",
+    "url": "https://priceofcompute.com/api/v1/history/h100-sxm?format=csv",
+    "retrieved": "2026-12-02T15:57:13.921988+00:00",
+    "status": 200,
+    "sha256": "72705721158428e43909e748002f5fa10b3d2ce316f87305d23e3900f836562d",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api/v1/history/h100-sxm?format=csv",
+    "path": "data/raw/private/72705721158428e43909e748002f5fa10b3d2ce316f87305d23e3900f836562d",
+    "bytes": 8113
+  },
+  {
+    "key": "ml_summary",
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+    "retrieved": "2026-12-02T15:57:13.922546+00:00",
+    "status": 200,
+    "sha256": "a3f75e33a2058509f4c7bdb32a0524960d8d484194a9dcf5e87609e766ba6e34",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+    "path": "data/raw/private/a3f75e33a2058509f4c7bdb32a0524960d8d484194a9dcf5e87609e766ba6e34",
+    "bytes": 2928
+  },
+  {
+    "key": "ml_system",
+    "url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/systems/DGX-H100_H100-SXM-80GBx8_TRT.json",
+    "retrieved": "2026-12-02T15:57:14.254423+00:00",
+    "status": 200,
+    "sha256": "690d327606574f9af723c3dc37b2d424016d0b6be31d1e40b4d94f75049b0a09",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/systems/DGX-H100_H100-SXM-80GBx8_TRT.json",
+    "path": "data/raw/private/690d327606574f9af723c3dc37b2d424016d0b6be31d1e40b4d94f75049b0a09",
+    "bytes": 2042
+  },
+  {
+    "key": "aws_east",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-east-1/index.csv",
+    "retrieved": "2026-12-02T15:57:14.263894+00:00",
+    "status": 200,
+    "sha256": "bee8fe6437dee0b6e28c57c558213634375348ba24396038fd305710079e5241",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-east-1/index.csv",
+    "path": "data/raw/private/bee8fe6437dee0b6e28c57c558213634375348ba24396038fd305710079e5241",
+    "bytes": 477300
+  },
+  {
+    "key": "repo_license",
+    "url": "https://raw.githubusercontent.com/philschmid/text-generation-inference-tests/6c48cb1faab558fce6b32ef76ed702217a64f8d6/LICENSE",
+    "retrieved": "2026-12-02T15:57:14.307971+00:00",
+    "status": 404,
+    "sha256": null,
+    "license": "unverified; local evidence only",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "key": "together_capture_idx",
+    "url": "https://web.archive.org/cdx/search/cdx?url=together.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:57:14.536492+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=together.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  }
+]

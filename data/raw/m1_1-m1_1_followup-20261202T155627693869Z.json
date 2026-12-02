@@ -1,0 +1,123 @@
+[
+  {
+    "key": "hf_commit",
+    "url": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?until=2023-09-27T00:00:00Z&per_page=1",
+    "retrieved": "2026-12-02T15:56:21.514051+00:00",
+    "status": 200,
+    "sha256": "00765e772b5c01035d8d4c80358a67d5953f2dfa1814253c46b2be730c8595cb",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?until=2023-09-27T00:00:00Z&per_page=1",
+    "path": "data/raw/private/00765e772b5c01035d8d4c80358a67d5953f2dfa1814253c46b2be730c8595cb",
+    "bytes": 3480
+  },
+  {
+    "key": "hf_dates",
+    "url": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?path=results/sagemaker.csv&per_page=10",
+    "retrieved": "2026-12-02T15:56:21.514834+00:00",
+    "status": 200,
+    "sha256": "bc19be1a60da43144f84c87bc8f2777e386cdc6c8cb4f7d725ff4fee682e344c",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api.github.com/repos/philschmid/text-generation-inference-tests/commits?path=results/sagemaker.csv&per_page=10",
+    "path": "data/raw/private/bc19be1a60da43144f84c87bc8f2777e386cdc6c8cb4f7d725ff4fee682e344c",
+    "bytes": 3466
+  },
+  {
+    "key": "ix_history",
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct&isl=1024&osl=1024",
+    "retrieved": "2026-12-02T15:56:21.515359+00:00",
+    "status": 200,
+    "sha256": "3165b130db8adb1a9ed6973f19c5965c975e5ba0f899850860d9ecd75025d0da",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=Llama-3.3-70B-Instruct&isl=1024&osl=1024",
+    "path": "data/raw/private/3165b130db8adb1a9ed6973f19c5965c975e5ba0f899850860d9ecd75025d0da",
+    "bytes": 7114908
+  },
+  {
+    "key": "ml_results",
+    "url": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents/closed/NVIDIA/results",
+    "retrieved": "2026-12-02T15:56:21.515813+00:00",
+    "status": 200,
+    "sha256": "cc55037bb6c92ac0ed9b109f496b6fc6b267ed05271ba818711cec4796f49e85",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents/closed/NVIDIA/results",
+    "path": "data/raw/private/cc55037bb6c92ac0ed9b109f496b6fc6b267ed05271ba818711cec4796f49e85",
+    "bytes": 10652
+  },
+  {
+    "key": "run_capture",
+    "url": "https://web.archive.org/web/20230924195056id_/https://www.runpod.io/gpu-instance/pricing",
+    "retrieved": "2026-12-02T15:56:21.957563+00:00",
+    "status": 200,
+    "sha256": "e50493bfe1c7be9d0a22025c62ff0b38300e1b43400a286b0c6ef4814b40c754",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20230924195056id_/https://www.runpod.io/gpu-instance/pricing",
+    "path": "data/raw/private/e50493bfe1c7be9d0a22025c62ff0b38300e1b43400a286b0c6ef4814b40c754",
+    "bytes": 128426
+  },
+  {
+    "key": "fire_capture",
+    "url": "https://web.archive.org/web/20240725130017id_/https://fireworks.ai/pricing",
+    "retrieved": "2026-12-02T15:56:22.048396+00:00",
+    "status": 200,
+    "sha256": "e8d8c50f06cf2d4351d8b08a7a2ee8cd98743e59b308c4f986a58c5fefe09e12",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20240725130017id_/https://fireworks.ai/pricing",
+    "path": "data/raw/private/e8d8c50f06cf2d4351d8b08a7a2ee8cd98743e59b308c4f986a58c5fefe09e12",
+    "bytes": 30689
+  },
+  {
+    "key": "ds_flash",
+    "url": "https://api-docs.deepseek.com/news/news260424/",
+    "retrieved": "2026-12-02T15:56:22.128326+00:00",
+    "status": 200,
+    "sha256": "592f12f91f5e8e0b46c09dfe4da32887bb9b656fc8ee71553bb56f843bdd1f9e",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api-docs.deepseek.com/news/news260424/",
+    "path": "data/raw/private/592f12f91f5e8e0b46c09dfe4da32887bb9b656fc8ee71553bb56f843bdd1f9e",
+    "bytes": 27279
+  },
+  {
+    "key": "hf_ledger_card",
+    "url": "https://huggingface.co/datasets/apipriceindex/llm-api-prices/raw/main/README.md",
+    "retrieved": "2026-12-02T15:56:22.305642+00:00",
+    "status": 200,
+    "sha256": "93ebadaf7396afc41e8fb6010467913ee75c94372d19c44a0acc7a4041665db7",
+    "license": "unverified; local evidence only",
+    "final_url": "https://huggingface.co/datasets/apipriceindex/llm-api-prices/raw/main/README.md",
+    "path": "data/raw/private/93ebadaf7396afc41e8fb6010467913ee75c94372d19c44a0acc7a4041665db7",
+    "bytes": 1741
+  },
+  {
+    "key": "vast_docs",
+    "url": "https://docs.vast.ai/documentation/instances/pricing",
+    "retrieved": "2026-12-02T15:56:22.467260+00:00",
+    "status": 200,
+    "sha256": "de6fd478c38d7dff90cb3bf824a741146481c4f4a51e28e56b700c3e9787a230",
+    "license": "unverified; local evidence only",
+    "final_url": "https://docs.vast.ai/guides/instances/pricing",
+    "path": "data/raw/private/de6fd478c38d7dff90cb3bf824a741146481c4f4a51e28e56b700c3e9787a230",
+    "bytes": 188409
+  },
+  {
+    "key": "price_compute_api",
+    "url": "https://priceofcompute.com/api",
+    "retrieved": "2026-12-02T15:56:23.215187+00:00",
+    "status": 200,
+    "sha256": "2b49bbf951b9b559e2b6a17cf80a11b0061a6ac94f7d356d29eb5802c9869358",
+    "license": "unverified; local evidence only",
+    "final_url": "https://priceofcompute.com/api",
+    "path": "data/raw/private/2b49bbf951b9b559e2b6a17cf80a11b0061a6ac94f7d356d29eb5802c9869358",
+    "bytes": 59670
+  },
+  {
+    "key": "lambda_ml",
+    "url": "https://lambda.com/blog/lambda-mlperf-inference-v5.1",
+    "retrieved": "2026-12-02T15:56:23.301299+00:00",
+    "status": 200,
+    "sha256": "60363ca30ff5cbc6000f39d581956ffbab9e4d6d2daa55ef681c66a6b0056b14",
+    "license": "unverified; local evidence only",
+    "final_url": "https://lambda.com/blog/lambda-mlperf-inference-v5.1",
+    "path": "data/raw/private/60363ca30ff5cbc6000f39d581956ffbab9e4d6d2daa55ef681c66a6b0056b14",
+    "bytes": 64935
+  }
+]

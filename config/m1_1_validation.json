@@ -1,0 +1,10 @@
+{
+  "hf_2023": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/6c48cb1faab558fce6b32ef76ed702217a64f8d6",
+  "poc_h200": "https://priceofcompute.com/api/v1/history/h200-sxm?format=csv",
+  "poc_h100": "https://priceofcompute.com/api/v1/history/h100-sxm?format=csv",
+  "ml_summary": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/results/DGX-H100_H100-SXM-80GBx8_TRT/llama2-70b-99/Server/performance/run_1/mlperf_log_summary.txt",
+  "ml_system": "https://raw.githubusercontent.com/mlcommons/inference_results_v4.1/main/closed/NVIDIA/systems/DGX-H100_H100-SXM-80GBx8_TRT.json",
+  "aws_east": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-east-1/index.csv",
+  "repo_license": "https://raw.githubusercontent.com/philschmid/text-generation-inference-tests/6c48cb1faab558fce6b32ef76ed702217a64f8d6/LICENSE",
+  "together_capture_idx": "https://web.archive.org/cdx/search/cdx?url=together.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest"
+}

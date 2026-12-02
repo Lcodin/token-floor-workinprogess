@@ -1,0 +1,15 @@
+{
+  "hf_zip": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/refs/heads/master",
+  "aws_aug": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230901172919/us-west-2/index.csv",
+  "aws_sep": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-west-2/index.csv",
+  "epoch_front": "https://epoch.ai/data/charts/llm-inference-price-trends/lowest_price_models_data.csv",
+  "epoch_other": "https://epoch.ai/data/charts/llm-inference-price-trends/other_models_data.csv",
+  "lambda_capture": "https://web.archive.org/web/20230909194011id_/https://lambdalabs.com/service/gpu-cloud",
+  "ml_index": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents",
+  "ix_docs": "https://inferencex.semianalysis.com/api",
+  "ix_about": "https://inferencex.semianalysis.com/about",
+  "fire_pricing": "https://fireworks.ai/pricing",
+  "fire_archive": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20240701&to=20240731&output=json&filter=statuscode:200&collapse=digest",
+  "aa_data": "https://artificialanalysis.ai/methodology#speed",
+  "runpod_archive": "https://web.archive.org/cdx/search/cdx?url=runpod.io/gpu-instance/pricing&from=20230801&to=20230930&output=json&filter=statuscode:200&collapse=digest"
+}

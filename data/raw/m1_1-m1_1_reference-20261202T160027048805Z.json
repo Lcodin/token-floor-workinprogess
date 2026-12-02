@@ -1,0 +1,57 @@
+[
+  {
+    "key": "sm_oct",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251029172802/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:00:25.860672+00:00",
+    "status": 200,
+    "sha256": "87a1ebac0159f1dd148f31a7ddbbe8947c1aeec3e370638307a3691723dcd57e",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20251029172802/us-west-2/index.csv",
+    "path": "data/raw/private/87a1ebac0159f1dd148f31a7ddbbe8947c1aeec3e370638307a3691723dcd57e",
+    "bytes": 1051863
+  },
+  {
+    "key": "sm_may",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260608204037/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:00:25.861104+00:00",
+    "status": 200,
+    "sha256": "9911f64fcab1b57e4d9f97284cf3db7521e1d4b40cd5037d8bf23a629d461088",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20260608204037/us-west-2/index.csv",
+    "path": "data/raw/private/9911f64fcab1b57e4d9f97284cf3db7521e1d4b40cd5037d8bf23a629d461088",
+    "bytes": 1263901
+  },
+  {
+    "key": "bedrock_versions",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/index.json",
+    "retrieved": "2026-12-02T16:00:25.861862+00:00",
+    "status": 200,
+    "sha256": "a3a030efb2465d0c1b5dc0a0dc1e6ae8d0af9f080931ffcd0ea36b56bec25e08",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/index.json",
+    "path": "data/raw/private/a3a030efb2465d0c1b5dc0a0dc1e6ae8d0af9f080931ffcd0ea36b56bec25e08",
+    "bytes": 9583
+  },
+  {
+    "key": "p5_specs",
+    "url": "https://aws.amazon.com/ec2/instance-types/p5/",
+    "retrieved": "2026-12-02T16:00:25.862214+00:00",
+    "status": 200,
+    "sha256": "4e55762c4223197ee75373b150b10acacf2554e69c09075ca929a35f6ffba2b1",
+    "license": "unverified; local evidence only",
+    "final_url": "https://aws.amazon.com/ec2/instance-types/p5/",
+    "path": "data/raw/private/4e55762c4223197ee75373b150b10acacf2554e69c09075ca929a35f6ffba2b1",
+    "bytes": 422133
+  },
+  {
+    "key": "fire_oct",
+    "url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20251001&to=20251031&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T16:00:26.229838+00:00",
+    "status": 200,
+    "sha256": "c876df862cab80ebc33df43bc5ebf2ff203ce5e10ba146b7cf9524be52c3e264",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20251001&to=20251031&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/c876df862cab80ebc33df43bc5ebf2ff203ce5e10ba146b7cf9524be52c3e264",
+    "bytes": 486
+  }
+]

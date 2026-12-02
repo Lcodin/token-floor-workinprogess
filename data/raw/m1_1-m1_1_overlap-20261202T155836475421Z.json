@@ -1,0 +1,57 @@
+[
+  {
+    "key": "ix_gptoss",
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gpt-oss-120b&isl=1024&osl=1024&view=calculator",
+    "retrieved": "2026-12-02T15:58:34.606999+00:00",
+    "status": 200,
+    "sha256": "5a32a5996e208b9d782c9160897e083c158e3821cbc604b9f5f0fb019c27b248",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gpt-oss-120b&isl=1024&osl=1024&view=calculator",
+    "path": "data/raw/private/5a32a5996e208b9d782c9160897e083c158e3821cbc604b9f5f0fb019c27b248",
+    "bytes": 9408491
+  },
+  {
+    "key": "ix_r1",
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-R1-0528&isl=1024&osl=1024&view=calculator",
+    "retrieved": "2026-12-02T15:58:34.607595+00:00",
+    "status": 200,
+    "sha256": "ba8381563eec3a88382ccf9ac0ab8f60e0866b515473626758d8bb5bcbbda930",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-R1-0528&isl=1024&osl=1024&view=calculator",
+    "path": "data/raw/private/ba8381563eec3a88382ccf9ac0ab8f60e0866b515473626758d8bb5bcbbda930",
+    "bytes": 8176328
+  },
+  {
+    "key": "ds_current",
+    "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "retrieved": "2026-12-02T15:58:34.608008+00:00",
+    "status": 200,
+    "sha256": "92048d20fbc5dd6be1f045cb3d09c706a8a60262f638cfe5f2688be0053ed157",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "path": "data/raw/private/92048d20fbc5dd6be1f045cb3d09c706a8a60262f638cfe5f2688be0053ed157",
+    "bytes": 29510
+  },
+  {
+    "key": "together_now",
+    "url": "https://www.together.ai/pricing",
+    "retrieved": "2026-12-02T15:58:34.608368+00:00",
+    "status": 200,
+    "sha256": "e79ef406f8523457fa2027e861f02960883571ba0957a665ce8ff896a97c00e7",
+    "license": "unverified; local evidence only",
+    "final_url": "https://www.together.ai/pricing",
+    "path": "data/raw/private/e79ef406f8523457fa2027e861f02960883571ba0957a665ce8ff896a97c00e7",
+    "bytes": 658783
+  },
+  {
+    "key": "fire_llama23",
+    "url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:58:34.891807+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20230901&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  }
+]

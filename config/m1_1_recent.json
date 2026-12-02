@@ -1,0 +1,6 @@
+{
+  "ix_v4": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=DeepSeek-V4-Pro&isl=1024&osl=1024&view=calculator",
+  "poc_b200": "https://priceofcompute.com/api/v1/history/b200?format=csv",
+  "poc_b300": "https://priceofcompute.com/api/v1/history/b300?format=csv",
+  "poc_mi300": "https://priceofcompute.com/api/v1/history/mi300x?format=csv"
+}

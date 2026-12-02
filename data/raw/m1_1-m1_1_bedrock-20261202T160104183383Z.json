@@ -1,0 +1,35 @@
+[
+  {
+    "key": "br_oct",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251030003751/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:01:02.089513+00:00",
+    "status": 200,
+    "sha256": "555205822c1b5970a5aa4d52796fcc8ebc7b674de47aea45301d9f3fd797b08a",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20251030003751/us-west-2/index.csv",
+    "path": "data/raw/private/555205822c1b5970a5aa4d52796fcc8ebc7b674de47aea45301d9f3fd797b08a",
+    "bytes": 116046
+  },
+  {
+    "key": "br_may",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260603142155/us-west-2/index.csv",
+    "retrieved": "2026-12-02T16:01:02.090193+00:00",
+    "status": 200,
+    "sha256": "d7b4ff79176534508768f5d8c75dbe40c20d0474de6e45bfcf33081887b778f0",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20260603142155/us-west-2/index.csv",
+    "path": "data/raw/private/d7b4ff79176534508768f5d8c75dbe40c20d0474de6e45bfcf33081887b778f0",
+    "bytes": 434260
+  },
+  {
+    "key": "fire_oct_capture",
+    "url": "https://web.archive.org/web/20251001200713id_/https://fireworks.ai/pricing",
+    "retrieved": "2026-12-02T16:01:02.090694+00:00",
+    "status": 200,
+    "sha256": "892471f38bb673ee22e316c0132198047cbb7d20dca8065169f9adbbf55d8b1d",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20251001200713id_/https://fireworks.ai/pricing",
+    "path": "data/raw/private/892471f38bb673ee22e316c0132198047cbb7d20dca8065169f9adbbf55d8b1d",
+    "bytes": 31296
+  }
+]

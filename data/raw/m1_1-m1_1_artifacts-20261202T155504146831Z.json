@@ -1,0 +1,145 @@
+[
+  {
+    "key": "hf_zip",
+    "url": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/refs/heads/master",
+    "retrieved": "2026-12-02T15:55:01.697333+00:00",
+    "status": 200,
+    "sha256": "65b70e719dd1697b23b7511b43947e8e211dc07dbdcce1b9df0c0328da9c68bc",
+    "license": "unverified; local evidence only",
+    "final_url": "https://codeload.github.com/philschmid/text-generation-inference-tests/zip/refs/heads/master",
+    "path": "data/raw/private/65b70e719dd1697b23b7511b43947e8e211dc07dbdcce1b9df0c0328da9c68bc",
+    "bytes": 528478
+  },
+  {
+    "key": "aws_aug",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230901172919/us-west-2/index.csv",
+    "retrieved": "2026-12-02T15:55:01.698195+00:00",
+    "status": 200,
+    "sha256": "2ff56af07f9ff90fcf5d26d998f4e9574383234d2da7a2b3b0ed1d781bea1cf1",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230901172919/us-west-2/index.csv",
+    "path": "data/raw/private/2ff56af07f9ff90fcf5d26d998f4e9574383234d2da7a2b3b0ed1d781bea1cf1",
+    "bytes": 437032
+  },
+  {
+    "key": "aws_sep",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-west-2/index.csv",
+    "retrieved": "2026-12-02T15:55:01.698586+00:00",
+    "status": 200,
+    "sha256": "108a7eea47d8f3cb0cb0df7994f70befd7a1e445d132c3307f1ea68d4a4bd2da",
+    "license": "unverified; local evidence only",
+    "final_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20230928162314/us-west-2/index.csv",
+    "path": "data/raw/private/108a7eea47d8f3cb0cb0df7994f70befd7a1e445d132c3307f1ea68d4a4bd2da",
+    "bytes": 439060
+  },
+  {
+    "key": "epoch_front",
+    "url": "https://epoch.ai/data/charts/llm-inference-price-trends/lowest_price_models_data.csv",
+    "retrieved": "2026-12-02T15:55:01.740091+00:00",
+    "status": 200,
+    "sha256": "cb4f44d88b39e147b23ac5ff632c8a7a443729487c13c7b76f1c92987708fbc4",
+    "license": "unverified; local evidence only",
+    "final_url": "https://epoch.ai/data/charts/llm-inference-price-trends/lowest_price_models_data.csv",
+    "path": "data/raw/private/cb4f44d88b39e147b23ac5ff632c8a7a443729487c13c7b76f1c92987708fbc4",
+    "bytes": 11563
+  },
+  {
+    "key": "epoch_other",
+    "url": "https://epoch.ai/data/charts/llm-inference-price-trends/other_models_data.csv",
+    "retrieved": "2026-12-02T15:55:02.003597+00:00",
+    "status": 200,
+    "sha256": "58a02792788ee513e1a3f43df51ddd308f4826ac47377767a59ac52d9f05e2ce",
+    "license": "unverified; local evidence only",
+    "final_url": "https://epoch.ai/data/charts/llm-inference-price-trends/other_models_data.csv",
+    "path": "data/raw/private/58a02792788ee513e1a3f43df51ddd308f4826ac47377767a59ac52d9f05e2ce",
+    "bytes": 26624
+  },
+  {
+    "key": "lambda_capture",
+    "url": "https://web.archive.org/web/20230909194011id_/https://lambdalabs.com/service/gpu-cloud",
+    "retrieved": "2026-12-02T15:55:02.090494+00:00",
+    "status": 200,
+    "sha256": "f6ad153c56027654fd423051eb5800eb113ede9dc3eeb3a07674d20ea57310ac",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20230909194011id_/https://lambdalabs.com/service/gpu-cloud",
+    "path": "data/raw/private/f6ad153c56027654fd423051eb5800eb113ede9dc3eeb3a07674d20ea57310ac",
+    "bytes": 15910
+  },
+  {
+    "key": "ml_index",
+    "url": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents",
+    "retrieved": "2026-12-02T15:55:02.465510+00:00",
+    "status": 200,
+    "sha256": "a76596c0fdb25273a926f139cb24c8198eabd0e1a8e39dbaa1e3064652a2a7e5",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api.github.com/repos/mlcommons/inference_results_v4.1/contents",
+    "path": "data/raw/private/a76596c0fdb25273a926f139cb24c8198eabd0e1a8e39dbaa1e3064652a2a7e5",
+    "bytes": 5980
+  },
+  {
+    "key": "ix_docs",
+    "url": "https://inferencex.semianalysis.com/api",
+    "retrieved": "2026-12-02T15:55:02.605676+00:00",
+    "status": 200,
+    "sha256": "2cc272e7da633fd951b50af42f4ff953be6568a1b3f90306d1683b87f0c54fb8",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/api",
+    "path": "data/raw/private/2cc272e7da633fd951b50af42f4ff953be6568a1b3f90306d1683b87f0c54fb8",
+    "bytes": 3357780
+  },
+  {
+    "key": "ix_about",
+    "url": "https://inferencex.semianalysis.com/about",
+    "retrieved": "2026-12-02T15:55:02.634709+00:00",
+    "status": 200,
+    "sha256": "a677cf24624852b4aef30efae32d1431cc3ed43a1d7d2368c993df63da91b006",
+    "license": "unverified; local evidence only",
+    "final_url": "https://inferencex.semianalysis.com/about",
+    "path": "data/raw/private/a677cf24624852b4aef30efae32d1431cc3ed43a1d7d2368c993df63da91b006",
+    "bytes": 190675
+  },
+  {
+    "key": "fire_pricing",
+    "url": "https://fireworks.ai/pricing",
+    "retrieved": "2026-12-02T15:55:02.811268+00:00",
+    "status": 200,
+    "sha256": "026af32ae19f49e45d3b4d373a054a36a1b4f5da1e3f7f476b4f9d2504e3c724",
+    "license": "unverified; local evidence only",
+    "final_url": "https://fireworks.ai/pricing",
+    "path": "data/raw/private/026af32ae19f49e45d3b4d373a054a36a1b4f5da1e3f7f476b4f9d2504e3c724",
+    "bytes": 574709
+  },
+  {
+    "key": "fire_archive",
+    "url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20240701&to=20240731&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:55:03.024579+00:00",
+    "status": 200,
+    "sha256": "6e8916ac0e3f459f01c95617fa443c3f1648fa79d7e8302a72f27b36d69ee8ae",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=fireworks.ai/pricing&from=20240701&to=20240731&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/6e8916ac0e3f459f01c95617fa443c3f1648fa79d7e8302a72f27b36d69ee8ae",
+    "bytes": 758
+  },
+  {
+    "key": "aa_data",
+    "url": "https://artificialanalysis.ai/methodology#speed",
+    "retrieved": "2026-12-02T15:55:03.096928+00:00",
+    "status": 200,
+    "sha256": "eb7b9119b021762de90c9769aeceb6bb11d9bd154989ada1002a79b0e72ad41f",
+    "license": "unverified; local evidence only",
+    "final_url": "https://artificialanalysis.ai/methodology#speed",
+    "path": "data/raw/private/eb7b9119b021762de90c9769aeceb6bb11d9bd154989ada1002a79b0e72ad41f",
+    "bytes": 327219
+  },
+  {
+    "key": "runpod_archive",
+    "url": "https://web.archive.org/cdx/search/cdx?url=runpod.io/gpu-instance/pricing&from=20230801&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:55:03.264195+00:00",
+    "status": 200,
+    "sha256": "9bd3bb4c66b7cecfbb418f89ee18307a495b464b21e90eab63152ef3c403a679",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=runpod.io/gpu-instance/pricing&from=20230801&to=20230930&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/9bd3bb4c66b7cecfbb418f89ee18307a495b464b21e90eab63152ef3c403a679",
+    "bytes": 718
+  }
+]
