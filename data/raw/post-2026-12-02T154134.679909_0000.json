@@ -1,0 +1,35 @@
+[
+  {
+    "key": "post-index",
+    "url": "https://web.archive.org/cdx/search/cdx?url=api-docs.deepseek.com/quick_start/pricing&from=20250209&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:41:27.055028+00:00",
+    "status": 200,
+    "sha256": "84dc3253414d86c74272a189670ef2e8d7935834ee578df93b7c714375af9605",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=api-docs.deepseek.com/quick_start/pricing&from=20250209&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/84dc3253414d86c74272a189670ef2e8d7935834ee578df93b7c714375af9605",
+    "bytes": 609
+  },
+  {
+    "key": "post-20250209180613",
+    "url": "https://web.archive.org/web/20250209180613id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "retrieved": "2026-12-02T15:41:27.909454+00:00",
+    "status": 200,
+    "sha256": "c2ba657357ca0f7c73fd8d85c3be1d24d914f723f87eecc4a986745b78e3928e",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20250209180613id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "path": "data/raw/private/c2ba657357ca0f7c73fd8d85c3be1d24d914f723f87eecc4a986745b78e3928e",
+    "bytes": 23916
+  },
+  {
+    "key": "post-20250226111135",
+    "url": "https://web.archive.org/web/20250226111135id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "retrieved": "2026-12-02T15:41:31.432304+00:00",
+    "status": 200,
+    "sha256": "958cdbe6f26da35d483644593c66907ef80fcfae62e85788bddab1459cd388ee",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20250226111135id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "path": "data/raw/private/958cdbe6f26da35d483644593c66907ef80fcfae62e85788bddab1459cd388ee",
+    "bytes": 23482
+  }
+]

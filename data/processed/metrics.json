@@ -1,0 +1,12 @@
+{
+  "n": 13,
+  "complete": 0,
+  "reconciled_pairs": 0,
+  "max_abs_error": null,
+  "delta_log_price": 0.8452549587574034,
+  "forecast_count": 9,
+  "log_MAE": {
+    "persistence": 0.09391721763971154,
+    "trend": 0.22633642883128768
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "asof": "2024-12-29",
+    "sha": "406b7f43a8ba9312b2831fca4aeddcced54f3009",
+    "committed": "2024-12-29T01:08:43Z",
+    "metadata_sha256": "fc2dc4d447a037e45c6980e57c2e52c963bba565293c9bab6adf9d965bd6200c"
+  },
+  {
+    "asof": "2025-01-05",
+    "sha": "f7931b659b640bb683f268287f2b3b62c2cba939",
+    "committed": "2025-01-05T06:44:24Z",
+    "metadata_sha256": "788f221b025a45a93f438ca23b286811177a402db202e00aa47d2c4890b7da9b"
+  },
+  {
+    "asof": "2025-01-12",
+    "sha": "3193cb3912c81c49ecb4b27c94c70b338deb1777",
+    "committed": "2025-01-09T03:06:04Z",
+    "metadata_sha256": "a4cb3a96dbf56414611a757f4b05c47d778af98f01ccb5d3bde3e1f5603ec83a"
+  },
+  {
+    "asof": "2025-01-19",
+    "sha": "d6e85f793620e2d506a404fcb09ae3feb18e91b8",
+    "committed": "2025-01-19T23:00:54Z",
+    "metadata_sha256": "8be9284461b57c02d42ac3e142b08e3fe01a68a1a7fc7be6686b5b7b8f6e7757"
+  },
+  {
+    "asof": "2025-01-26",
+    "sha": "1ab10d8f7239021176a4fe864eb907858f16be81",
+    "committed": "2025-01-25T05:29:37Z",
+    "metadata_sha256": "910282f51a36519c9ece4d906a34c780657ca2c2e2152752818e0a387be3d040"
+  },
+  {
+    "asof": "2025-02-02",
+    "sha": "08e40352e9affddd08fc558c05ac765968d5e265",
+    "committed": "2025-02-01T19:28:21Z",
+    "metadata_sha256": "ec09dd271ecea6792912ac84c0e27f0315acbdce09e7c7c997a0d3b7adaaa811"
+  },
+  {
+    "asof": "2025-02-09",
+    "sha": "80b13007f62c2584de4e48f6012cd7e11ced0ea2",
+    "committed": "2025-02-08T17:20:30Z",
+    "metadata_sha256": "230150c25c50adcbc96340d71bebfc072c94a4a9b1ba2ea59a95d69140ab81a6"
+  },
+  {
+    "asof": "2025-02-16",
+    "sha": "125f6fff675d66a04d37b89c2dec9ddf5528edaf",
+    "committed": "2025-02-14T22:15:25Z",
+    "metadata_sha256": "3b9fb8402812daa5f28896a9ed7d8900dbdd6c83b80a033a48be377278dd1648"
+  },
+  {
+    "asof": "2025-02-23",
+    "sha": "251467a52516ed908ae579077f484b4dbbdf01e6",
+    "committed": "2025-02-21T05:23:54Z",
+    "metadata_sha256": "78359f353b728e5277fac398e3550cc63840c742d5330c8a871c07d139fdba6c"
+  },
+  {
+    "asof": "2025-03-02",
+    "sha": "f63cf0030679fe1a43d03fb196e815a0f28dae92",
+    "committed": "2025-03-02T16:14:05Z",
+    "metadata_sha256": "8dec0aab994cc98d97aff1b690cd8b4574a118201aa161f632957f9dcb5a5b0e"
+  },
+  {
+    "asof": "2025-03-09",
+    "sha": "b6eee013819448a7c0d58c49ee909654f16396ce",
+    "committed": "2025-03-09T01:38:24Z",
+    "metadata_sha256": "c4445c35ff3bd498db7c99ddcda3c9aff22165e9cedb004976c767d2bdd5c6fe"
+  },
+  {
+    "asof": "2025-03-16",
+    "sha": "f9a5109203f4c9cd10cfd674d9ddb229a1637447",
+    "committed": "2025-03-13T23:37:22Z",
+    "metadata_sha256": "bad6098d873daa2b82f4029864d47d5e32652d076ff8de864ce2b1cc62ac7249"
+  },
+  {
+    "asof": "2025-03-23",
+    "sha": "9fea7cec0066f9d348af30dfdd98f2248a5e41c6",
+    "committed": "2025-03-23T04:50:21Z",
+    "metadata_sha256": "08f848e4e65e5d2b9e546dc7e9f9276c7510075d693dbf458771cf53a0f3689b"
+  }
+]
