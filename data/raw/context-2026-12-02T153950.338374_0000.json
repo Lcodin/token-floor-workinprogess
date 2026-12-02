@@ -1,0 +1,46 @@
+[
+  {
+    "key": "production",
+    "url": "https://raw.githubusercontent.com/deepseek-ai/open-infra-index/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md",
+    "retrieved": "2026-12-02T15:39:35.683521+00:00",
+    "status": 200,
+    "sha256": "3b145f129d4a00947eadf64f4157770ab557996a243db28185f54ff8b58b0205",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/deepseek-ai/open-infra-index/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md",
+    "path": "data/raw/private/3b145f129d4a00947eadf64f4157770ab557996a243db28185f54ff8b58b0205",
+    "bytes": 7453
+  },
+  {
+    "key": "tariff-archive",
+    "url": "https://web.archive.org/cdx/search/cdx?url=api-docs.deepseek.com/quick_start/pricing&from=20250101&to=20250131&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:39:35.684210+00:00",
+    "status": 200,
+    "sha256": "284b09f7f021542c55e34a19109ade86f800f9beeb3eefafbaecd4511521606d",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=api-docs.deepseek.com/quick_start/pricing&from=20250101&to=20250131&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/284b09f7f021542c55e34a19109ade86f800f9beeb3eefafbaecd4511521606d",
+    "bytes": 1317
+  },
+  {
+    "key": "rental-archive",
+    "url": "https://web.archive.org/cdx/search/cdx?url=datacrunch.io/pricing*&from=20241226&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:39:35.684730+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=datacrunch.io/pricing*&from=20241226&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  {
+    "key": "tariff-capture",
+    "url": "https://web.archive.org/web/20250103234807id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "retrieved": "2026-12-02T15:39:48.892754+00:00",
+    "status": 200,
+    "sha256": "270403699c281b03198039fe27373e41adc23b3662b6eb19190b7f10cdafc9dd",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/web/20250103234807id_/https://api-docs.deepseek.com/quick_start/pricing",
+    "path": "data/raw/private/270403699c281b03198039fe27373e41adc23b3662b6eb19190b7f10cdafc9dd",
+    "bytes": 22960
+  }
+]

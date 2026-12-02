@@ -1,0 +1,110 @@
+[
+  {
+    "key": "bench-files",
+    "url": "https://api.github.com/repos/sgl-project/sglang/pulls/2738/files",
+    "retrieved": "2026-12-02T15:38:15.670545+00:00",
+    "status": 200,
+    "sha256": "fda8c22191f44fedcb80c705167a9b337c3c5a9cf55fb0e9a3d1ebc0e731e88c",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api.github.com/repos/sgl-project/sglang/pulls/2738/files",
+    "path": "data/raw/private/fda8c22191f44fedcb80c705167a9b337c3c5a9cf55fb0e9a3d1ebc0e731e88c",
+    "bytes": 27339
+  },
+  {
+    "key": "bench-logs",
+    "url": "https://api.github.com/repos/datacrunch-research/h200-benchmarks/git/trees/700675be3e55a62925f9c1a80f0b68ecf724ec13?recursive=1",
+    "retrieved": "2026-12-02T15:38:15.671377+00:00",
+    "status": 404,
+    "sha256": null,
+    "license": "unverified; local evidence only",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "key": "changelog",
+    "url": "https://api-docs.deepseek.com/updates/",
+    "retrieved": "2026-12-02T15:38:15.671878+00:00",
+    "status": 200,
+    "sha256": "f77ac5b7416db948e1d7ec5eebfa8460528d1d8b0794eef8bc59c7aa6bd0a466",
+    "license": "unverified; local evidence only",
+    "final_url": "https://api-docs.deepseek.com/updates/",
+    "path": "data/raw/private/f77ac5b7416db948e1d7ec5eebfa8460528d1d8b0794eef8bc59c7aa6bd0a466",
+    "bytes": 57661
+  },
+  {
+    "key": "v2",
+    "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V2/main/README.md",
+    "retrieved": "2026-12-02T15:38:15.948564+00:00",
+    "status": 200,
+    "sha256": "03d59c7d02d2d19af8a83f588c2eebaed20b7014179cc0e9370d078f2d702ad4",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V2/main/README.md",
+    "path": "data/raw/private/03d59c7d02d2d19af8a83f588c2eebaed20b7014179cc0e9370d078f2d702ad4",
+    "bytes": 20391
+  },
+  {
+    "key": "archive",
+    "url": "https://web.archive.org/cdx/search/cdx?url=datacrunch.io/pricing&from=20241226&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "retrieved": "2026-12-02T15:38:16.106741+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "license": "unverified; local evidence only",
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=datacrunch.io/pricing&from=20241226&to=20250323&output=json&filter=statuscode:200&collapse=digest",
+    "path": "data/raw/private/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  {
+    "key": "verda-deploy",
+    "url": "https://verda.com/blog/verda-formerly-datacrunch-deploys-first-h200-gpus-in-europe",
+    "retrieved": "2026-12-02T15:38:16.253983+00:00",
+    "status": 200,
+    "sha256": "66207bfc84dbf24d9afc13f4f491300204f13afd087ca87bd713866b88dd56f5",
+    "license": "unverified; local evidence only",
+    "final_url": "https://verda.com/blog/verda-formerly-datacrunch-deploys-first-h200-gpus-in-europe",
+    "path": "data/raw/private/66207bfc84dbf24d9afc13f4f491300204f13afd087ca87bd713866b88dd56f5",
+    "bytes": 342091
+  },
+  {
+    "key": "benchmark-file-README.md",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_dsv3%2FREADME.md",
+    "retrieved": "2026-12-02T15:38:17.009301+00:00",
+    "status": 200,
+    "sha256": "b27d1b8146db029811d4eac6b26fafa5b6c7875cfe84dac526fc7f70c00e3f9a",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_dsv3%2FREADME.md",
+    "path": "data/raw/private/b27d1b8146db029811d4eac6b26fafa5b6c7875cfe84dac526fc7f70c00e3f9a",
+    "bytes": 10323
+  },
+  {
+    "key": "benchmark-file-deepseek_v3.sh",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_dsv3%2Fdeepseek_v3.sh",
+    "retrieved": "2026-12-02T15:38:17.462608+00:00",
+    "status": 200,
+    "sha256": "dbe1ed0e769bce11e3f81c12c206701a24be37348deb8030d0782ec8ef97b851",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_dsv3%2Fdeepseek_v3.sh",
+    "path": "data/raw/private/dbe1ed0e769bce11e3f81c12c206701a24be37348deb8030d0782ec8ef97b851",
+    "bytes": 3040
+  },
+  {
+    "key": "benchmark-file-README.md",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_v0.4.1.post4%2FREADME.md",
+    "retrieved": "2026-12-02T15:38:17.898155+00:00",
+    "status": 200,
+    "sha256": "c053897deba26fb1fbca63aa01c49111e6f73733707017f6102e1eccaff619c0",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_v0.4.1.post4%2FREADME.md",
+    "path": "data/raw/private/c053897deba26fb1fbca63aa01c49111e6f73733707017f6102e1eccaff619c0",
+    "bytes": 7188
+  },
+  {
+    "key": "benchmark-file-deepseek_v3.sh",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_v0.4.1.post4%2Fdeepseek_v3.sh",
+    "retrieved": "2026-12-02T15:38:18.333986+00:00",
+    "status": 200,
+    "sha256": "7bad4d61e9fd19aec3057840233ad20682d9e96df9e9ddc50952444c35f10a27",
+    "license": "unverified; local evidence only",
+    "final_url": "https://raw.githubusercontent.com/sgl-project/sglang/c62b0bf12a789baed7f02145987316a2c3f4308d/benchmark%2Fbenchmark_v0.4.1.post4%2Fdeepseek_v3.sh",
+    "path": "data/raw/private/7bad4d61e9fd19aec3057840233ad20682d9e96df9e9ddc50952444c35f10a27",
+    "bytes": 3120
+  }
+]
