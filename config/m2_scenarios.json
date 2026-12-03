@@ -1,5 +1,11 @@
 {
   "Base case": {},
+  "GPU rental discount 10%": {
+    "rental_discount": 0.1
+  },
+  "GPU rental discount 75%": {
+    "rental_discount": 0.75
+  },
   "GPU tariff shock": {
     "gpu_tariff": 0.25,
     "rental_pass": 0.4

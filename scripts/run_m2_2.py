@@ -21,7 +21,7 @@ NEVER="never (infeasible in 2036-12)"
 REGIME_FEE_NOTE=("Regime fee columns describe the assumed regimes, not cost feasibility. Under the default reference_cost "
                  "(EUR 5) and pass_through (0.5) the competitive pass-through fee cannot fall below "
                  "20 - 0.5*5*workload baskets = EUR 15 (EUR 5 and EUR 10 are unreachable by construction). At 2026-01 "
-                 "under Rental pass-through gives EUR 18.16 while the observed flagship tier is flat at EUR 20.")
+                 "under Rental pass-through gives EUR 18.16 against the assumed EUR 20 anchor (the observed flagship series is in USD).")
 BASIS_NOTE_TEMPLATE=("Rental = on-demand list price 7.912 USD/GPU-h (provenance: on-demand list price; embeds lessor financing, "
             "utilisation risk and margin; energy_shock has no effect under Rental). Owned = amortized purchase plus facility "
             "and electricity at capital_rate 0 unless stated. Demand surge changes only market fields, so in consumer outputs "
@@ -92,7 +92,13 @@ def main(out=ROOT/"data/processed/m2_2"):
              "workload":{"human_sessions":ca.human_sessions,"agent_jobs":ca.agent_jobs,
                          "baskets_per_session":ca.baskets_per_session,"baskets_per_job":ca.baskets_per_job,
                          "workload_rebound":ca.workload_rebound},
-             "thresholds_eur":list(THRESHOLD_FEES),"results":{}}
+             "thresholds_eur":list(THRESHOLD_FEES),"results":{},
+             "rental_discount_workload_check":{
+                 "note":"ASSUMED workload_rebound 0.5. Work per subscriber scales with the square root of the "
+                        "serving-speed multiplier. A rental discount alone does not increase work. Compare with "
+                        "the same basis, efficiency and scenario in results (default workload_rebound 0).",
+                 "workload_rebound":0.5,"cost_feasible":{}}}
+    rebound_ca=replace(ca,workload_rebound=summary["rental_discount_workload_check"]["workload_rebound"])
     with (out/"paths.csv").open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=FIELDS,lineterminator="\n")
         w.writeheader()
@@ -114,6 +120,12 @@ def main(out=ROOT/"data/processed/m2_2"):
                         "cost_feasible":{f"EUR {int(k)}":describe(v) for k,v in first["cost_feasible"].items()},
                         "regime_fee_and_feasible":{r:{f"EUR {int(k)}":describe(v) for k,v in d.items()}
                                                    for r,d in first["regime_fee"].items()}}
+                    if not events or any("rental_discount" in event.severity for event in events):
+                        rebound_records=run(ScenarioSpec(eff,events),profile,cfg,rebound_ca,regimes=("Sticky pricing",))
+                        limits=first_month_thresholds(rebound_records,rebound_ca)["cost_feasible"]
+                        check=summary["rental_discount_workload_check"]["cost_feasible"]
+                        check.setdefault(basis,{}).setdefault(eff_name,{})[name]={
+                            f"EUR {int(k)}":describe(v) for k,v in limits.items()}
     (out/"summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     with (out/"sensitivity.csv").open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=SENS_FIELDS,lineterminator="\n")

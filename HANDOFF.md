@@ -99,3 +99,12 @@ illustrative starting month. These calculations assign no date, probability or c
 
 Next decision: authorize a dated rental-decline scenario. M2.3 validation and sensitivity
 (including 3/4/5/6-year hardware lives), M3 and M4 remain separate milestones.
+
+## M2.2 extension · temporary rental discounts
+
+The owner authorized the rental scenario. The M2.2 simulator and dashboard now include two
+ASSUMED discount paths. A 10% peak cut with flat technology supports EUR 10 from August 2027
+through June 2029. A 75% peak cut also supports EUR 5 from January 2028 through January 2029.
+See [the full comparison](reports/M2_2_event_simulator.md#extension--gpu-rental-decline-and-recovery)
+for the efficiency and workload interactions, and decision #18 for the channel definition.
+The next milestone is M2.3 validation and sensitivity, subject to separate authorization.

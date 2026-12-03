@@ -67,7 +67,9 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   `python scripts/run_m2_2.py` writes paths, summary and `sensitivity.csv` for both bases; dashboard page "Event simulator
   2026–2036"; report `reports/M2_2_event_simulator.md`). QuantReviewer M2.2 findings and Economist items applied
   2026-12-03 (DECISIONS #16-#17). The project owner confirmed the second independent review.
-  The January 2026 rental break-even diagnostic is recorded in HANDOFF.md.
+  The January 2026 rental break-even diagnostic is recorded in HANDOFF.md. The authorized M2.2
+  extension adds temporary 10% and 75% rental discounts under decision #18. Feasible intervals
+  with fixed and growing workloads are in the M2.2 report.
 - **Next:** M2.3 validation/sensitivity → M3 constrained Monte Carlo → M4 public platform. Each milestone needs
   explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.

@@ -2,7 +2,7 @@
   "label": "CONDITIONAL on ASSUMED inputs in config/m2_2_events.json. Illustrative scenarios, not forecasts; no probabilities. EUR 5/10/20 are illustrative thresholds, not observed or Spotify prices. capital_rate and residual_fraction are 0 unless stated (ASSUMED).",
   "scenario_note": "M2.2 illustrative event scenarios. Every start, ramp, duration, recovery and persistence value is an ASSUMED choice (2026-12-03), not an estimate or forecast; no probability attaches to any scenario. Severities are the config/m2_scenarios.json preset values.",
   "basis_note": "Rental = on-demand list price 7.912 USD/GPU-h (provenance: on-demand list price; embeds lessor financing, utilisation risk and margin; energy_shock has no effect under Rental). Owned = amortized purchase plus facility and electricity at capital_rate 0 unless stated. Demand surge changes only market fields, so in consumer outputs it equals No events. Residual capacity is assumed sold at sustainable cost (planned load 75% vs subscriber fill 70.5% of capacity in 2026-01 falling to 4.0% by 2036-12 at 30%/yr).",
-  "regime_fee_note": "Regime fee columns describe the assumed regimes, not cost feasibility. Under the default reference_cost (EUR 5) and pass_through (0.5) the competitive pass-through fee cannot fall below 20 - 0.5*5*workload baskets = EUR 15 (EUR 5 and EUR 10 are unreachable by construction). At 2026-01 under Rental pass-through gives EUR 18.16 while the observed flagship tier is flat at EUR 20.",
+  "regime_fee_note": "Regime fee columns describe the assumed regimes, not cost feasibility. Under the default reference_cost (EUR 5) and pass_through (0.5) the competitive pass-through fee cannot fall below 20 - 0.5*5*workload baskets = EUR 15 (EUR 5 and EUR 10 are unreachable by construction). At 2026-01 under Rental pass-through gives EUR 18.16 against the assumed EUR 20 anchor (the observed flagship series is in USD).",
   "profile_id": "95297",
   "horizon": "2026-01..2036-12 (months 0..131)",
   "workload": {
@@ -32,6 +32,220 @@
               "first_reached": "not reached by 2036-12",
               "last_infeasible_month": "2036-12",
               "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 10%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2027-08",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2029-07..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 75%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2028-01",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2029-02..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2027-02",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2030-01..2036-12"
+              ],
               "feasible_every_month_from": "never (infeasible in 2036-12)"
             },
             "EUR 20": {
@@ -1196,6 +1410,216 @@
             }
           }
         },
+        "GPU rental discount 10%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2030-08",
+              "last_infeasible_month": "2030-07",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2030-08"
+            },
+            "EUR 10": {
+              "first_reached": "2026-04",
+              "last_infeasible_month": "2026-03",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-04"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 75%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2027-10",
+              "last_infeasible_month": "2030-07",
+              "infeasible_spells_after_first_reached": [
+                "2029-10..2030-07"
+              ],
+              "feasible_every_month_from": "2030-08"
+            },
+            "EUR 10": {
+              "first_reached": "2026-04",
+              "last_infeasible_month": "2026-03",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-04"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
         "GPU tariff shock": {
           "cost_feasible": {
             "EUR 5": {
@@ -2149,6 +2573,214 @@
     "Owned": {
       "No baseline progress (0%/yr)": {
         "No events": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 10%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 75%": {
           "cost_feasible": {
             "EUR 5": {
               "first_reached": "2026-01",
@@ -3336,6 +3968,214 @@
             }
           }
         },
+        "GPU rental discount 10%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
+        "GPU rental discount 75%": {
+          "cost_feasible": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "regime_fee_and_feasible": {
+            "Sticky pricing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Competitive pass-through": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Scarcity and rationing": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            },
+            "Premium differentiation": {
+              "EUR 5": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 10": {
+                "first_reached": "not reached by 2036-12",
+                "last_infeasible_month": "2036-12",
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "never (infeasible in 2036-12)"
+              },
+              "EUR 20": {
+                "first_reached": "2026-01",
+                "last_infeasible_month": null,
+                "infeasible_spells_after_first_reached": [],
+                "feasible_every_month_from": "2026-01"
+              }
+            }
+          }
+        },
         "GPU tariff shock": {
           "cost_feasible": {
             "EUR 5": {
@@ -4283,6 +5123,272 @@
                 ],
                 "feasible_every_month_from": "2028-10"
               }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rental_discount_workload_check": {
+    "note": "ASSUMED workload_rebound 0.5. Work per subscriber scales with the square root of the serving-speed multiplier. A rental discount alone does not increase work. Compare with the same basis, efficiency and scenario in results (default workload_rebound 0).",
+    "workload_rebound": 0.5,
+    "cost_feasible": {
+      "Rental": {
+        "No baseline progress (0%/yr)": {
+          "No events": {
+            "EUR 5": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 10%": {
+            "EUR 5": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2027-08",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2029-07..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 75%": {
+            "EUR 5": {
+              "first_reached": "2028-01",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2029-02..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2027-02",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2030-01..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          }
+        },
+        "Illustrative baseline 30%/yr": {
+          "No events": {
+            "EUR 5": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2026-06",
+              "last_infeasible_month": "2026-05",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-06"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 10%": {
+            "EUR 5": {
+              "first_reached": "not reached by 2036-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2026-06",
+              "last_infeasible_month": "2026-05",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-06"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 75%": {
+            "EUR 5": {
+              "first_reached": "2027-12",
+              "last_infeasible_month": "2036-12",
+              "infeasible_spells_after_first_reached": [
+                "2029-05..2036-12"
+              ],
+              "feasible_every_month_from": "never (infeasible in 2036-12)"
+            },
+            "EUR 10": {
+              "first_reached": "2026-06",
+              "last_infeasible_month": "2026-05",
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-06"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          }
+        }
+      },
+      "Owned": {
+        "No baseline progress (0%/yr)": {
+          "No events": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 10%": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 75%": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          }
+        },
+        "Illustrative baseline 30%/yr": {
+          "No events": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 10%": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            }
+          },
+          "GPU rental discount 75%": {
+            "EUR 5": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 10": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
+            },
+            "EUR 20": {
+              "first_reached": "2026-01",
+              "last_infeasible_month": null,
+              "infeasible_spells_after_first_reached": [],
+              "feasible_every_month_from": "2026-01"
             }
           }
         }

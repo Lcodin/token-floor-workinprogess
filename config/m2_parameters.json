@@ -242,6 +242,12 @@
     ]
   },
   "shocks": {
+    "rental_discount": [
+      0,
+      0.99,
+      "fraction of quoted rent",
+      "ASSUMED reduction in the GPU-hour rental quote after tariff pass-through"
+    ],
     "gpu_tariff": [
       0,
       3,

@@ -21,6 +21,12 @@
   },
   "scenarios": {
     "No events": {"events": []},
+    "GPU rental discount 10%": {"events": [
+      {"name": "GPU rental discount 10%", "start_month": 12, "severity": {"rental_discount": 0.10},
+       "ramp_months": 12, "duration_months": 12, "recovery_months": 12, "persistence": 0.0}]},
+    "GPU rental discount 75%": {"events": [
+      {"name": "GPU rental discount 75%", "start_month": 12, "severity": {"rental_discount": 0.75},
+       "ramp_months": 12, "duration_months": 12, "recovery_months": 12, "persistence": 0.0}]},
     "GPU tariff shock": {"events": [
       {"name": "GPU tariff", "start_month": 12, "severity": {"gpu_tariff": 0.25, "rental_pass": 0.4},
        "ramp_months": 3, "duration_months": 24, "recovery_months": 12, "persistence": 0.25}]},

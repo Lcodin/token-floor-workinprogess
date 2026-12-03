@@ -31,7 +31,7 @@ ss=st.session_state
 ss.setdefault("cfg",BASE.copy())
 ss.setdefault("limits",(1.,10.))
 ss.setdefault("active_preset","Base case")
-ss.setdefault("shock",ZERO.copy())
+ss.shock={**ZERO,**ss.get("shock",{})}
 ss.setdefault("custom_profile",{})
 cfg=ss.cfg
 pages=["Overview","Historical API pricing","Inference cost laboratory","Supply, demand & equilibrium",

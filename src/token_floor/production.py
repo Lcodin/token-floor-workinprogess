@@ -72,7 +72,8 @@ def produce(p, cfg, shock, slo):
     energy=cfg["energy_usd_kwh"]*(1+shock["energy_shock"])*cfg["pue"]
     variable=cfg["variable_usd_m"]+shock["compliance_usd_m"]
     if cfg["basis"]=="Rental":
-        fixed={"Node rental":cfg["rental_usd_gpu_hour"]*(1+shock["gpu_tariff"]*shock["rental_pass"])}
+        tariff_adjusted_rent=cfg["rental_usd_gpu_hour"]*(1+shock["gpu_tariff"]*shock["rental_pass"])
+        fixed={"Node rental":tariff_adjusted_rent*(1-shock.get("rental_discount",0.))}
         incremental=variable
     else:
         fixed={"Hardware amortization":amortization_per_hour(cfg,shock["gpu_tariff"]),

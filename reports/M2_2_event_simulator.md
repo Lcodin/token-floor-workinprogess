@@ -79,7 +79,7 @@ At 30%/yr, Overlapping disruptions lose EUR 10 and EUR 20 in 2027-03..2028-09 (f
 
 Regime fees: Sticky stays at EUR 20. Pass-through cannot fall below `20 − 0.5·5·2 = EUR 15` under the default reference_cost, so its EUR 5
 and EUR 10 columns are **unreachable by construction** and describe the assumed regime, not cost feasibility. At 2026-01 under Rental
-pass-through gives EUR 18.16 while the observed flagship tier is flat at EUR 20.
+pass-through gives EUR 18.16 against the assumed EUR 20 anchor (the observed flagship series is in USD).
 
 Reading notes. Under Rental `energy_shock` has no effect. "Demand surge" equals "No events" in consumer outputs (it moves only market
 fields). The "Credit tightening (ASSUMED mapping to grid_delay)" preset is a labelled mapping, not an estimate; with the current fleet it
@@ -120,7 +120,7 @@ capital rates up to 13% leave the Owned thresholds at 2026-01 because the Owned 
 ## Limitations
 - Cost of capital enters only as an ASSUMED Owned-basis annuity (default 0). Rental embeds financing at an unknown rate. Accounting life is not
   economic life; a life sweep 3/4/5/6 is scheduled for M2.3. No capital_rate_shift/rental_rate_pass channel (no vintage structure); no
-  capex-bust negative-rent channel (needs authorization).
+  empirical calibration for a rental decline. The authorized rental stress is described below.
 - Event timing and severities are illustrative; no historical or out-of-sample validation (M2.3). Passing tests is not validation.
 - One benchmark profile, flat 30-day months, constant fleet size (no growth or retirement), no demand feedback on price in the consumer chain.
 - Threshold months depend strongly on assumed baseline efficiency, margin, overhead and subscribers sharing the fleet.
@@ -130,3 +130,43 @@ capital rates up to 13% leave the Owned thresholds at 2026-01 because the Owned 
 - "Overlapping supply disruptions" exists only to exercise additive combination and clipping.
 
 Tests: `python -m unittest discover -s tests` (75 tests).
+
+## Extension · GPU rental decline and recovery
+
+The January diagnostic in HANDOFF.md puts a EUR 10 net subscription within a 5.09% rental discount at
+fixed throughput and workload. EUR 5 requires a 69.92% discount. Two ASSUMED stress cases bracket these
+thresholds with peak cuts of 10% and 75% to the reference 7.912 USD/GPU-hour, giving peak discounted
+rates of 7.1208 and 1.978 USD/GPU-hour. The discount starts at zero in January 2027, reaches its peak
+in January 2028 and begins its linear recovery from that peak in January 2029. Both rates return to
+list in January 2030. The dates and depths are illustrative. Excess capacity is one possible economic
+motivation. Physical fleet size, service speed and owned acquisition cost follow their existing paths.
+
+**Months when the fixed net fee meets both cost and capacity requirements, Rental.** Each cell includes
+every feasible interval through December 2036. “End” denotes the final simulated month.
+
+| Annual serving-speed gain | Workload rebound | Fee | No discount | 10% peak discount | 75% peak discount |
+|---|---:|---:|---|---|---|
+| 0% | 0 or 0.5 | EUR 5 | Never | Never | Jan 2028–Jan 2029 |
+| 0% | 0 or 0.5 | EUR 10 | Never | Aug 2027–Jun 2029 | Feb 2027–Dec 2029 |
+| 30% | 0 | EUR 5 | Aug 2030–end | Aug 2030–end | Oct 2027–Sep 2029 and Aug 2030–end |
+| 30% | 0 | EUR 10 | Apr 2026–end | Apr 2026–end | Apr 2026–end |
+| 30% | 0.5 | EUR 5 | Never | Never | Dec 2027–Apr 2029 |
+| 30% | 0.5 | EUR 10 | Jun 2026–end | Jun 2026–end | Jun 2026–end |
+
+With the deep discount and 30% annual speed gains, the EUR 5 plan loses viability as rent recovers.
+At fixed usage it becomes viable again in August 2030. When baskets per subscriber grow with the
+square root of the speed gain (rebound 0.5), the second window disappears through 2036.
+Consumer workload in this check responds to serving speed. A rent cut alone leaves workload unchanged.
+Across the same cases Owned meets the EUR 5 and EUR 10 requirements in every month. EUR 20 is
+feasible throughout on both bases. The fixed-fee test uses the assumed 20% margin, EUR 2 overhead,
+100,000 subscribers and sale of residual capacity at sustainable cost.
+
+Rebuild with `python scripts/run_m2_2.py`. In `summary.json`, `results` holds the default workload
+and `rental_discount_workload_check` holds the paired rebound case, each with first crossing, last
+infeasible month and subsequent infeasible spells. The event simulator dashboard exposes the presets.
+
+**Build note.** Decision #18 records the rental equation and channel bounds. Rebuild the static peak
+presets with `python scripts/run_m2.py` and the monthly paths with the command above. All 77 tests
+passed via `python -m unittest discover -s tests`. QuantReviewer independently checked all 72
+threshold summaries and the monthly costs and capacities in 6,336 rows. The 21,120 pre-extension
+path rows matched the previous version. The second review cleared the currency-label correction.

@@ -1,5 +1,6 @@
 import csv
 import json
+from dataclasses import replace
 
 import altair as alt
 import pandas as pd
@@ -156,7 +157,7 @@ def simulator(cfg, profile, limits):
     bases = ("Rental", "Owned")
     st.caption("CONDITIONAL on ASSUMED inputs · Deterministic monthly scenario paths 2026-01 to 2036-12. Not a forecast; "
                "no event has a probability. EUR net of tax; EUR 5/10/20 are illustrative thresholds, not observed or "
-               "Spotify prices. Both cost bases are always shown: Rental is the on-demand list price (7.912 USD/GPU-h; embeds "
+               f"Spotify prices. Rental starts at {cfg['rental_usd_gpu_hour']:g} USD/GPU-h (list reference 7.912; embeds "
                "lessor financing, utilisation risk and margin), Owned is amortized purchase plus facility and electricity at "
                f"capital_rate {cfg['capital_rate']:.0%} and residual_fraction {cfg['residual_fraction']:.0%} (ASSUMED; "
                "no observed series). The sidebar accounting basis does not change this page.")
@@ -164,6 +165,9 @@ def simulator(cfg, profile, limits):
     scenario = a.selectbox("Event scenario", list(scenarios))
     efficiency = b.selectbox("Baseline efficiency case", list(efficiencies))
     regime = c.selectbox("Simulated commercial regime", REGIMES)
+    rebound = st.number_input("Workload rebound (assumed elasticity)", 0., 2., assumptions.workload_rebound, step=.25,
+                              help="At elasticity 0.5, doubling serving speed multiplies baskets per session and job by √2.")
+    assumptions = replace(assumptions, workload_rebound=rebound)
     records = {basis: run(ScenarioSpec(efficiencies[efficiency], scenarios[scenario]), profile, {**cfg, "basis": basis},
                           assumptions, slo=limits) for basis in bases}
     frame = pd.DataFrame([dict(date=pd.Timestamp(month_label(r.month) + "-01"), month=month_label(r.month), basis=basis,
@@ -171,6 +175,7 @@ def simulator(cfg, profile, limits):
                                baskets_per_subscriber=r.outcomes[regime].baskets_per_subscriber,
                                sessions_served=r.outcomes[regime].sessions_served,
                                jobs_served=r.outcomes[regime].jobs_served, feasible=r.outcomes[regime].feasible,
+                               rental_discount_pct=100*r.shocks["rental_discount"] if basis == "Rental" else None,
                                clipped=", ".join(r.clipped_channels), active_events=", ".join(r.active_events))
                           for basis in bases for r in records[basis]])
     left, right = st.columns(2)
@@ -200,15 +205,14 @@ def simulator(cfg, profile, limits):
     st.caption("Feasibility is not monotone in time: an event can undo it, so 'first reached in' is never read as 'feasible "
                "thereafter'; see the last infeasible month and the spells. Cost columns use households.thresholds() on each "
                "month's cost, capacity and workload, independent of regime. Regime fee column: the regime's own fee must "
-               "also be at or below the threshold; under the default reference_cost the competitive pass-through fee cannot "
-               "go below EUR 15, so its EUR 5 and EUR 10 cells are unreachable by construction (at 2026-01 under Rental "
-               "pass-through gives EUR 18.16 vs the observed flat EUR 20). Workload: "
+               "also be at or below the threshold. With the default fixed workload and pass-through assumptions, the "
+               "competitive fee has a EUR 15 floor. Changing the workload changes the potential saving per subscriber. Workload: "
                f"{assumptions.human_sessions:g} human sessions and {assumptions.agent_jobs:g} agent jobs per subscriber, "
                f"{assumptions.subscribers:,.0f} subscribers sharing the fleet (ASSUMED fleet-per-subscriber ratio), margin "
                f"{assumptions.margin:.0%}, workload_rebound {assumptions.workload_rebound:g} (ASSUMED). Under Rental, "
                "energy_shock has no effect; 'Demand surge' equals 'No events' in consumer outputs (it moves only market "
-               "fields). Residual capacity is assumed sold at sustainable cost: planned load is 75% while subscriber fill "
-               "falls from about 70% to about 4% at 30%/yr.")
+               "fields). The rental discount reduces only the tariff-adjusted GPU-hour quote. The model assumes "
+               "residual capacity can be sold at sustainable cost.")
     clip = frame[(frame["clipped"] != "") & (frame["basis"] == "Rental")]
     st.write(f"Months with clipped event channels: {len(clip)}" + (f" ({clip['clipped'].iloc[0]} first)" if len(clip) else ""))
     sens = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "processed" / "m2_2" / "sensitivity.csv"

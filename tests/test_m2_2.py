@@ -56,6 +56,21 @@ class Profiles(unittest.TestCase):
 
 
 class Combination(unittest.TestCase):
+    def test_rental_discount_composes_with_tariff_and_leaves_other_accounts_unchanged(self):
+        shock = {"gpu_tariff": .25, "rental_pass": .4}
+        discounted = {**shock, "rental_discount": .75}
+        before, after = (evaluate(PROFILE, {"basis": "Rental"}, s) for s in (shock, discounted))
+        self.assertAlmostEqual(after["costs"]["Node rental"], before["costs"]["Node rental"] * .25)
+        for field in ("marginal", "capacity", "rate", "demand_scale"):
+            self.assertEqual(before[field], after[field])
+        self.assertEqual(evaluate(PROFILE, {"basis": "Owned"}, discounted), evaluate(PROFILE, {"basis": "Owned"}, shock))
+        merged, clipped, _ = combine((Event("a", 0, {"rental_discount": .75}),
+                                      Event("b", 0, {"rental_discount": .75})), 0)
+        self.assertEqual((merged["rental_discount"], clipped), (.99, ("rental_discount",)))
+        for invalid in (-.01, 1.):
+            with self.assertRaises(ValueError):
+                evaluate(PROFILE, shocks={"rental_discount": invalid})
+
     def test_additive_and_clipped(self):
         a = Event("a", 0, {"supply_loss": .6, "grid_delay": 10.})
         b = Event("b", 0, {"supply_loss": .6, "energy_shock": -.4})
@@ -289,6 +304,17 @@ class CapitalCost(unittest.TestCase):
 
 
 class Config(unittest.TestCase):
+    def test_rental_discounts_recover_and_undo_flat_efficiency_thresholds(self):
+        _, ca, scenarios, _ = load_config()
+        for scenario, fee, first, lost in (("GPU rental discount 10%", 10., 19, 42),
+                                           ("GPU rental discount 75%", 5., 24, 37)):
+            records = run(ScenarioSpec(FLAT, scenarios[scenario]), PROFILE, {**BASE, "basis": "Rental"}, ca, regimes=STICKY)
+            self.assertEqual(records[0].supply, records[48].supply)
+            threshold = first_month_thresholds(records, ca)["cost_feasible"][fee]
+            self.assertEqual(threshold["first_reached"], first)
+            self.assertEqual(threshold["infeasible_spells"], [(lost, 131)])
+            self.assertIsNone(threshold["feasible_every_month_from"])
+
     def test_presets_cover_m2_scenarios_and_are_assumed(self):
         _, _, scenarios, _ = load_config()
         raw = json.loads((ROOT / "config/m2_2_events.json").read_text(encoding="utf-8"))
@@ -317,7 +343,11 @@ class Config(unittest.TestCase):
             self.assertEqual((first / "paths.csv").read_bytes(), (second / "paths.csv").read_bytes())
             sens_text = (first / "sensitivity.csv").read_text(encoding="utf-8")
             self.assertEqual(sens_text, (second / "sensitivity.csv").read_text(encoding="utf-8"))
-        self.assertEqual(len(rows), 2 * 2 * 10 * 4 * 132)
+        self.assertEqual(len(rows), 2 * 2 * 12 * 4 * 132)
+        rebound = summary["rental_discount_workload_check"]["cost_feasible"]["Rental"]
+        deep = rebound["Illustrative baseline 30%/yr"]["GPU rental discount 75%"]["EUR 5"]
+        self.assertEqual(deep["first_reached"], "2027-12")
+        self.assertEqual(deep["infeasible_spells_after_first_reached"], ["2029-05..2036-12"])
         self.assertEqual(rows[0]["month"], "2026-01")
         self.assertEqual({r["basis"] for r in rows}, {"Rental", "Owned"})
         self.assertIn("CONDITIONAL", summary["label"])
@@ -348,6 +378,9 @@ class DashboardPage(unittest.TestCase):
             self.assertFalse(app.exception, regime)
         next(b for b in app.selectbox if b.label == "Event scenario").select("Combined adverse scenario").run()
         next(b for b in app.selectbox if b.label == "Baseline efficiency case").select("Illustrative baseline 30%/yr").run()
+        self.assertFalse(app.exception)
+        next(b for b in app.selectbox if b.label == "Event scenario").select("GPU rental discount 75%").run()
+        next(b for b in app.number_input if b.label == "Workload rebound (assumed elasticity)").set_value(.5).run()
         self.assertFalse(app.exception)
 
 
