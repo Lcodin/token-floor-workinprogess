@@ -15,6 +15,8 @@
   "gpu_purchase_usd": 30000,
   "host_cost_gpu": 6000,
   "life_years": 4,
+  "capital_rate": 0,
+  "residual_fraction": 0,
   "facility_usd_gpu_hour": 0.28,
   "active_kw": 0.72,
   "idle_kw": 0.12,

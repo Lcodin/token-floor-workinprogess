@@ -1,0 +1,109 @@
+basis,parameter,value,provenance,fee_eur,first_reached,feasible_every_month_from
+Rental,reference,,ASSUMED,5,2030-08,2030-08
+Rental,reference,,ASSUMED,10,2026-04,2026-04
+Rental,reference,,ASSUMED,20,2026-01,2026-01
+Owned,reference,,ASSUMED,5,2026-01,2026-01
+Owned,reference,,ASSUMED,10,2026-01,2026-01
+Owned,reference,,ASSUMED,20,2026-01,2026-01
+Rental,baseline efficiency g,0.2,ASSUMED,5,2032-09,2032-09
+Rental,baseline efficiency g,0.2,ASSUMED,10,2026-05,2026-05
+Rental,baseline efficiency g,0.2,ASSUMED,20,2026-01,2026-01
+Owned,baseline efficiency g,0.2,ASSUMED,5,2026-01,2026-01
+Owned,baseline efficiency g,0.2,ASSUMED,10,2026-01,2026-01
+Owned,baseline efficiency g,0.2,ASSUMED,20,2026-01,2026-01
+Rental,baseline efficiency g,0.4,ASSUMED,5,2029-08,2029-08
+Rental,baseline efficiency g,0.4,ASSUMED,10,2026-03,2026-03
+Rental,baseline efficiency g,0.4,ASSUMED,20,2026-01,2026-01
+Owned,baseline efficiency g,0.4,ASSUMED,5,2026-01,2026-01
+Owned,baseline efficiency g,0.4,ASSUMED,10,2026-01,2026-01
+Owned,baseline efficiency g,0.4,ASSUMED,20,2026-01,2026-01
+Rental,baseline efficiency g,0.5,ASSUMED,5,2029-01,2029-01
+Rental,baseline efficiency g,0.5,ASSUMED,10,2026-03,2026-03
+Rental,baseline efficiency g,0.5,ASSUMED,20,2026-01,2026-01
+Owned,baseline efficiency g,0.5,ASSUMED,5,2026-01,2026-01
+Owned,baseline efficiency g,0.5,ASSUMED,10,2026-01,2026-01
+Owned,baseline efficiency g,0.5,ASSUMED,20,2026-01,2026-01
+Rental,margin,0.1,ASSUMED,5,2029-10,2029-10
+Rental,margin,0.1,ASSUMED,10,2026-01,2026-01
+Rental,margin,0.1,ASSUMED,20,2026-01,2026-01
+Owned,margin,0.1,ASSUMED,5,2026-01,2026-01
+Owned,margin,0.1,ASSUMED,10,2026-01,2026-01
+Owned,margin,0.1,ASSUMED,20,2026-01,2026-01
+Rental,margin,0.3,ASSUMED,5,2031-11,2031-11
+Rental,margin,0.3,ASSUMED,10,2026-12,2026-12
+Rental,margin,0.3,ASSUMED,20,2026-01,2026-01
+Owned,margin,0.3,ASSUMED,5,2026-01,2026-01
+Owned,margin,0.3,ASSUMED,10,2026-01,2026-01
+Owned,margin,0.3,ASSUMED,20,2026-01,2026-01
+Rental,margin,0.4,ASSUMED,5,2033-08,2033-08
+Rental,margin,0.4,ASSUMED,10,2027-11,2027-11
+Rental,margin,0.4,ASSUMED,20,2026-01,2026-01
+Owned,margin,0.4,ASSUMED,5,2026-12,2026-12
+Owned,margin,0.4,ASSUMED,10,2026-01,2026-01
+Owned,margin,0.4,ASSUMED,20,2026-01,2026-01
+Rental,overhead EUR,1.0,ASSUMED,5,2029-01,2029-01
+Rental,overhead EUR,1.0,ASSUMED,10,2026-01,2026-01
+Rental,overhead EUR,1.0,ASSUMED,20,2026-01,2026-01
+Owned,overhead EUR,1.0,ASSUMED,5,2026-01,2026-01
+Owned,overhead EUR,1.0,ASSUMED,10,2026-01,2026-01
+Owned,overhead EUR,1.0,ASSUMED,20,2026-01,2026-01
+Rental,overhead EUR,3.0,ASSUMED,5,2033-08,2033-08
+Rental,overhead EUR,3.0,ASSUMED,10,2026-12,2026-12
+Rental,overhead EUR,3.0,ASSUMED,20,2026-01,2026-01
+Owned,overhead EUR,3.0,ASSUMED,5,2026-12,2026-12
+Owned,overhead EUR,3.0,ASSUMED,10,2026-01,2026-01
+Owned,overhead EUR,3.0,ASSUMED,20,2026-01,2026-01
+Rental,EUR per USD,0.85,ASSUMED,5,2030-06,2030-06
+Rental,EUR per USD,0.85,ASSUMED,10,2026-01,2026-01
+Rental,EUR per USD,0.85,ASSUMED,20,2026-01,2026-01
+Owned,EUR per USD,0.85,ASSUMED,5,2026-01,2026-01
+Owned,EUR per USD,0.85,ASSUMED,10,2026-01,2026-01
+Owned,EUR per USD,0.85,ASSUMED,20,2026-01,2026-01
+Rental,EUR per USD,0.95,ASSUMED,5,2030-11,2030-11
+Rental,EUR per USD,0.95,ASSUMED,10,2026-06,2026-06
+Rental,EUR per USD,0.95,ASSUMED,20,2026-01,2026-01
+Owned,EUR per USD,0.95,ASSUMED,5,2026-01,2026-01
+Owned,EUR per USD,0.95,ASSUMED,10,2026-01,2026-01
+Owned,EUR per USD,0.95,ASSUMED,20,2026-01,2026-01
+Rental,subscribers,200000,ASSUMED fleet-per-subscriber ratio,5,2030-08,2030-08
+Rental,subscribers,200000,ASSUMED fleet-per-subscriber ratio,10,2027-05,2027-05
+Rental,subscribers,200000,ASSUMED fleet-per-subscriber ratio,20,2027-05,2027-05
+Owned,subscribers,200000,ASSUMED fleet-per-subscriber ratio,5,2027-05,2027-05
+Owned,subscribers,200000,ASSUMED fleet-per-subscriber ratio,10,2027-05,2027-05
+Owned,subscribers,200000,ASSUMED fleet-per-subscriber ratio,20,2027-05,2027-05
+Rental,subscribers,500000,ASSUMED fleet-per-subscriber ratio,5,2030-11,2030-11
+Rental,subscribers,500000,ASSUMED fleet-per-subscriber ratio,10,2030-11,2030-11
+Rental,subscribers,500000,ASSUMED fleet-per-subscriber ratio,20,2030-11,2030-11
+Owned,subscribers,500000,ASSUMED fleet-per-subscriber ratio,5,2030-11,2030-11
+Owned,subscribers,500000,ASSUMED fleet-per-subscriber ratio,10,2030-11,2030-11
+Owned,subscribers,500000,ASSUMED fleet-per-subscriber ratio,20,2030-11,2030-11
+Rental,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,5,2033-07,2033-07
+Rental,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,10,2033-07,2033-07
+Rental,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,20,2033-07,2033-07
+Owned,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,5,2033-07,2033-07
+Owned,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,10,2033-07,2033-07
+Owned,subscribers,1000000,ASSUMED fleet-per-subscriber ratio,20,2033-07,2033-07
+Rental,workload_rebound,0.25,ASSUMED,5,2032-05,2032-05
+Rental,workload_rebound,0.25,ASSUMED,10,2026-05,2026-05
+Rental,workload_rebound,0.25,ASSUMED,20,2026-01,2026-01
+Owned,workload_rebound,0.25,ASSUMED,5,2026-01,2026-01
+Owned,workload_rebound,0.25,ASSUMED,10,2026-01,2026-01
+Owned,workload_rebound,0.25,ASSUMED,20,2026-01,2026-01
+Rental,workload_rebound,0.5,ASSUMED,5,not reached by 2036-12,never (infeasible in 2036-12)
+Rental,workload_rebound,0.5,ASSUMED,10,2026-06,2026-06
+Rental,workload_rebound,0.5,ASSUMED,20,2026-01,2026-01
+Owned,workload_rebound,0.5,ASSUMED,5,2026-01,2026-01
+Owned,workload_rebound,0.5,ASSUMED,10,2026-01,2026-01
+Owned,workload_rebound,0.5,ASSUMED,20,2026-01,2026-01
+Owned,capital_rate (Owned only),0.06,ASSUMED,5,2026-01,2026-01
+Owned,capital_rate (Owned only),0.06,ASSUMED,10,2026-01,2026-01
+Owned,capital_rate (Owned only),0.06,ASSUMED,20,2026-01,2026-01
+Owned,capital_rate (Owned only),0.08,ASSUMED,5,2026-01,2026-01
+Owned,capital_rate (Owned only),0.08,ASSUMED,10,2026-01,2026-01
+Owned,capital_rate (Owned only),0.08,ASSUMED,20,2026-01,2026-01
+Owned,capital_rate (Owned only),0.1,ASSUMED,5,2026-01,2026-01
+Owned,capital_rate (Owned only),0.1,ASSUMED,10,2026-01,2026-01
+Owned,capital_rate (Owned only),0.1,ASSUMED,20,2026-01,2026-01
+Owned,capital_rate (Owned only),0.13,ASSUMED,5,2026-01,2026-01
+Owned,capital_rate (Owned only),0.13,ASSUMED,10,2026-01,2026-01
+Owned,capital_rate (Owned only),0.13,ASSUMED,20,2026-01,2026-01

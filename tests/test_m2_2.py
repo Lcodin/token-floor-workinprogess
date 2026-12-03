@@ -11,8 +11,9 @@ from streamlit.testing.v1 import AppTest
 from token_floor.audit import load_comparisons
 from token_floor.events import EfficiencyPath, Event, ScenarioSpec
 from token_floor.households import REGIMES
+from token_floor.production import amortization_per_hour
 from token_floor.simulator import (ConsumerAssumptions, combine, first_month_thresholds, load_config, month_label,
-                                   run, scaled_profile, simulate, simulate_all_regimes)
+                                   reach_summary, run, scaled_profile, simulate, simulate_all_regimes)
 from token_floor.structural import BASE, ZERO, evaluate, profile_from_row
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,18 +164,128 @@ class Simulator(unittest.TestCase):
     def test_thresholds_first_month(self):
         recs = run(ScenarioSpec(EfficiencyPath("historical trend", .3)), PROFILE, BASE)
         first = first_month_thresholds(recs)
-        self.assertEqual(first["cost_feasible"][20.], 0)
-        self.assertGreater(first["cost_feasible"][5.], first["cost_feasible"][10.])
-        self.assertIsNone(first["regime_fee"]["Sticky pricing"][10.])
+        cost = {fee: v["first_reached"] for fee, v in first["cost_feasible"].items()}
+        self.assertEqual(cost[20.], 0)
+        self.assertGreater(cost[5.], cost[10.])
+        self.assertIsNone(first["regime_fee"]["Sticky pricing"][10.]["first_reached"])
         flat = first_month_thresholds(run(ScenarioSpec(FLAT), PROFILE, BASE))
-        self.assertIsNone(flat["cost_feasible"][5.])
+        self.assertIsNone(flat["cost_feasible"][5.]["first_reached"])
+        self.assertIsNone(flat["cost_feasible"][5.]["feasible_every_month_from"])
+
+    def test_reach_summary_cases(self):
+        self.assertEqual(reach_summary([True] * 5), {"first_reached": 0, "last_infeasible_month": None,
+                                                       "infeasible_spells": [], "feasible_every_month_from": 0})
+        self.assertEqual(reach_summary([False] * 3), {"first_reached": None, "last_infeasible_month": 2,
+                                                        "infeasible_spells": [], "feasible_every_month_from": None})
+        r = reach_summary([False, True, True, False, False, True, False, True, True])
+        self.assertEqual((r["first_reached"], r["last_infeasible_month"], r["feasible_every_month_from"]), (1, 6, 7))
+        self.assertEqual(r["infeasible_spells"], [(3, 4), (6, 6)])
+        end = reach_summary([True, False, False])
+        self.assertEqual((end["infeasible_spells"], end["feasible_every_month_from"]), ([(1, 2)], None))
+
+    def test_feasibility_is_not_monotone_under_export_restrictions(self):
+        ev = Event("Export restrictions", 12, {"export_loss": .4}, ramp_months=6, duration_months=36,
+                   recovery_months=24, persistence=.5)
+        cost = first_month_thresholds(run(ScenarioSpec(FLAT, (ev,)), PROFILE, BASE))["cost_feasible"][20.]
+        self.assertEqual(cost["first_reached"], 0)
+        self.assertEqual(cost["infeasible_spells"], [(16, 71)])   # 2027-05 .. 2031-12
+        self.assertEqual(cost["feasible_every_month_from"], 72)
 
     def test_ineligible_service_is_none_not_zero(self):
         out = simulate(ScenarioSpec(FLAT, regime="Competitive pass-through"), PROFILE, BASE, slo=(1e-6, 1e-6))
         self.assertIsNone(out[0].eur_per_basket)
-        self.assertIsNone(out[0].sessions_served)
+        self.assertEqual((out[0].sessions_served, out[0].jobs_served), (0.0, 0.0))
         self.assertFalse(out[0].feasible)
         self.assertEqual(out[0].fee_eur, 20.)
+
+
+class WorkloadRebound(unittest.TestCase):
+    def test_default_zero_changes_nothing_and_bounds(self):
+        ca = ConsumerAssumptions()
+        self.assertEqual(ca.workload_at(37.).baskets, ca.workload.baskets)
+        for bad in (-.1, 2.1, float("nan")):
+            with self.assertRaises(ValueError):
+                ConsumerAssumptions(workload_rebound=bad)
+        ConsumerAssumptions(workload_rebound=2.)
+
+    def test_scales_baskets_by_gain_power(self):
+        ca = ConsumerAssumptions(workload_rebound=.5)
+        path = EfficiencyPath("historical trend", 1.)   # factor(12) = 2
+        rec = run(ScenarioSpec(path), PROFILE, BASE, ca, regimes=STICKY)[12]
+        self.assertAlmostEqual(rec.workload.baskets, ca.workload.baskets * 2 ** .5)
+        plain = run(ScenarioSpec(path), PROFILE, BASE, regimes=STICKY)[12]
+        self.assertAlmostEqual(plain.workload.baskets, ca.workload.baskets)
+        self.assertEqual(plain.supply, rec.supply)
+        # Event gains enter symmetrically: factor 1 and speed_gain 1 -> gain 2
+        ev = Event("g", 0, {"speed_gain": 1.}, deviation_from_baseline=True)
+        rec = run(ScenarioSpec(FLAT, (ev,)), PROFILE, BASE, ca, regimes=STICKY)[3]
+        self.assertAlmostEqual(rec.workload.baskets, ca.workload.baskets * 2 ** .5)
+
+    def test_rebound_delays_thresholds(self):
+        g = EfficiencyPath("historical trend", .3)
+        first = lambda wr: first_month_thresholds(run(ScenarioSpec(g), PROFILE, BASE, ConsumerAssumptions(workload_rebound=wr),
+                                                      regimes=STICKY))["cost_feasible"][5.]["first_reached"]
+        self.assertGreater(first(.25), first(0.))
+        self.assertIsNone(first(.5))
+
+
+class MarketBounds(unittest.TestCase):
+    def test_demand_scale_out_of_bounds_does_not_raise(self):
+        cfg = {**BASE, "rebound": 2.}
+        recs = run(ScenarioSpec(EfficiencyPath("historical trend", .35)), PROFILE, cfg, regimes=STICKY)
+        flags = [r.market_out_of_bounds for r in recs]
+        self.assertFalse(flags[0])
+        self.assertTrue(flags[-1])
+        self.assertTrue(flags[-1] and all(v is None for v in recs[-1].market.values()))
+        self.assertIsNotNone(recs[0].market["equilibrium"])
+        # supply side is still computed
+        self.assertGreater(recs[-1].supply.baskets_per_subscriber, 0)
+        self.assertIsNotNone(recs[-1].supply.eur_per_basket)
+        # flag is monotone here: once scaled demand exceeds the bound it stays above
+        self.assertEqual(flags, sorted(flags))
+
+    def test_edge_g_with_rebound_and_large_g(self):
+        # very large g: demand scale leaves the bound, supply bound on output_tps is still enforced explicitly
+        cfg = {**BASE, "rebound": 1.}
+        recs = run(ScenarioSpec(EfficiencyPath("historical trend", 1.)), PROFILE, cfg, regimes=STICKY)
+        self.assertTrue(recs[-1].market_out_of_bounds or recs[-1].market["equilibrium"] is not None)
+        self.assertTrue(any(r.market_out_of_bounds for r in recs))
+        with self.assertRaises(ValueError):
+            run(ScenarioSpec(EfficiencyPath("historical trend", 100.)), PROFILE, BASE, regimes=STICKY)
+
+
+class CapitalCost(unittest.TestCase):
+    def test_amortization_values(self):
+        for r, expected in ((0, 1.0274), (.06, 1.1860), (.08, 1.2408), (.12, 1.3530)):
+            self.assertAlmostEqual(amortization_per_hour({**BASE, "capital_rate": r}), expected, places=4)
+        self.assertEqual(amortization_per_hour(BASE), 36000 / 4 / 8760)
+
+    def test_tariff_residual_and_zero_rate_residual(self):
+        cfg = {**BASE, "capital_rate": .08, "residual_fraction": .3}
+        k = 30000 * 1.25 + 6000
+        crf = .08 / (1 - 1.08 ** -4)
+        self.assertAlmostEqual(amortization_per_hour(cfg, .25), (k - .3 * k * 1.08 ** -4) * crf / 8760, places=12)
+        self.assertLess(amortization_per_hour(cfg), amortization_per_hour({**cfg, "residual_fraction": 0}))
+        self.assertAlmostEqual(amortization_per_hour({**BASE, "residual_fraction": .5}), 36000 * .5 / 4 / 8760)
+
+    def test_default_results_unchanged_and_bounds(self):
+        explicit = evaluate(PROFILE, {**BASE, "basis": "Owned", "capital_rate": 0, "residual_fraction": 0}, None, (1., 10.))
+        old_style = 36000 / (4 * 365 * 24) / (explicit["rate"] * BASE["planned_load"] * .95 * .95)
+        self.assertAlmostEqual(explicit["costs"]["Hardware amortization"], old_style, places=12)
+        costly = evaluate(PROFILE, {**BASE, "basis": "Owned", "capital_rate": .08}, None, (1., 10.))
+        self.assertGreater(costly["sustainable"], explicit["sustainable"])
+        for key, bad in (("capital_rate", .31), ("capital_rate", -.01), ("residual_fraction", .51)):
+            with self.assertRaises(ValueError):
+                evaluate(PROFILE, {**BASE, key: bad}, None, (1., 10.))
+
+    def test_labels_and_credit_preset(self):
+        raw = json.loads((ROOT / "config/m2_2_events.json").read_text(encoding="utf-8"))
+        rates = raw["capital_rate_scenarios"]
+        self.assertEqual(rates["provenance"], "ASSUMED")
+        self.assertEqual([rates[k] for k in ("Hyperscaler, low", "Hyperscaler, high", "Neocloud, low", "Neocloud, high")],
+                         [.06, .08, .10, .13])
+        name = "Credit tightening (ASSUMED mapping to grid_delay)"
+        self.assertEqual(set(raw["scenarios"][name]["events"][0]["severity"]), {"grid_delay"})
 
 
 class Config(unittest.TestCase):
@@ -204,11 +315,26 @@ class Config(unittest.TestCase):
                 rows = list(csv.DictReader(stream))
             summary = json.loads((first / "summary.json").read_text(encoding="utf-8"))
             self.assertEqual((first / "paths.csv").read_bytes(), (second / "paths.csv").read_bytes())
-        self.assertEqual(len(rows), 2 * 9 * 4 * 132)
+            sens_text = (first / "sensitivity.csv").read_text(encoding="utf-8")
+            self.assertEqual(sens_text, (second / "sensitivity.csv").read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 2 * 2 * 10 * 4 * 132)
         self.assertEqual(rows[0]["month"], "2026-01")
+        self.assertEqual({r["basis"] for r in rows}, {"Rental", "Owned"})
         self.assertIn("CONDITIONAL", summary["label"])
-        flat = summary["results"]["No baseline progress (0%/yr)"]["No events"]
-        self.assertEqual(flat["cost_feasible_first_month"]["EUR 5"], "not reached by 2036-12")
+        flat = summary["results"]["Rental"]["No baseline progress (0%/yr)"]["No events"]
+        self.assertEqual(flat["cost_feasible"]["EUR 5"]["first_reached"], "not reached by 2036-12")
+        export = summary["results"]["Rental"]["No baseline progress (0%/yr)"]["Semiconductor export restrictions"]
+        self.assertEqual(export["cost_feasible"]["EUR 20"]["infeasible_spells_after_first_reached"], ["2027-05..2031-12"])
+        self.assertEqual(summary["results"]["Owned"]["No baseline progress (0%/yr)"]["No events"]
+                         ["cost_feasible"]["EUR 5"]["first_reached"], "2026-01")
+        self.assertIn("energy_shock has no effect under Rental", summary["basis_note"])
+        self.assertIn("EUR 18.16", summary["regime_fee_note"])
+        sens = list(csv.DictReader(sens_text.splitlines()))
+        self.assertTrue(any(r["provenance"] == "ASSUMED fleet-per-subscriber ratio" for r in sens))
+        self.assertEqual({r["parameter"] for r in sens} - {"reference"},
+                         {"baseline efficiency g", "margin", "overhead EUR", "EUR per USD", "subscribers",
+                          "workload_rebound", "capital_rate (Owned only)"})
+        self.assertEqual({r["basis"] for r in sens if r["parameter"].startswith("capital_rate")}, {"Owned"})
 
 
 class DashboardPage(unittest.TestCase):

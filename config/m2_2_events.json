@@ -11,7 +11,13 @@
     "subscribers": 100000, "eur_per_usd": 0.9, "anchor": 20.0,
     "human_sessions": 100, "agent_jobs": 5, "baskets_per_session": 0.01, "baskets_per_job": 0.2,
     "overhead": 2.0, "margin": 0.2, "reference_cost": 5.0, "pass_through": 0.5,
-    "scarcity_surcharge": 0.0, "frontier_premium": 80.0, "frontier": false
+    "scarcity_surcharge": 0.0, "frontier_premium": 80.0, "frontier": false,
+    "workload_rebound": 0.0
+  },
+  "capital_rate_scenarios": {
+    "provenance": "ASSUMED",
+    "note": "Owned-basis cost of capital, fraction/yr nominal pre-tax. All four values are ASSUMED scenario labels; only 9.00-9.25% coupons were verified (reports/memos). Not estimates of any firm's WACC.",
+    "Hyperscaler, low": 0.06, "Hyperscaler, high": 0.08, "Neocloud, low": 0.10, "Neocloud, high": 0.13
   },
   "scenarios": {
     "No events": {"events": []},
@@ -37,6 +43,9 @@
        "severity": {"gpu_tariff": 0.25, "rental_pass": 0.4, "export_loss": 0.2, "supply_loss": 0.2,
                     "energy_shock": 0.75, "power_loss": 0.2, "grid_delay": 20.0, "compliance_usd_m": 0.2},
        "ramp_months": 6, "duration_months": 18, "recovery_months": 12, "persistence": 0.2}]},
+    "Credit tightening (ASSUMED mapping to grid_delay)": {"events": [
+      {"name": "Credit tightening (ASSUMED mapping to grid_delay)", "start_month": 24, "severity": {"grid_delay": 30.0},
+       "ramp_months": 3, "duration_months": 18, "recovery_months": 12, "persistence": 0.0}]},
     "Overlapping supply disruptions (clipping demo)": {"events": [
       {"name": "Supply disruption A", "start_month": 12, "severity": {"supply_loss": 0.6},
        "ramp_months": 2, "duration_months": 12, "recovery_months": 6, "persistence": 0.0},

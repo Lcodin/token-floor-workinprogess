@@ -53,3 +53,4 @@ Details: [coverage.csv](data/processed/m2_1/coverage.csv), [evidence_check.csv](
 | Benchmarks | No licensed, dated plan-model benchmark mapping; equivalent-capability diffusion and cross-provider capability-fixed prices not computed. |
 | Validation | No within-series nominal price change observed, so baselines cannot be discriminated; one uncensored diffusion lag; one priced date for capability-fixed access. |
 | Costs and behaviour | Provider costs, margins, elasticities, churn and willingness to pay remain unidentified; consumer-layer parameters are assumptions. |
+| Cost of capital and resale (M2.2) | No observed series for GPU owners' cost of capital (only 9.00-9.25% coupons verified) and no secondary-market GPU price series. | `capital_rate` and `residual_fraction` are ASSUMED scenario inputs with default 0; residual value is not estimated. Rental list price embeds an unknown financing cost. |

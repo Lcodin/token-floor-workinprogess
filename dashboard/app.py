@@ -101,7 +101,7 @@ if page==pages[2]:
     with st.expander("Infrastructure and operating assumptions"):
         cfg["basis"]=st.radio("Accounting basis",["Rental","Owned"],index=int(cfg["basis"]=="Owned"),horizontal=True)
         controls(["planned_load","serving_efficiency","variable_usd_m"]+
-                 (["rental_usd_gpu_hour"] if cfg["basis"]=="Rental" else ["gpu_purchase_usd","host_cost_gpu","life_years","facility_usd_gpu_hour","active_kw","idle_kw","pue","energy_usd_kwh"]))
+                 (["rental_usd_gpu_hour"] if cfg["basis"]=="Rental" else ["gpu_purchase_usd","host_cost_gpu","life_years","capital_rate","residual_fraction","facility_usd_gpu_hour","active_kw","idle_kw","pue","energy_usd_kwh"]))
 elif page==pages[3]:
     with st.expander("Market and infrastructure assumptions",expanded=True):
         controls(["installed_gpus","inference_share","hardware_availability","power_share","pipeline_nodes","delay_days",

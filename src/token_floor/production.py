@@ -36,6 +36,15 @@ class Profile:
         if self.e2e<self.ttft:
             raise ValueError("Completion latency must cover first-token latency")
 
+def amortization_per_hour(cfg, gpu_tariff=0.):
+    """Owned hardware cost per GPU-hour: K = purchase*(1+tariff)+host, annuity over life n at rate r with an
+    optional ASSUMED residual: (K - res*K*(1+r)^-n) * CRF(r, n) / 8760, CRF = r/(1-(1+r)^-n); exactly 1/n at r = 0."""
+    k=cfg["gpu_purchase_usd"]*(1+gpu_tariff)+cfg["host_cost_gpu"]
+    r,n,res=cfg["capital_rate"],cfg["life_years"],cfg["residual_fraction"]
+    if r==0:
+        return k*(1-res)/n/8760
+    return (k-res*k*(1+r)**-n)*(r/(1-(1+r)**-n))/8760
+
 def produce(p, cfg, shock, slo):
     p.validate()
     ttft,e2e=slo
@@ -66,7 +75,7 @@ def produce(p, cfg, shock, slo):
         fixed={"Node rental":cfg["rental_usd_gpu_hour"]*(1+shock["gpu_tariff"]*shock["rental_pass"])}
         incremental=variable
     else:
-        fixed={"Hardware amortization":(cfg["gpu_purchase_usd"]*(1+shock["gpu_tariff"])+cfg["host_cost_gpu"])/(cfg["life_years"]*365*24),
+        fixed={"Hardware amortization":amortization_per_hour(cfg,shock["gpu_tariff"]),
                "Facility operations":cfg["facility_usd_gpu_hour"],"Idle electricity":cfg["idle_kw"]*energy}
         incremental=variable+(cfg["active_kw"]-cfg["idle_kw"])*energy/rate
     costs={}

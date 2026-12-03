@@ -64,7 +64,7 @@
       0.001,
       10000,
       "USD/GPU-hour",
-      "Inclusive rental, initial value from the Oregon H100 hosting quote"
+      "On-demand list price (Oregon H100 hosting quote); embeds lessor financing, utilisation risk and margin"
     ],
     "gpu_purchase_usd": [
       1,
@@ -82,7 +82,19 @@
       0.1,
       30,
       "years",
-      "Straight-line amortization life, zero residual value"
+      "Accounting amortization life (annuity at capital_rate; straight line when capital_rate is 0); economic life is not assumed equal"
+    ],
+    "capital_rate": [
+      0,
+      0.3,
+      "fraction/yr nominal pre-tax",
+      "ASSUMED cost of capital on owned hardware; default 0 reproduces the earlier straight-line cost. No observed series; 9.00-9.25% coupons verified; other rates company-reported, used as ASSUMED scenario labels"
+    ],
+    "residual_fraction": [
+      0,
+      0.5,
+      "fraction of acquisition cost",
+      "ASSUMED resale value after life_years; default 0. No secondary GPU price series (DATA_GAPS)"
     ],
     "facility_usd_gpu_hour": [
       0,

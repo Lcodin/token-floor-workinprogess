@@ -66,3 +66,10 @@ Built: `Event.channel_value`, `src/token_floor/simulator.py`, `config/m2_2_event
 -> `data/processed/m2_2/{paths.csv,summary.json}`, dashboard page "Event simulator 2026-2036", `tests/test_m2_2.py`,
 `reports/M2_2_event_simulator.md`. Tests: `python -m unittest discover -s tests` -> **64 tests, OK**. Not committed; needs
 QuantReviewer. Open: no cost of capital (Economist memo pending); M2.3 validation/sensitivity next, on authorization.
+
+## Update · M2.2 review fixes (3 Dec 2026)
+Applied QuantReviewer M2.2 findings 1-9 and Economist E1-E5 (not committed). Non-monotone threshold summaries; Owned and Rental run side by
+side (`basis` column, `sensitivity.csv`, dashboard); ASSUMED `workload_rebound`, `capital_rate`, `residual_fraction`; `market_out_of_bounds`
+flag; pass-through ineligible serves 0.0; "Credit tightening (ASSUMED mapping to grid_delay)" preset. Decisions #16-#17, gap logged in
+DATA_GAPS. Tests: `python -m unittest discover -s tests` -> **75 tests, OK**. Rebuild: `python scripts/run_m2_2.py`. Open: second
+QuantReviewer pass; M2.3 life sweep 3/4/5/6 and validation, on authorization.

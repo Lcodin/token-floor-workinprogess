@@ -153,42 +153,71 @@ def simulator(cfg, profile, limits):
     from token_floor.events import ScenarioSpec
     from token_floor.simulator import first_month_thresholds, load_config, month_label, run
     efficiencies, assumptions, scenarios, note = load_config()
+    bases = ("Rental", "Owned")
     st.caption("CONDITIONAL on ASSUMED inputs · Deterministic monthly scenario paths 2026-01 to 2036-12. Not a forecast; "
-               "no event has a probability. No cost of capital is modelled. EUR net of tax; EUR 5/10/20 are illustrative "
-               "thresholds, not observed or Spotify prices.")
+               "no event has a probability. EUR net of tax; EUR 5/10/20 are illustrative thresholds, not observed or "
+               "Spotify prices. Both cost bases are always shown: Rental is the on-demand list price (7.912 USD/GPU-h; embeds "
+               "lessor financing, utilisation risk and margin), Owned is amortized purchase plus facility and electricity at "
+               f"capital_rate {cfg['capital_rate']:.0%} and residual_fraction {cfg['residual_fraction']:.0%} (ASSUMED; "
+               "no observed series). The sidebar accounting basis does not change this page.")
     a, b, c = st.columns(3)
     scenario = a.selectbox("Event scenario", list(scenarios))
     efficiency = b.selectbox("Baseline efficiency case", list(efficiencies))
     regime = c.selectbox("Simulated commercial regime", REGIMES)
-    records = run(ScenarioSpec(efficiencies[efficiency], scenarios[scenario]), profile, cfg, assumptions, slo=limits)
-    frame = pd.DataFrame([dict(date=pd.Timestamp(month_label(r.month) + "-01"), month=month_label(r.month),
+    records = {basis: run(ScenarioSpec(efficiencies[efficiency], scenarios[scenario]), profile, {**cfg, "basis": basis},
+                          assumptions, slo=limits) for basis in bases}
+    frame = pd.DataFrame([dict(date=pd.Timestamp(month_label(r.month) + "-01"), month=month_label(r.month), basis=basis,
                                fee=r.outcomes[regime].fee_eur, eur_per_basket=r.outcomes[regime].eur_per_basket,
                                baskets_per_subscriber=r.outcomes[regime].baskets_per_subscriber,
                                sessions_served=r.outcomes[regime].sessions_served,
                                jobs_served=r.outcomes[regime].jobs_served, feasible=r.outcomes[regime].feasible,
                                clipped=", ".join(r.clipped_channels), active_events=", ".join(r.active_events))
-                          for r in records])
+                          for basis in bases for r in records[basis]])
     left, right = st.columns(2)
     for col, field, title in ((left, "fee", "Illustrative monthly fee (EUR)"),
                               (right, "eur_per_basket", "Sustainable cost (EUR per basket)")):
         col.subheader(title)
         col.altair_chart(alt.Chart(frame).mark_line().encode(
             x=alt.X("date:T", title="Month", axis=alt.Axis(format="%Y")),
-            y=alt.Y(field + ":Q", title=title, scale=alt.Scale(zero=False)),
-            tooltip=["month:N", alt.Tooltip(field + ":Q", format=".2f"), "active_events:N"]), width="stretch")
-    st.subheader("Illustrative threshold table")
-    first = first_month_thresholds(records, assumptions)
+            y=alt.Y(field + ":Q", title=title, scale=alt.Scale(zero=False)), color="basis:N",
+            tooltip=["month:N", "basis:N", alt.Tooltip(field + ":Q", format=".2f"), "active_events:N"]), width="stretch")
+    st.subheader("Illustrative threshold table: Owned vs Rental")
     show = lambda m: "not reached by 2036-12" if m is None else month_label(m)
-    st.dataframe(pd.DataFrame([{"Threshold (EUR)": int(fee), "Cost and capacity meet margin at this fee (first month)": show(first["cost_feasible"][fee]),
-                                f"{regime}: fee at or below threshold and feasible (first month)": show(first["regime_fee"][regime][fee])}
-                               for fee in first["cost_feasible"]]), hide_index=True)
-    st.caption("First column: households.thresholds() on that month's cost and capacity, independent of regime. Second column: "
-               "the selected regime's own fee must also be at or below the threshold. Workload: "
+    every = lambda m: "never (infeasible in 2036-12)" if m is None else month_label(m)
+    last = lambda m: "never infeasible" if m is None else month_label(m)
+    rows = []
+    for basis in bases:
+        first = first_month_thresholds(records[basis], assumptions)
+        for fee, r in first["cost_feasible"].items():
+            own = first["regime_fee"][regime][fee]
+            rows.append({"Basis": basis, "Threshold (EUR)": int(fee), "First reached in": show(r["first_reached"]),
+                         "Last infeasible month": last(r["last_infeasible_month"]),
+                         "Feasible every month from": every(r["feasible_every_month_from"]),
+                         "Infeasible spells after first reached": "; ".join(f"{month_label(x)}..{month_label(y)}"
+                                                                             for x, y in r["infeasible_spells"]) or "none",
+                         f"{regime}: fee at or below threshold and feasible (first reached in)": show(own["first_reached"])})
+    st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.caption("Feasibility is not monotone in time: an event can undo it, so 'first reached in' is never read as 'feasible "
+               "thereafter'; see the last infeasible month and the spells. Cost columns use households.thresholds() on each "
+               "month's cost, capacity and workload, independent of regime. Regime fee column: the regime's own fee must "
+               "also be at or below the threshold; under the default reference_cost the competitive pass-through fee cannot "
+               "go below EUR 15, so its EUR 5 and EUR 10 cells are unreachable by construction (at 2026-01 under Rental "
+               "pass-through gives EUR 18.16 vs the observed flat EUR 20). Workload: "
                f"{assumptions.human_sessions:g} human sessions and {assumptions.agent_jobs:g} agent jobs per subscriber, "
-               f"{assumptions.subscribers:,.0f} subscribers sharing the fleet, margin {assumptions.margin:.0%}. "
-               "Selected profile and fleet come from the sidebar scenario and inference laboratory settings.")
-    clip = frame[frame["clipped"] != ""]
+               f"{assumptions.subscribers:,.0f} subscribers sharing the fleet (ASSUMED fleet-per-subscriber ratio), margin "
+               f"{assumptions.margin:.0%}, workload_rebound {assumptions.workload_rebound:g} (ASSUMED). Under Rental, "
+               "energy_shock has no effect; 'Demand surge' equals 'No events' in consumer outputs (it moves only market "
+               "fields). Residual capacity is assumed sold at sustainable cost: planned load is 75% while subscriber fill "
+               "falls from about 70% to about 4% at 30%/yr.")
+    clip = frame[(frame["clipped"] != "") & (frame["basis"] == "Rental")]
     st.write(f"Months with clipped event channels: {len(clip)}" + (f" ({clip['clipped'].iloc[0]} first)" if len(clip) else ""))
+    sens = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "processed" / "m2_2" / "sensitivity.csv"
+    if sens.exists():
+        with st.expander("Sensitivity (no events, 30%/yr unless varied; rebuilt by scripts/run_m2_2.py)", expanded=False):
+            st.dataframe(pd.read_csv(sens, keep_default_na=False), hide_index=True)
+            st.caption("First month at which the threshold is met. Every value is ASSUMED; subscribers is an ASSUMED "
+                       "fleet-per-subscriber ratio. Capital-rate scenario labels (hyperscaler 6-8%, neocloud 10-13%) are ASSUMED; "
+                       "only 9.00-9.25% coupons were verified.")
     with st.expander("Monthly path", expanded=False):
         st.dataframe(frame.drop(columns="date"), hide_index=True)
     st.caption(note)

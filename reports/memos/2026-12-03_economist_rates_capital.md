@@ -101,3 +101,24 @@ changes. Sources were not re-verified by the main session.
    literature can inform r, asset lives and price rigidity. It cannot identify margins, subsidy tolerance or
    regime-switch timing, which stay ASSUMED.
 3. **No baseline r\* trend.** The cited sources disagree on its sign over 10 years.
+
+## Addendum (3 Dec 2026) · corrections after QuantReviewer refereeing
+- **Amazon.** Primary source: FY2024 10-K note R10, https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/R10.htm
+  - "a subset of our servers and networking equipment, effective January 1, 2025, from six years to five years".
+    The note gives an estimated impact of about USD 0.7bn lower 2025 operating income.
+  - The earlier 5→6 extension took effect on 1 Jan 2024.
+  - The R24 link is withdrawn.
+- **OpenAI ads.** The 9 Feb 2026 date is confirmed by https://openai.com/index/testing-ads-in-chatgpt/: "Today,
+  we're beginning to test ads in ChatGPT in the U.S." The test covers logged-in adults on the Free and Go
+  tiers. This page replaces the 16 Jan post as the source.
+- **CoreWeave.**
+  - Short-term debt rates: 12.3% (30 Jun 2025) and 9.6% (31 Dec 2024), weighted averages on short-term debt
+    only. Source: Q2 2025 10-Q,
+    https://www.sec.gov/Archives/edgar/data/1769628/000176962825000041/crwv-20250630.htm
+  - ">300 bp" reduction: FY2025 Letter to Shareholders,
+    https://s205.q4cdn.com/133937190/files/doc_financials/2025/ar/Letter-to-Shareholders.pdf. This is a
+    company claim, not an audited figure.
+  - 9.250% notes due 2030: priced May 2025.
+    https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Upsize-and-Pricing-of-2000-million-of-Senior-Notes/default.aspx
+- **Bottom line corrected.** The +15/+21/+32% figures apply to the amortization line only. On full Owned cost
+  per basket the effect is +10/+14/+21% at r = 6/8/12% with a 4-year life.
