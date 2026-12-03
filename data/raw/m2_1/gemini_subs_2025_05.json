@@ -1,0 +1,40 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://gemini.google/subscriptions",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250520190601/https://gemini.google/subscriptions",
+  "capture_sha256": "718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-05-20",
+      "plan": "Google AI Pro",
+      "price": 19.99,
+      "evidence": [
+        "Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month",
+        "Get more access to our most capable model 2.5 Pro"
+      ],
+      "features": [
+        {
+          "name": "Gemini 2.5 Pro",
+          "kind": "undisclosed"
+        }
+      ],
+      "note": "One free month excluded."
+    },
+    {
+      "date": "2025-05-20",
+      "plan": "Google AI Ultra",
+      "price": 249.99,
+      "evidence": [
+        "Google AI Ultra Unlock the highest level of access to the best of Google AI and exclusive features. $249.99 / month $124.99 / month for 3 months"
+      ],
+      "features": [],
+      "note": "Regular price. Introductory 3-month discount excluded."
+    }
+  ]
+}

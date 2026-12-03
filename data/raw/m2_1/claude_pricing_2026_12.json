@@ -1,0 +1,73 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://claude.com/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "Ultra For your longest tasks $200 Per month",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20261201033123/https://claude.com/pricing",
+  "capture_sha256": "8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69",
+  "tax": "excluded (page states prices exclude applicable tax)",
+  "observations": [
+    {
+      "date": "2026-12-01",
+      "plan": "Pro",
+      "price": 20,
+      "evidence": [
+        "$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.",
+        "Prices shown don't include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "undisclosed",
+          "note": "Usage limits apply"
+        }
+      ],
+      "note": "Monthly billing. Annual option USD 200 up front not used."
+    },
+    {
+      "date": "2026-12-01",
+      "plan": "Max",
+      "price": 100,
+      "evidence": [
+        "Max For all-day work $100 Per month",
+        "5x Pro usage every 5 hours and every week*",
+        "Prices shown don't include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": 5,
+          "unit": "multiple of Pro usage",
+          "reset": "5 hours and week"
+        }
+      ],
+      "credits": "USD 100/month API credits on Claude Platform"
+    },
+    {
+      "date": "2026-12-01",
+      "plan": "Ultra",
+      "price": 200,
+      "evidence": [
+        "Ultra For your longest tasks $200 Per month",
+        "No 5-hour limit ‡ 10x Pro usage every week*",
+        "$200 a month in API credits, up from $100 on Max",
+        "Prices shown don't include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": 10,
+          "unit": "multiple of Pro usage",
+          "reset": "week",
+          "service": "no 5-hour limit for verified accounts"
+        }
+      ],
+      "credits": "USD 200/month API credits on Claude Platform"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+source,scope,string,capture_sha256,status
+chatgpt_pricing_2024_01,source excerpt,$20 per user billed monthly,48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
+chatgpt_pricing_2024_01,Plus 2024-01-10,$20 per user billed monthly,48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
+chatgpt_pricing_2024_01,Plus 2024-01-10,"Access to GPT-4, our most capable model",48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
+chatgpt_pricing_2025_01,source excerpt,Pro $200 / month,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_01,Plus 2025-01-02,Plus $20 / month,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_01,Plus 2025-01-02,Limited access to o1 and o1-mini,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_01,Pro 200 2025-01-02,Pro $200 / month,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_01,Pro 200 2025-01-02,Unlimited* access to GPT-4o and o1,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_01,Pro 200 2025-01-02,Unlimited* access to advanced voice,dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9,verified
+chatgpt_pricing_2025_09,source excerpt,Unlimited subject to abuse guardrails.,d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+chatgpt_pricing_2025_09,Plus 2025-09-06,"Extended access to GPT-5, our flagship model",d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+chatgpt_pricing_2025_09,Plus 2025-09-06,$20 / month Get Plus Limits apply,d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+chatgpt_pricing_2025_09,Pro 200 2025-09-06,Unlimited access to GPT-5,d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+chatgpt_pricing_2025_09,Pro 200 2025-09-06,Unlimited subject to abuse guardrails.,d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+chatgpt_pricing_2025_09,Pro 200 2025-09-06,$200 / month Get Pro,d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848,verified
+claude,source excerpt,"5x more usage of our latest model, Claude 2, for a monthly price of $20 (US)",74a320ef2e4cc9f5255b44b66f29fec655b6eea49efd1963489aeba76f61acd8,verified
+claude_max_2025,source excerpt,5x more usage than Pro $100 per month,67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919,verified
+claude_max_2025,Max 5x 2025-04-09,"Apr 9, 2025",67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919,verified
+claude_max_2025,Max 5x 2025-04-09,5x more usage than Pro $100 per month,67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919,verified
+claude_max_2025,Max 20x 2025-04-09,"Apr 9, 2025",67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919,verified
+claude_max_2025,Max 20x 2025-04-09,20x more usage than Pro $200 per month,67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919,verified
+claude_pricing_2025_06,source excerpt,$17 Per month with annual subscription discount; $200 billed up front. $20 if billed monthly.,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_06,Pro 2025-06-03,$17 Per month with annual subscription discount; $200 billed up front. $20 if billed monthly.,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_06,Pro 2025-06-03,Prices shown do not include applicable tax.,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_06,Max 2025-06-03,Max Get the most out of Claude From $100 Per person billed monthly,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_06,Max 2025-06-03,Choose 5x or 20x more usage than Pro,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_06,Max 2025-06-03,Prices shown do not include applicable tax.,aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55,verified
+claude_pricing_2025_10,source excerpt,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2025_10,Pro 2025-10-01,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2025_10,Pro 2025-10-01,Prices shown don't include applicable tax.,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2025_10,Max 2025-10-01,Max Get the most out of Claude From $100 Per person billed monthly,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2025_10,Max 2025-10-01,Choose 5x or 20x more usage than Pro,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2025_10,Max 2025-10-01,Prices shown don't include applicable tax.,23bf3804142ea0456323e40ef60b19a0ac6a3537aa76bbebe60de51ac365c141,verified
+claude_pricing_2026_06,source excerpt,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_06,Pro 2026-06-01,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_06,Pro 2026-06-01,Prices shown don't include applicable tax.,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_06,Max 2026-06-01,Max Get the most out of Claude From $100 Per month,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_06,Max 2026-06-01,Choose 5x or 20x more usage than Pro,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_06,Max 2026-06-01,Prices shown don't include applicable tax.,1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf,verified
+claude_pricing_2026_12,source excerpt,Ultra For your longest tasks $200 Per month,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Pro 2026-12-01,$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Pro 2026-12-01,Prices shown don't include applicable tax.,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Max 2026-12-01,Max For all-day work $100 Per month,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Max 2026-12-01,5x Pro usage every 5 hours and every week*,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Max 2026-12-01,Prices shown don't include applicable tax.,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Ultra 2026-12-01,Ultra For your longest tasks $200 Per month,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Ultra 2026-12-01,No 5-hour limit ‡ 10x Pro usage every week*,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Ultra 2026-12-01,"$200 a month in API credits, up from $100 on Max",8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pricing_2026_12,Ultra 2026-12-01,Prices shown don't include applicable tax.,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+copilot,source excerpt,a new Copilot subscription for individuals priced at $20 per individual per month,3cd50dd9e2c0c7e98b9ebfc17652e696641060401ee68ed9b4da8e5502b31f1c,verified
+credits,source excerpt,"Max users will get $100 in credits per month, Ultra users will get $200",098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b,verified
+credits,Max 2026-10-07,"Max users will get $100 in credits per month, Ultra users will get $200",098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b,verified
+credits,Ultra 2026-10-07,"Max users will get $100 in credits per month, Ultra users will get $200",098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b,verified
+gemini,source excerpt,Gemini Advanced is available as part of our brand new Google One AI Premium Plan for $19.99/month,c93c701759c30cf4ea96138a6eb225a87fb51f535ee0b5bd0185dcad87d1655e,verified
+gemini_es_2025_10,source excerpt,Upgrade Spain,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_es_2025_10,Google AI Pro 2025-10-07,Upgrade Spain,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_es_2025_10,Google AI Pro 2025-10-07,21.99 EUR / month,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_es_2025_10,Google AI Pro 2025-10-07,Get higher access to our most capable model 2.5 Pro,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_es_2025_10,Google AI Ultra 2025-10-07,Upgrade Spain,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_es_2025_10,Google AI Ultra 2025-10-07,274.99 EUR / month,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_subs_2025_05,source excerpt,Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
+gemini_subs_2025_05,Google AI Pro 2025-05-20,Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
+gemini_subs_2025_05,Google AI Pro 2025-05-20,Get more access to our most capable model 2.5 Pro,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
+gemini_subs_2025_05,Google AI Ultra 2025-05-20,Google AI Ultra Unlock the highest level of access to the best of Google AI and exclusive features. $249.99 / month $124.99 / month for 3 months,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
+gemini_subs_2026_01,source excerpt,Get higher access to our most intelligent model 3 Pro,9a9a4386924389433fe97a63f37e08676a9e4a2a21623121535d65ad38efbf17,verified
+gemini_subs_2026_01,Google AI Pro 2026-01-05,Google AI Pro 1 Get higher access to new and powerful features to boost your productivity and creativity. $19.99 / month,9a9a4386924389433fe97a63f37e08676a9e4a2a21623121535d65ad38efbf17,verified
+gemini_subs_2026_01,Google AI Pro 2026-01-05,Get higher access to our most intelligent model 3 Pro,9a9a4386924389433fe97a63f37e08676a9e4a2a21623121535d65ad38efbf17,verified
+gemini_subs_2026_01,Google AI Ultra 2026-01-05,$249.99 / month $124.99 / month for 3 months,9a9a4386924389433fe97a63f37e08676a9e4a2a21623121535d65ad38efbf17,verified
+go,source excerpt,"In the US, Go is available for $8 per month.",d4b1c49a6208982c5a1ec528745c88fbe03aa7c4d9ddcb26cf2081ee8a35a6a0,verified
+google_one_2025_01,source excerpt,AI Premium (2 TB) $19.99/mo,abcfc29a14e971f1ed803f78c03170cd30990a47edf7e1bba260efdf0b584720,verified
+google_one_2025_01,Google One AI Premium 2025-01-01,AI Premium (2 TB) $19.99/mo,abcfc29a14e971f1ed803f78c03170cd30990a47edf7e1bba260efdf0b584720,verified
+google_one_2025_01,Google One AI Premium 2025-01-01,Get Gemini Advanced with our 1.5 Pro model,abcfc29a14e971f1ed803f78c03170cd30990a47edf7e1bba260efdf0b584720,verified
+google_ultra,source excerpt,Google AI Ultra is available today in the U.S. for $249.99/month,e2a695147ec96e5a1d6583c8ba852100788171fc42ee3b4fd018a83ab0f4a44f,verified
+grok,source excerpt,"Premium $30/month The benefits of SuperGrok, Cursor Pro, and X Premium+",bc885d7aa4b8320a90a0481e2fb159272ce10d18350c28ef8b5ed7957373d97e,verified
+notes,source excerpt,Pro ($100/month): Up to 15 hours with GPT-Live-1.,de0017c2330417cd8787de4c3752da8f966aff6454644e3cbc4cd5f373702fff,verified
+perplexity,source excerpt,Perplexity Pro is $20/month or $200/year,,no local capture
+plus,source excerpt,will be available for $20/month,891544debf34eabe2be5b973f15b93880721cfbb929bef1c78f00ad3a252e813,verified
+plus_help,source excerpt,These limits may vary based on system conditions.,3c235e383458e36c4e3273c8442d7f6830ea5ad65d241923bff8b445a32ba707,verified
+pro,source excerpt,"This plan includes unlimited access to our smartest model, OpenAI o1",da5fc4738ba151afa68f5c863613631e90f33b93b799a1133133e16ab456ad64,verified
+pro_tiers,source excerpt,Pro 200 is also available for new subscriptions again.,291d93f2c3ed165186253a0eda422105404a6d73c1e7c89fdbd40127b8b3110a,verified
+research,source excerpt,up to 100 queries per month. Plus and Team users will get access next,905d338b1e9464c9b90650435d4cb364e420e0bfe9139f45c646202ca16e25c6,verified
+spain,source excerpt,"22,00 €/mes",5965b2c5472aaca1cd66ea5b0d07a971b961fee72fc27eb1f6c760042084b21b,not found in capture

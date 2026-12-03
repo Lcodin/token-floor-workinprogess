@@ -1,0 +1,50 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://www.anthropic.com/news/max-plan",
+  "type": "announcement (archived)",
+  "region": "USD reference",
+  "excerpt": "5x more usage than Pro $100 per month",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250409192246/https://www.anthropic.com/news/max-plan",
+  "capture_sha256": "67cbef12f5ac01c3566287bb7b0c1988bb9039b262889301e0526ab007ea8919",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-04-09",
+      "effective_date": "2025-04-09",
+      "plan": "Max 5x",
+      "price": 100,
+      "evidence": [
+        "Apr 9, 2025",
+        "5x more usage than Pro $100 per month"
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": 5,
+          "unit": "multiple of Pro usage"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-09",
+      "effective_date": "2025-04-09",
+      "plan": "Max 20x",
+      "price": 200,
+      "evidence": [
+        "Apr 9, 2025",
+        "20x more usage than Pro $200 per month"
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": 20,
+          "unit": "multiple of Pro usage"
+        }
+      ]
+    }
+  ]
+}

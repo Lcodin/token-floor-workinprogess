@@ -1,0 +1,60 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/chatgpt/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "Pro $200 / month",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250102205148/https://openai.com/chatgpt/pricing",
+  "capture_sha256": "dccd8a8b03005cef5c227d58d442a646dee61a1263e965ec57d873a5a20606c9",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-01-02",
+      "plan": "Plus",
+      "price": 20,
+      "evidence": [
+        "Plus $20 / month",
+        "Limited access to o1 and o1-mini"
+      ],
+      "features": [
+        {
+          "name": "o1",
+          "kind": "undisclosed"
+        },
+        {
+          "name": "o1-mini",
+          "kind": "undisclosed"
+        }
+      ]
+    },
+    {
+      "date": "2025-01-02",
+      "plan": "Pro 200",
+      "price": 200,
+      "evidence": [
+        "Pro $200 / month",
+        "Unlimited* access to GPT-4o and o1",
+        "Unlimited* access to advanced voice"
+      ],
+      "features": [
+        {
+          "name": "o1",
+          "kind": "documented unlimited",
+          "service": "asterisked terms"
+        },
+        {
+          "name": "GPT-4o",
+          "kind": "documented unlimited",
+          "service": "asterisked terms"
+        },
+        {
+          "name": "Advanced Voice",
+          "kind": "documented unlimited",
+          "service": "asterisked terms"
+        }
+      ]
+    }
+  ]
+}

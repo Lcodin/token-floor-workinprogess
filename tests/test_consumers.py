@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from build_consumer import build
-from token_floor.consumer_history import PANEL, access_price, bundle, diffusion, read_panel
+from token_floor.consumer_history import (PANEL, access_price, api_equivalent_value, bundle, bundle_timeline,
+                                          chronological_baselines, diffusion, read_panel)
 from token_floor.households import REGIMES, Supply, Workload, affordability, commercial, feasibility
 
 
@@ -16,7 +17,8 @@ class Panel(unittest.TestCase):
     def test_build_and_traceability(self):
         with tempfile.TemporaryDirectory() as tmp:
             build(out=Path(tmp))
-            for path in [ *PANEL.glob("*.csv"), PANEL / "metrics.json"]:
+            built = ["sources", "observations", "prices", "access", "coverage"]
+            for path in [*(PANEL / (n + ".csv") for n in built), PANEL / "metrics.json"]:
                 self.assertEqual(path.read_text(encoding="utf-8"), (Path(tmp)/path.name).read_text(encoding="utf-8"))
         def read(name):
             with (PANEL / (name+".csv")).open(encoding="utf-8", newline="") as stream:
@@ -51,6 +53,41 @@ class Panel(unittest.TestCase):
         self.assertEqual((lag["days"],lag["censored"]),(23,False))
         pending = diffusion(rows,"Astra Ultrafast",prefix+"Pro 500",prefix+"Pro 100","2026-09-29","2026-12-03")
         self.assertEqual((pending["days"],pending["censored"]),(65,True))
+
+
+    def test_evidence_check_and_corrections(self):
+        with (PANEL / "evidence_check.csv").open(encoding="utf-8", newline="") as stream:
+            checks = list(csv.DictReader(stream))
+        failures = {(r["source"], r["status"]) for r in checks if r["status"] != "verified"}
+        # Only the two disclosed exceptions: a 403 page and a client-rendered page.
+        self.assertEqual(failures, {("perplexity", "no local capture"), ("spain", "not found in capture")})
+        plans = {r["plan_id"] for r in read_panel() if r["source"] == "credits"}
+        self.assertEqual(plans, {"Anthropic/Claude/Max", "Anthropic/Claude/Ultra"})
+        archived = [r for r in read_panel() if r["archive_url"]]
+        self.assertTrue(archived and all(r["evidence"] for r in archived))
+
+    def test_baselines_are_prior_only(self):
+        def row(day, price, plan="P/X/A", basis="list"):
+            return dict(plan_id=plan, region="R", currency="USD", date=day, price=price, price_basis=basis)
+        rows = [row("2024-01-01", 10), row("2024-07-01", 20), row("2025-01-01", 40), row("2025-02-01", 99, basis="from")]
+        result = chronological_baselines(rows)
+        self.assertEqual(result["n_targets"], 2)
+        first, second = result["targets"]
+        self.assertIsNone(first["trend"])
+        self.assertEqual((first["constant"], first["constant_abs_error"]), (10, 10))
+        # Trend through 10 -> 20 over 182 days, extrapolated 184 days: slightly above 40.
+        self.assertAlmostEqual(second["trend"], 20 * 2 ** (184 / 182), places=4)
+        self.assertEqual(result["nominal_changes_within_series"], 2)
+
+    def test_bundle_and_api_equivalent(self):
+        rows = read_panel()
+        timeline = bundle_timeline(rows)
+        self.assertTrue(all(19.99 <= r["price"] <= 20 for r in timeline))
+        self.assertEqual(len({r["plan"].split("/")[0] for r in timeline}), 5)
+        self.assertIsNone(api_equivalent_value(None, 3))
+        self.assertEqual(api_equivalent_value(2, 3), 6)
+        with self.assertRaises(ValueError):
+            api_equivalent_value(-1, 3)
 
 
 class Subscriber(unittest.TestCase):

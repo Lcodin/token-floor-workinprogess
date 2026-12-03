@@ -1,35 +1,58 @@
-id,source,plan_id,date,effective_date,region,ads,additional_credits,notes
-Anthropic/Claude/Pro|US|2023-09-07,claude,Anthropic/Claude/Pro,2023-09-07,2023-09-07,US,,,
-Microsoft/Copilot/Pro|US|2024-01-15,copilot,Microsoft/Copilot/Pro,2024-01-15,,US,,,
-Anthropic/Claude/Max 5x|USD reference|2026-10-07,credits,Anthropic/Claude/Max 5x,2026-10-07,,USD reference,,USD 100/month on Claude Platform,Announced for rollout this week. Credit face value only.
-Anthropic/Claude/Max 20x|USD reference|2026-10-07,credits,Anthropic/Claude/Max 20x,2026-10-07,,USD reference,,USD 200/month on Claude Platform,Announced for rollout this week. Credit face value only.
-Google/Gemini/Google One AI Premium|USD reference|2024-02-08,gemini,Google/Gemini/Google One AI Premium,2024-02-08,,USD reference,,,Standard recurring price after introductory trial.
-OpenAI/ChatGPT/Go|US|2026-01-16,go,OpenAI/ChatGPT/Go,2026-01-16,2026-01-16,US,US test planned,,
-OpenAI/ChatGPT/Plus|US|2026-01-16,go,OpenAI/ChatGPT/Plus,2026-01-16,,US,ad-free,,
-OpenAI/ChatGPT/Pro 200|US|2026-01-16,go,OpenAI/ChatGPT/Pro 200,2026-01-16,,US,ad-free,,
-Google/Gemini/Google AI Ultra|US|2025-05-20,google_ultra,Google/Gemini/Google AI Ultra,2025-05-20,2025-05-20,US,,,Regular price. Early access. Introductory discount excluded.
-xAI/The X Subscription/Plus|USD reference|2026-10-12,grok,xAI/The X Subscription/Plus,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
-xAI/The X Subscription/Premium|USD reference|2026-10-12,grok,xAI/The X Subscription/Premium,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
-xAI/The X Subscription/Super|USD reference|2026-10-12,grok,xAI/The X Subscription/Super,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
-xAI/The X Subscription/Ultra|USD reference|2026-10-12,grok,xAI/The X Subscription/Ultra,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
-OpenAI/ChatGPT/Plus|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Plus,2026-04-09,,USD reference,,,Weekly session allocation rebalanced.
-OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 100,2026-04-09,,USD reference,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 200,2026-04-09,,USD reference,,,Codex promotion continued.
-OpenAI/ChatGPT/Plus|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Plus,2026-09-09,,USD reference,,,
-OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 100,2026-09-09,,USD reference,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 200,2026-09-09,,USD reference,,,
-OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,notes,OpenAI/ChatGPT/Pro 500,2026-09-29,,USD reference,,,
-OpenAI/ChatGPT/Plus|US|2026-12-02,notes,OpenAI/ChatGPT/Plus,2026-12-02,,US,,,
-Perplexity/Perplexity/Pro|USD reference|2026-12-03,perplexity,Perplexity/Perplexity/Pro,2026-12-03,,USD reference,,,
-OpenAI/ChatGPT/Plus|US|2023-02-01,plus,OpenAI/ChatGPT/Plus,2023-02-01,,US,,,US pilot. Peak-time access and faster responses.
-OpenAI/ChatGPT/Plus|USD reference|2026-12-03,plus_help,OpenAI/ChatGPT/Plus,2026-12-03,,USD reference,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,pro,OpenAI/ChatGPT/Pro 200,2024-12-05,,USD reference,,,
-OpenAI/ChatGPT/Pro 100|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 100,2026-12-03,,USD reference,,,Ultrafast excluded.
-OpenAI/ChatGPT/Pro 200|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 200,2026-12-03,,USD reference,,,Ultrafast limited to GPT-6.2 Sol in Codex. Sign-ups reopened.
-OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 500,2026-12-03,,USD reference,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02,research,OpenAI/ChatGPT/Pro 200,2025-02-02,2025-02-02,USD reference,,,
-OpenAI/ChatGPT/Plus|USD reference|2025-02-25,research,OpenAI/ChatGPT/Plus,2025-02-25,2025-02-25,USD reference,,,
-OpenAI/ChatGPT/Plus|USD reference|2025-04-24,research,OpenAI/ChatGPT/Plus,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.
-OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24,research,OpenAI/ChatGPT/Pro 200,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.
-OpenAI/ChatGPT/Free|USD reference|2025-04-24,research,OpenAI/ChatGPT/Free,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.
-Microsoft/Microsoft 365/Premium|ES|2026-12-03,spain,Microsoft/Microsoft 365/Premium,2026-12-03,,ES,,,Office suite bundle. Regular monthly renewal.
+id,source,plan_id,date,effective_date,region,ads,additional_credits,notes,evidence
+OpenAI/ChatGPT/Plus|USD reference|2024-01-10,chatgpt_pricing_2024_01,OpenAI/ChatGPT/Plus,2024-01-10,,USD reference,,,,"$20 per user billed monthly | Access to GPT-4, our most capable model"
+OpenAI/ChatGPT/Plus|USD reference|2025-01-02,chatgpt_pricing_2025_01,OpenAI/ChatGPT/Plus,2025-01-02,,USD reference,,,,Plus $20 / month | Limited access to o1 and o1-mini
+OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,chatgpt_pricing_2025_01,OpenAI/ChatGPT/Pro 200,2025-01-02,,USD reference,,,,Pro $200 / month | Unlimited* access to GPT-4o and o1 | Unlimited* access to advanced voice
+OpenAI/ChatGPT/Plus|USD reference|2025-09-06,chatgpt_pricing_2025_09,OpenAI/ChatGPT/Plus,2025-09-06,,USD reference,,,,"Extended access to GPT-5, our flagship model | $20 / month Get Plus Limits apply"
+OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06,chatgpt_pricing_2025_09,OpenAI/ChatGPT/Pro 200,2025-09-06,,USD reference,,,,Unlimited access to GPT-5 | Unlimited subject to abuse guardrails. | $200 / month Get Pro
+Anthropic/Claude/Pro|US|2023-09-07,claude,Anthropic/Claude/Pro,2023-09-07,2023-09-07,US,,,,
+Anthropic/Claude/Max 5x|USD reference|2025-04-09,claude_max_2025,Anthropic/Claude/Max 5x,2025-04-09,2025-04-09,USD reference,,,,"Apr 9, 2025 | 5x more usage than Pro $100 per month"
+Anthropic/Claude/Max 20x|USD reference|2025-04-09,claude_max_2025,Anthropic/Claude/Max 20x,2025-04-09,2025-04-09,USD reference,,,,"Apr 9, 2025 | 20x more usage than Pro $200 per month"
+Anthropic/Claude/Pro|USD reference|2025-06-03,claude_pricing_2025_06,Anthropic/Claude/Pro,2025-06-03,,USD reference,,,Monthly billing. Annual option USD 200 up front not used.,$17 Per month with annual subscription discount; $200 billed up front. $20 if billed monthly. | Prices shown do not include applicable tax.
+Anthropic/Claude/Max|USD reference|2025-06-03,claude_pricing_2025_06,Anthropic/Claude/Max,2025-06-03,,USD reference,,,Displayed as a starting price for the Max family; the 20x tier price is not shown in this snapshot.,Max Get the most out of Claude From $100 Per person billed monthly | Choose 5x or 20x more usage than Pro | Prices shown do not include applicable tax.
+Anthropic/Claude/Pro|USD reference|2025-10-01,claude_pricing_2025_10,Anthropic/Claude/Pro,2025-10-01,,USD reference,,,Monthly billing. Annual option USD 200 up front not used.,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly. | Prices shown don't include applicable tax.
+Anthropic/Claude/Max|USD reference|2025-10-01,claude_pricing_2025_10,Anthropic/Claude/Max,2025-10-01,,USD reference,,,Displayed as a starting price for the Max family; the 20x tier price is not shown in this snapshot.,Max Get the most out of Claude From $100 Per person billed monthly | Choose 5x or 20x more usage than Pro | Prices shown don't include applicable tax.
+Anthropic/Claude/Pro|USD reference|2026-06-01,claude_pricing_2026_06,Anthropic/Claude/Pro,2026-06-01,,USD reference,,,Monthly billing. Annual option USD 200 up front not used.,$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly. | Prices shown don't include applicable tax.
+Anthropic/Claude/Max|USD reference|2026-06-01,claude_pricing_2026_06,Anthropic/Claude/Max,2026-06-01,,USD reference,,,Displayed as a starting price for the Max family; the 20x tier price is not shown in this snapshot.,Max Get the most out of Claude From $100 Per month | Choose 5x or 20x more usage than Pro | Prices shown don't include applicable tax.
+Anthropic/Claude/Pro|USD reference|2026-12-01,claude_pricing_2026_12,Anthropic/Claude/Pro,2026-12-01,,USD reference,,,Monthly billing. Annual option USD 200 up front not used.,$17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly. | Prices shown don't include applicable tax.
+Anthropic/Claude/Max|USD reference|2026-12-01,claude_pricing_2026_12,Anthropic/Claude/Max,2026-12-01,,USD reference,,USD 100/month API credits on Claude Platform,,Max For all-day work $100 Per month | 5x Pro usage every 5 hours and every week* | Prices shown don't include applicable tax.
+Anthropic/Claude/Ultra|USD reference|2026-12-01,claude_pricing_2026_12,Anthropic/Claude/Ultra,2026-12-01,,USD reference,,USD 200/month API credits on Claude Platform,,"Ultra For your longest tasks $200 Per month | No 5-hour limit ‡ 10x Pro usage every week* | $200 a month in API credits, up from $100 on Max | Prices shown don't include applicable tax."
+Microsoft/Copilot/Pro|US|2024-01-15,copilot,Microsoft/Copilot/Pro,2024-01-15,,US,,,,
+Anthropic/Claude/Max|USD reference|2026-10-07,credits,Anthropic/Claude/Max,2026-10-07,,USD reference,,USD 100/month on Claude Platform,Announced for rollout this week. Credit face value only.,"Max users will get $100 in credits per month, Ultra users will get $200"
+Anthropic/Claude/Ultra|USD reference|2026-10-07,credits,Anthropic/Claude/Ultra,2026-10-07,,USD reference,,USD 200/month on Claude Platform,Announced for rollout this week. Credit face value only.,"Max users will get $100 in credits per month, Ultra users will get $200"
+Google/Gemini/Google One AI Premium|USD reference|2024-02-08,gemini,Google/Gemini/Google One AI Premium,2024-02-08,,USD reference,,,Standard recurring price after introductory trial.,
+Google/Gemini/Google AI Pro|ES|2025-10-07,gemini_es_2025_10,Google/Gemini/Google AI Pro,2025-10-07,,ES,,,Country selector reads Spain. One free month excluded.,Upgrade Spain | 21.99 EUR / month | Get higher access to our most capable model 2.5 Pro
+Google/Gemini/Google AI Ultra|ES|2025-10-07,gemini_es_2025_10,Google/Gemini/Google AI Ultra,2025-10-07,,ES,,,Country selector reads Spain. Introductory 3-month discount excluded.,Upgrade Spain | 274.99 EUR / month
+Google/Gemini/Google AI Pro|USD reference|2025-05-20,gemini_subs_2025_05,Google/Gemini/Google AI Pro,2025-05-20,,USD reference,,,One free month excluded.,Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month | Get more access to our most capable model 2.5 Pro
+Google/Gemini/Google AI Ultra|USD reference|2025-05-20,gemini_subs_2025_05,Google/Gemini/Google AI Ultra,2025-05-20,,USD reference,,,Regular price. Introductory 3-month discount excluded.,Google AI Ultra Unlock the highest level of access to the best of Google AI and exclusive features. $249.99 / month $124.99 / month for 3 months
+Google/Gemini/Google AI Pro|USD reference|2026-01-05,gemini_subs_2026_01,Google/Gemini/Google AI Pro,2026-01-05,,USD reference,,,One free month excluded.,Google AI Pro 1 Get higher access to new and powerful features to boost your productivity and creativity. $19.99 / month | Get higher access to our most intelligent model 3 Pro
+Google/Gemini/Google AI Ultra|USD reference|2026-01-05,gemini_subs_2026_01,Google/Gemini/Google AI Ultra,2026-01-05,,USD reference,,,Regular price. Introductory 3-month discount excluded.,$249.99 / month $124.99 / month for 3 months
+OpenAI/ChatGPT/Go|US|2026-01-16,go,OpenAI/ChatGPT/Go,2026-01-16,2026-01-16,US,US test planned,,,
+OpenAI/ChatGPT/Plus|US|2026-01-16,go,OpenAI/ChatGPT/Plus,2026-01-16,,US,ad-free,,,
+OpenAI/ChatGPT/Pro 200|US|2026-01-16,go,OpenAI/ChatGPT/Pro 200,2026-01-16,,US,ad-free,,,
+Google/Gemini/Google One AI Premium|USD reference|2025-01-01,google_one_2025_01,Google/Gemini/Google One AI Premium,2025-01-01,,USD reference,,,Bundle includes 2 TB storage.,AI Premium (2 TB) $19.99/mo | Get Gemini Advanced with our 1.5 Pro model
+Google/Gemini/Google AI Ultra|US|2025-05-20,google_ultra,Google/Gemini/Google AI Ultra,2025-05-20,2025-05-20,US,,,Regular price. Early access. Introductory discount excluded.,
+xAI/The X Subscription/Plus|USD reference|2026-10-12,grok,xAI/The X Subscription/Plus,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.,
+xAI/The X Subscription/Premium|USD reference|2026-10-12,grok,xAI/The X Subscription/Premium,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.,
+xAI/The X Subscription/Super|USD reference|2026-10-12,grok,xAI/The X Subscription/Super,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.,
+xAI/The X Subscription/Ultra|USD reference|2026-10-12,grok,xAI/The X Subscription/Ultra,2026-10-12,2026-10-12,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.,
+OpenAI/ChatGPT/Plus|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Plus,2026-04-09,,USD reference,,,Weekly session allocation rebalanced.,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 100,2026-04-09,,USD reference,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 200,2026-04-09,,USD reference,,,Codex promotion continued.,
+OpenAI/ChatGPT/Plus|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Plus,2026-09-09,,USD reference,,,,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 100,2026-09-09,,USD reference,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 200,2026-09-09,,USD reference,,,,
+OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,notes,OpenAI/ChatGPT/Pro 500,2026-09-29,,USD reference,,,,
+OpenAI/ChatGPT/Plus|US|2026-12-02,notes,OpenAI/ChatGPT/Plus,2026-12-02,,US,,,,
+Perplexity/Perplexity/Pro|USD reference|2026-12-03,perplexity,Perplexity/Perplexity/Pro,2026-12-03,,USD reference,,,,
+OpenAI/ChatGPT/Plus|US|2023-02-01,plus,OpenAI/ChatGPT/Plus,2023-02-01,,US,,,US pilot. Peak-time access and faster responses.,
+OpenAI/ChatGPT/Plus|USD reference|2026-12-03,plus_help,OpenAI/ChatGPT/Plus,2026-12-03,,USD reference,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,pro,OpenAI/ChatGPT/Pro 200,2024-12-05,,USD reference,,,,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 100,2026-12-03,,USD reference,,,Ultrafast excluded.,
+OpenAI/ChatGPT/Pro 200|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 200,2026-12-03,,USD reference,,,Ultrafast limited to GPT-6.2 Sol in Codex. Sign-ups reopened.,
+OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,pro_tiers,OpenAI/ChatGPT/Pro 500,2026-12-03,,USD reference,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02,research,OpenAI/ChatGPT/Pro 200,2025-02-02,2025-02-02,USD reference,,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-25,research,OpenAI/ChatGPT/Plus,2025-02-25,2025-02-25,USD reference,,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-04-24,research,OpenAI/ChatGPT/Plus,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24,research,OpenAI/ChatGPT/Pro 200,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.,
+OpenAI/ChatGPT/Free|USD reference|2025-04-24,research,OpenAI/ChatGPT/Free,2025-04-24,2025-04-24,USD reference,,,Includes lightweight version. Full-version quota unavailable.,
+Microsoft/Microsoft 365/Premium|ES|2026-12-03,spain,Microsoft/Microsoft 365/Premium,2026-12-03,,ES,,,Office suite bundle. Regular monthly renewal.,

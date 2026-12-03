@@ -1,0 +1,30 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://one.google.com/about/plans",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "AI Premium (2 TB) $19.99/mo",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250101193853/https://one.google.com/about/plans",
+  "capture_sha256": "abcfc29a14e971f1ed803f78c03170cd30990a47edf7e1bba260efdf0b584720",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-01-01",
+      "plan": "Google One AI Premium",
+      "price": 19.99,
+      "evidence": [
+        "AI Premium (2 TB) $19.99/mo",
+        "Get Gemini Advanced with our 1.5 Pro model"
+      ],
+      "features": [
+        {
+          "name": "Gemini 1.5 Pro (Gemini Advanced)",
+          "kind": "missing"
+        }
+      ],
+      "note": "Bundle includes 2 TB storage."
+    }
+  ]
+}

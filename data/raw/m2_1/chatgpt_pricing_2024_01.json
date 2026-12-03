@@ -1,0 +1,29 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/chatgpt/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "$20 per user billed monthly",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20240110204456/https://openai.com/chatgpt/pricing",
+  "capture_sha256": "48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2024-01-10",
+      "plan": "Plus",
+      "price": 20,
+      "evidence": [
+        "$20 per user billed monthly",
+        "Access to GPT-4, our most capable model"
+      ],
+      "features": [
+        {
+          "name": "GPT-4",
+          "kind": "missing"
+        }
+      ]
+    }
+  ]
+}

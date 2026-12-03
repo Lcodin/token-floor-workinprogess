@@ -1,0 +1,51 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://www.anthropic.com/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "$17 Per month with annual subscription discount; $200 billed up front. $20 if billed monthly.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250603033741/https://www.anthropic.com/pricing",
+  "capture_sha256": "aa872da9553d99a1155acf2c4f17b71b2c932377db7ac3844ce675a63ba7dd55",
+  "tax": "excluded (page states prices exclude applicable tax)",
+  "observations": [
+    {
+      "date": "2025-06-03",
+      "plan": "Pro",
+      "price": 20,
+      "evidence": [
+        "$17 Per month with annual subscription discount; $200 billed up front. $20 if billed monthly.",
+        "Prices shown do not include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "undisclosed",
+          "note": "Usage limits apply"
+        }
+      ],
+      "note": "Monthly billing. Annual option USD 200 up front not used."
+    },
+    {
+      "date": "2025-06-03",
+      "plan": "Max",
+      "price": 100,
+      "price_basis": "from",
+      "evidence": [
+        "Max Get the most out of Claude From $100 Per person billed monthly",
+        "Choose 5x or 20x more usage than Pro",
+        "Prices shown do not include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": "5 or 20",
+          "unit": "multiple of Pro usage (tier choice)"
+        }
+      ],
+      "note": "Displayed as a starting price for the Max family; the 20x tier price is not shown in this snapshot."
+    }
+  ]
+}

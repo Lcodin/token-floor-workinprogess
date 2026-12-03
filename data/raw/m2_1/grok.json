@@ -6,7 +6,7 @@
   "region": "USD reference",
   "retrieved": "2026-12-03",
   "archive_url": null,
-  "excerpt": "Premium | $30/month",
+  "excerpt": "Premium $30/month The benefits of SuperGrok, Cursor Pro, and X Premium+",
   "observations": [
     {
       "date": "2026-10-12",
@@ -66,5 +66,6 @@
       "note": "Global rollout. Top-ups for third-party models on eligible plans.",
       "effective_date": "2026-10-12"
     }
-  ]
+  ],
+  "correction": "2026-12-03: excerpt replaced with verbatim text; the earlier table-formatted string was not literal."
 }

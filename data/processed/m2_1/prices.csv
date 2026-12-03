@@ -1,26 +1,49 @@
-id,amount,currency,frequency,tax
-Anthropic/Claude/Pro|US|2023-09-07,20,USD,monthly,unstated
-Microsoft/Copilot/Pro|US|2024-01-15,20,USD,monthly,unstated
-Google/Gemini/Google One AI Premium|USD reference|2024-02-08,19.99,USD,monthly,unstated
-OpenAI/ChatGPT/Go|US|2026-01-16,8,USD,monthly,unstated
-OpenAI/ChatGPT/Plus|US|2026-01-16,20,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 200|US|2026-01-16,200,USD,monthly,unstated
-Google/Gemini/Google AI Ultra|US|2025-05-20,249.99,USD,monthly,unstated
-xAI/The X Subscription/Plus|USD reference|2026-10-12,8,USD,monthly,unstated
-xAI/The X Subscription/Premium|USD reference|2026-10-12,30,USD,monthly,unstated
-xAI/The X Subscription/Super|USD reference|2026-10-12,100,USD,monthly,unstated
-xAI/The X Subscription/Ultra|USD reference|2026-10-12,200,USD,monthly,unstated
-OpenAI/ChatGPT/Plus|USD reference|2026-04-09,20,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,100,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09,200,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,100,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,200,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,500,USD,monthly,unstated
-Perplexity/Perplexity/Pro|USD reference|2026-12-03,20,USD,monthly,unstated
-OpenAI/ChatGPT/Plus|US|2023-02-01,20,USD,monthly,unstated
-OpenAI/ChatGPT/Plus|USD reference|2026-12-03,20,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,200,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 100|USD reference|2026-12-03,100,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 200|USD reference|2026-12-03,200,USD,monthly,unstated
-OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,500,USD,monthly,unstated
-Microsoft/Microsoft 365/Premium|ES|2026-12-03,22,EUR,monthly,unstated
+id,amount,currency,frequency,price_basis,tax
+OpenAI/ChatGPT/Plus|USD reference|2024-01-10,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|USD reference|2025-01-02,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|USD reference|2025-09-06,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06,200,USD,monthly,list,unstated
+Anthropic/Claude/Pro|US|2023-09-07,20,USD,monthly,list,unstated
+Anthropic/Claude/Max 5x|USD reference|2025-04-09,100,USD,monthly,list,unstated
+Anthropic/Claude/Max 20x|USD reference|2025-04-09,200,USD,monthly,list,unstated
+Anthropic/Claude/Pro|USD reference|2025-06-03,20,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Max|USD reference|2025-06-03,100,USD,monthly,from,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Pro|USD reference|2025-10-01,20,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Max|USD reference|2025-10-01,100,USD,monthly,from,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Pro|USD reference|2026-06-01,20,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Max|USD reference|2026-06-01,100,USD,monthly,from,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Pro|USD reference|2026-12-01,20,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Max|USD reference|2026-12-01,100,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Anthropic/Claude/Ultra|USD reference|2026-12-01,200,USD,monthly,list,excluded (page states prices exclude applicable tax)
+Microsoft/Copilot/Pro|US|2024-01-15,20,USD,monthly,list,unstated
+Google/Gemini/Google One AI Premium|USD reference|2024-02-08,19.99,USD,monthly,list,unstated
+Google/Gemini/Google AI Pro|ES|2025-10-07,21.99,EUR,monthly,list,unstated
+Google/Gemini/Google AI Ultra|ES|2025-10-07,274.99,EUR,monthly,list,unstated
+Google/Gemini/Google AI Pro|USD reference|2025-05-20,19.99,USD,monthly,list,unstated
+Google/Gemini/Google AI Ultra|USD reference|2025-05-20,249.99,USD,monthly,list,unstated
+Google/Gemini/Google AI Pro|USD reference|2026-01-05,19.99,USD,monthly,list,unstated
+Google/Gemini/Google AI Ultra|USD reference|2026-01-05,249.99,USD,monthly,list,unstated
+OpenAI/ChatGPT/Go|US|2026-01-16,8,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|US|2026-01-16,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|US|2026-01-16,200,USD,monthly,list,unstated
+Google/Gemini/Google One AI Premium|USD reference|2025-01-01,19.99,USD,monthly,list,unstated
+Google/Gemini/Google AI Ultra|US|2025-05-20,249.99,USD,monthly,list,unstated
+xAI/The X Subscription/Plus|USD reference|2026-10-12,8,USD,monthly,list,unstated
+xAI/The X Subscription/Premium|USD reference|2026-10-12,30,USD,monthly,list,unstated
+xAI/The X Subscription/Super|USD reference|2026-10-12,100,USD,monthly,list,unstated
+xAI/The X Subscription/Ultra|USD reference|2026-10-12,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|USD reference|2026-04-09,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,100,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,100,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,500,USD,monthly,list,unstated
+Perplexity/Perplexity/Pro|USD reference|2026-12-03,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|US|2023-02-01,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Plus|USD reference|2026-12-03,20,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 100|USD reference|2026-12-03,100,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 200|USD reference|2026-12-03,200,USD,monthly,list,unstated
+OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,500,USD,monthly,list,unstated
+Microsoft/Microsoft 365/Premium|ES|2026-12-03,22,EUR,monthly,list,unstated

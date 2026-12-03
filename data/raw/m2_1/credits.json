@@ -4,23 +4,30 @@
   "url": "https://www.anthropic.com/claude-haiku-5-5",
   "type": "announcement",
   "region": "USD reference",
-  "excerpt": "Max 5x users will get $100 in credits per month, Max 20x users will get $200",
+  "excerpt": "Max users will get $100 in credits per month, Ultra users will get $200",
   "retrieved": "2026-12-03",
   "archive_url": null,
   "observations": [
     {
       "date": "2026-10-07",
-      "plan": "Max 5x",
+      "plan": "Max",
       "features": [],
       "credits": "USD 100/month on Claude Platform",
-      "note": "Announced for rollout this week. Credit face value only."
+      "note": "Announced for rollout this week. Credit face value only.",
+      "evidence": [
+        "Max users will get $100 in credits per month, Ultra users will get $200"
+      ]
     },
     {
       "date": "2026-10-07",
-      "plan": "Max 20x",
+      "plan": "Ultra",
       "features": [],
       "credits": "USD 200/month on Claude Platform",
-      "note": "Announced for rollout this week. Credit face value only."
+      "note": "Announced for rollout this week. Credit face value only.",
+      "evidence": [
+        "Max users will get $100 in credits per month, Ultra users will get $200"
+      ]
     }
-  ]
+  ],
+  "correction": "2026-12-03: plan names corrected from 'Max 5x'/'Max 20x' to 'Max'/'Ultra' after comparing with the stored capture."
 }

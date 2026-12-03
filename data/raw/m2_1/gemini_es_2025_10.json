@@ -1,0 +1,42 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://gemini.google/es/subscriptions",
+  "type": "archived pricing page",
+  "region": "ES",
+  "excerpt": "Upgrade Spain",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20251007194917/https://gemini.google/es/subscriptions",
+  "capture_sha256": "17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-10-07",
+      "plan": "Google AI Pro",
+      "price": 21.99,
+      "evidence": [
+        "Upgrade Spain",
+        "21.99 EUR / month",
+        "Get higher access to our most capable model 2.5 Pro"
+      ],
+      "features": [
+        {
+          "name": "Gemini 2.5 Pro",
+          "kind": "undisclosed"
+        }
+      ],
+      "note": "Country selector reads Spain. One free month excluded."
+    },
+    {
+      "date": "2025-10-07",
+      "plan": "Google AI Ultra",
+      "price": 274.99,
+      "evidence": [
+        "Upgrade Spain",
+        "274.99 EUR / month"
+      ],
+      "features": [],
+      "note": "Country selector reads Spain. Introductory 3-month discount excluded."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://claude.com/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20260601013523/https://claude.com/pricing",
+  "capture_sha256": "1e0d56eb2f12f8b8fcaae0d20a9e85e1a1a970be3741c622b88c1834c6bba0cf",
+  "tax": "excluded (page states prices exclude applicable tax)",
+  "observations": [
+    {
+      "date": "2026-06-01",
+      "plan": "Pro",
+      "price": 20,
+      "evidence": [
+        "$17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.",
+        "Prices shown don't include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "undisclosed",
+          "note": "Usage limits apply"
+        }
+      ],
+      "note": "Monthly billing. Annual option USD 200 up front not used."
+    },
+    {
+      "date": "2026-06-01",
+      "plan": "Max",
+      "price": 100,
+      "price_basis": "from",
+      "evidence": [
+        "Max Get the most out of Claude From $100 Per month",
+        "Choose 5x or 20x more usage than Pro",
+        "Prices shown don't include applicable tax."
+      ],
+      "features": [
+        {
+          "name": "Claude usage",
+          "kind": "relative",
+          "amount": "5 or 20",
+          "unit": "multiple of Pro usage (tier choice)"
+        }
+      ],
+      "note": "Displayed as a starting price for the Max family; the 20x tier price is not shown in this snapshot."
+    }
+  ]
+}

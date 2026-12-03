@@ -1,0 +1,46 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://chatgpt.com/pricing",
+  "type": "archived pricing page",
+  "region": "USD reference",
+  "excerpt": "Unlimited subject to abuse guardrails.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250906071408/https://chatgpt.com/pricing",
+  "capture_sha256": "d1f3bf758df5bf501ddafb4ddb7b6c6b391be60344e324bb245c2239310f0848",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-09-06",
+      "plan": "Plus",
+      "price": 20,
+      "evidence": [
+        "Extended access to GPT-5, our flagship model",
+        "$20 / month Get Plus Limits apply"
+      ],
+      "features": [
+        {
+          "name": "GPT-5",
+          "kind": "undisclosed"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-06",
+      "plan": "Pro 200",
+      "price": 200,
+      "evidence": [
+        "Unlimited access to GPT-5",
+        "Unlimited subject to abuse guardrails.",
+        "$200 / month Get Pro"
+      ],
+      "features": [
+        {
+          "name": "GPT-5",
+          "kind": "documented unlimited",
+          "service": "subject to abuse guardrails"
+        }
+      ]
+    }
+  ]
+}

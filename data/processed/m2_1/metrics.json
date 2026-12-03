@@ -13,13 +13,623 @@
     "16": 200.0
   },
   "Deep research feature Pro to Plus": {
+    "match": "identical named feature",
     "days": 23,
     "censored": false,
     "endpoint": "2025-02-25"
   },
   "Astra Ultrafast Pro 500 to Pro 100": {
+    "match": "identical named feature",
     "days": 65,
     "censored": true,
     "endpoint": "2026-12-03"
+  },
+  "Equivalent-benchmark diffusion": "Not computed: no licensed, dated benchmark mapping between plan models was assembled; identical-feature cases only.",
+  "Flagship USD 19.99-20 bundle timeline": [
+    {
+      "date": "2023-02-01",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "US",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Chat access",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2023-09-07",
+      "plan": "Anthropic/Claude/Pro",
+      "region": "US",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Claude 2",
+          "allowance": "relative",
+          "amount": "5",
+          "unit": "multiple of free usage"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-10",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "GPT-4",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2024-01-15",
+      "plan": "Microsoft/Copilot/Pro",
+      "region": "US",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "GPT-4 Turbo",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2024-02-08",
+      "plan": "Google/Gemini/Google One AI Premium",
+      "region": "USD reference",
+      "price": 19.99,
+      "access": [
+        {
+          "capability": "Ultra 1.0",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-01-01",
+      "plan": "Google/Gemini/Google One AI Premium",
+      "region": "USD reference",
+      "price": 19.99,
+      "access": [
+        {
+          "capability": "Gemini 1.5 Pro (Gemini Advanced)",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-01-02",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "o1",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        },
+        {
+          "capability": "o1-mini",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-05-20",
+      "plan": "Google/Gemini/Google AI Pro",
+      "region": "USD reference",
+      "price": 19.99,
+      "access": [
+        {
+          "capability": "Gemini 2.5 Pro",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-06-03",
+      "plan": "Anthropic/Claude/Pro",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Claude usage",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-09-06",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "GPT-5",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2025-10-01",
+      "plan": "Anthropic/Claude/Pro",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Claude usage",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-01-05",
+      "plan": "Google/Gemini/Google AI Pro",
+      "region": "USD reference",
+      "price": 19.99,
+      "access": [
+        {
+          "capability": "Gemini 3 Pro",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "US",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "GPT-5.2 Thinking",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        },
+        {
+          "capability": "Codex",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-04-09",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Codex",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "plan": "Anthropic/Claude/Pro",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Claude usage",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "plan": "Anthropic/Claude/Pro",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Claude usage",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "plan": "OpenAI/ChatGPT/Plus",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Chat messages",
+          "allowance": "dynamic",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "plan": "Perplexity/Perplexity/Pro",
+      "region": "USD reference",
+      "price": 20.0,
+      "access": [
+        {
+          "capability": "Pro Search",
+          "allowance": "undisclosed",
+          "amount": null,
+          "unit": null
+        },
+        {
+          "capability": "Projects",
+          "allowance": "missing",
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ],
+  "Witnessed price ladder by provider, market and year": {
+    "Anthropic|USD reference|USD|2025": [
+      20.0,
+      100.0,
+      200.0
+    ],
+    "Anthropic|USD reference|USD|2026": [
+      20.0,
+      100.0,
+      200.0
+    ],
+    "Anthropic|US|USD|2023": [
+      20.0
+    ],
+    "Google|ES|EUR|2025": [
+      21.99,
+      274.99
+    ],
+    "Google|USD reference|USD|2024": [
+      19.99
+    ],
+    "Google|USD reference|USD|2025": [
+      19.99,
+      249.99
+    ],
+    "Google|USD reference|USD|2026": [
+      19.99,
+      249.99
+    ],
+    "Google|US|USD|2025": [
+      249.99
+    ],
+    "Microsoft|ES|EUR|2026": [
+      22.0
+    ],
+    "Microsoft|US|USD|2024": [
+      20.0
+    ],
+    "OpenAI|USD reference|USD|2024": [
+      20.0,
+      200.0
+    ],
+    "OpenAI|USD reference|USD|2025": [
+      20.0,
+      200.0
+    ],
+    "OpenAI|USD reference|USD|2026": [
+      20.0,
+      100.0,
+      200.0,
+      500.0
+    ],
+    "OpenAI|US|USD|2023": [
+      20.0
+    ],
+    "OpenAI|US|USD|2026": [
+      8.0,
+      20.0,
+      200.0
+    ],
+    "Perplexity|USD reference|USD|2026": [
+      20.0
+    ],
+    "xAI|USD reference|USD|2026": [
+      8.0,
+      30.0,
+      100.0,
+      200.0
+    ]
+  },
+  "Chronological list-price baselines": {
+    "targets": [
+      {
+        "plan": "Anthropic/Claude/Pro",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-06-03",
+        "target": "2025-10-01",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "Anthropic/Claude/Pro",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-10-01",
+        "target": "2026-06-01",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": 20.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "Anthropic/Claude/Pro",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-06-01",
+        "target": "2026-12-01",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": 20.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "Google/Gemini/Google AI Pro",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-05-20",
+        "target": "2026-01-05",
+        "actual": 19.99,
+        "constant": 19.99,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "Google/Gemini/Google AI Ultra",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-05-20",
+        "target": "2026-01-05",
+        "actual": 249.99,
+        "constant": 249.99,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "Google/Gemini/Google One AI Premium",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2024-02-08",
+        "target": "2025-01-01",
+        "actual": 19.99,
+        "constant": 19.99,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Plus",
+        "region": "US",
+        "currency": "USD",
+        "training_end": "2023-02-01",
+        "target": "2026-01-16",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Plus",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2024-01-10",
+        "target": "2025-01-02",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Plus",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-01-02",
+        "target": "2025-09-06",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": 20.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Plus",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-09-06",
+        "target": "2026-04-09",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": 20.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Plus",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-04-09",
+        "target": "2026-12-03",
+        "actual": 20.0,
+        "constant": 20.0,
+        "constant_abs_error": 0.0,
+        "trend": 20.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 100",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-04-09",
+        "target": "2026-09-09",
+        "actual": 100.0,
+        "constant": 100.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 100",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-09-09",
+        "target": "2026-12-03",
+        "actual": 100.0,
+        "constant": 100.0,
+        "constant_abs_error": 0.0,
+        "trend": 100.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 200",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2024-12-05",
+        "target": "2025-01-02",
+        "actual": 200.0,
+        "constant": 200.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 200",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-01-02",
+        "target": "2025-09-06",
+        "actual": 200.0,
+        "constant": 200.0,
+        "constant_abs_error": 0.0,
+        "trend": 200.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 200",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2025-09-06",
+        "target": "2026-04-09",
+        "actual": 200.0,
+        "constant": 200.0,
+        "constant_abs_error": 0.0,
+        "trend": 200.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 200",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-04-09",
+        "target": "2026-09-09",
+        "actual": 200.0,
+        "constant": 200.0,
+        "constant_abs_error": 0.0,
+        "trend": 200.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 200",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-09-09",
+        "target": "2026-12-03",
+        "actual": 200.0,
+        "constant": 200.0,
+        "constant_abs_error": 0.0,
+        "trend": 200.0,
+        "trend_abs_error": 0.0
+      },
+      {
+        "plan": "OpenAI/ChatGPT/Pro 500",
+        "region": "USD reference",
+        "currency": "USD",
+        "training_end": "2026-09-29",
+        "target": "2026-12-03",
+        "actual": 500.0,
+        "constant": 500.0,
+        "constant_abs_error": 0.0,
+        "trend": null,
+        "trend_abs_error": null
+      }
+    ],
+    "series": 26,
+    "n_targets": 19,
+    "n_series_with_targets": 9,
+    "constant_mae": 0.0,
+    "n_trend_targets": 10,
+    "trend_mae": 0.0,
+    "nominal_changes_within_series": 0
+  },
+  "API-equivalent plan value": {
+    "status": "not computed",
+    "reason": "No observed plan documents a numerical allowance denominated in tokens; message, hour and query allowances have no defensible token conversion.",
+    "api_credit_face_values": [
+      {
+        "date": "2026-10-07",
+        "plan": "Anthropic/Claude/Max",
+        "credits": "USD 100/month on Claude Platform"
+      },
+      {
+        "date": "2026-10-07",
+        "plan": "Anthropic/Claude/Ultra",
+        "credits": "USD 200/month on Claude Platform"
+      },
+      {
+        "date": "2026-12-01",
+        "plan": "Anthropic/Claude/Max",
+        "credits": "USD 100/month API credits on Claude Platform"
+      },
+      {
+        "date": "2026-12-01",
+        "plan": "Anthropic/Claude/Ultra",
+        "credits": "USD 200/month API credits on Claude Platform"
+      }
+    ]
   }
 }
