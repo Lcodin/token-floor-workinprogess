@@ -1,0 +1,33 @@
+{
+  "Base case": {},
+  "GPU tariff shock": {
+    "gpu_tariff": 0.25,
+    "rental_pass": 0.4
+  },
+  "Semiconductor export restrictions": {
+    "export_loss": 0.4
+  },
+  "Energy crisis": {
+    "energy_shock": 1,
+    "power_loss": 0.2
+  },
+  "Grid connection delays": {
+    "grid_delay": 30
+  },
+  "Demand surge": {
+    "demand_shock": 1
+  },
+  "Efficiency breakthrough": {
+    "speed_gain": 0.6
+  },
+  "Combined adverse scenario": {
+    "gpu_tariff": 0.25,
+    "rental_pass": 0.4,
+    "export_loss": 0.2,
+    "supply_loss": 0.2,
+    "energy_shock": 0.75,
+    "power_loss": 0.2,
+    "grid_delay": 20,
+    "compliance_usd_m": 0.2
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "settings": {
+    "installed_gpus": [
+      0,
+      10000000,
+      "GPUs",
+      "Installed accelerators before allocation"
+    ],
+    "gpus_per_node": [
+      1,
+      1024,
+      "GPUs/node",
+      "Physical GPUs required together by this profile"
+    ],
+    "inference_share": [
+      0,
+      1,
+      "fraction",
+      "Inference allocation; balance reserved for training or other work"
+    ],
+    "hardware_availability": [
+      0,
+      1,
+      "fraction",
+      "Time provisioned nodes are operational"
+    ],
+    "power_share": [
+      0,
+      1,
+      "fraction",
+      "Share of operational time supplied with grid power"
+    ],
+    "days": [
+      1,
+      366,
+      "days",
+      "Accounting period"
+    ],
+    "pipeline_nodes": [
+      0,
+      100000,
+      "nodes",
+      "Additional fully allocated inference nodes awaiting connection"
+    ],
+    "delay_days": [
+      0,
+      3650,
+      "days",
+      "Connection wait for additional nodes"
+    ],
+    "planned_load": [
+      0.001,
+      1,
+      "fraction",
+      "Active duty during available time used to recover fixed costs"
+    ],
+    "serving_efficiency": [
+      0.01,
+      1,
+      "fraction",
+      "Production transfer factor relative to the selected benchmark"
+    ],
+    "rental_usd_gpu_hour": [
+      0.001,
+      10000,
+      "USD/GPU-hour",
+      "Inclusive rental, initial value from the Oregon H100 hosting quote"
+    ],
+    "gpu_purchase_usd": [
+      1,
+      10000000,
+      "USD/GPU",
+      "Acquisition cost for a new owned deployment"
+    ],
+    "host_cost_gpu": [
+      0,
+      10000000,
+      "USD/GPU",
+      "Non-GPU hardware allocated per accelerator"
+    ],
+    "life_years": [
+      0.1,
+      30,
+      "years",
+      "Straight-line amortization life, zero residual value"
+    ],
+    "facility_usd_gpu_hour": [
+      0,
+      1000,
+      "USD/GPU-hour",
+      "Owned facility cost excluding electricity"
+    ],
+    "active_kw": [
+      0.001,
+      100,
+      "kW/GPU",
+      "Active IT power per GPU including its share of host power"
+    ],
+    "idle_kw": [
+      0,
+      100,
+      "kW/GPU",
+      "Idle IT power, assumed paid throughout the period"
+    ],
+    "pue": [
+      1,
+      5,
+      "ratio",
+      "Facility power divided by IT power"
+    ],
+    "energy_usd_kwh": [
+      0,
+      10,
+      "USD/kWh",
+      "Purchased electricity price"
+    ],
+    "variable_usd_m": [
+      0,
+      1000,
+      "USD/basket",
+      "Incremental non-energy serving expense"
+    ],
+    "demand_m": [
+      0,
+      100000000,
+      "baskets/period",
+      "Quantity at anchor price over the accounting period"
+    ],
+    "anchor_price": [
+      0.01,
+      10000,
+      "USD/basket",
+      "Demand normalization"
+    ],
+    "elasticity": [
+      0.1,
+      5,
+      "absolute elasticity",
+      "Constant price elasticity magnitude"
+    ],
+    "growth": [
+      -0.95,
+      5,
+      "fraction/period",
+      "Exogenous change in desired workload"
+    ],
+    "intensity": [
+      0.01,
+      100,
+      "multiplier",
+      "Workload baskets required per application"
+    ],
+    "rebound": [
+      0,
+      2,
+      "elasticity",
+      "Extra workloads enabled by efficiency beyond ordinary price response"
+    ],
+    "commercial_price": [
+      0.001,
+      10000,
+      "USD/basket",
+      "Assumed commercial price anchor; default equals the dated Bedrock bill"
+    ],
+    "differentiation": [
+      0.01,
+      10,
+      "multiplier",
+      "Demand shift for a differentiated posted-price service"
+    ],
+    "markup": [
+      0,
+      5,
+      "fraction",
+      "Commercial uplift on posted anchor"
+    ],
+    "subsidy": [
+      0,
+      0.99,
+      "fraction",
+      "Discount on uplifted commercial price"
+    ],
+    "monthly_budget": [
+      0.01,
+      10000,
+      "USD/month",
+      "Monthly affordability budget and custom subscription fee"
+    ],
+    "usage_low": [
+      0,
+      1000000,
+      "M total tokens/month",
+      "Light user monthly consumption"
+    ],
+    "usage_high": [
+      0,
+      1000000,
+      "M total tokens/month",
+      "Heavy user monthly consumption"
+    ],
+    "heavy_share": [
+      0,
+      1,
+      "fraction",
+      "Assumed fraction of heavy users"
+    ],
+    "subscription_overhead": [
+      0,
+      10000,
+      "USD/user-month",
+      "Non-inference overhead per subscriber"
+    ],
+    "target_margin": [
+      0,
+      0.99,
+      "fraction",
+      "Target gross margin on subscription revenue"
+    ],
+    "cost_band": [
+      0,
+      1,
+      "fraction",
+      "Symmetric tolerance for proximity to cost"
+    ],
+    "alternatives": [
+      0,
+      100,
+      "providers",
+      "Assumed number of independently interchangeable providers"
+    ]
+  },
+  "shocks": {
+    "gpu_tariff": [
+      0,
+      3,
+      "fraction",
+      "Import duty on replacement GPUs; owned acquisition basis"
+    ],
+    "rental_pass": [
+      0,
+      1,
+      "fraction",
+      "Assumed elasticity of quoted rent to duty"
+    ],
+    "export_loss": [
+      0,
+      1,
+      "fraction",
+      "Accessible node share lost to export limits"
+    ],
+    "supply_loss": [
+      0,
+      1,
+      "fraction",
+      "Disruption to remaining physically procurable nodes"
+    ],
+    "energy_shock": [
+      -1,
+      5,
+      "fraction",
+      "Change in owned electricity purchase price"
+    ],
+    "power_loss": [
+      0,
+      1,
+      "fraction",
+      "Reduction in grid availability, independent of price"
+    ],
+    "grid_delay": [
+      0,
+      3650,
+      "days",
+      "Additional wait before pipeline commissioning"
+    ],
+    "demand_shock": [
+      -0.95,
+      5,
+      "fraction",
+      "Shift in desired work at fixed price"
+    ],
+    "speed_gain": [
+      -0.95,
+      5,
+      "fraction",
+      "Change in effective serving speed at assumed unchanged quality/SLO"
+    ],
+    "compliance_usd_m": [
+      0,
+      100,
+      "USD/basket",
+      "Additional variable regulatory cost"
+    ]
+  }
+}
