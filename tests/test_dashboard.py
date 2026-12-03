@@ -19,3 +19,17 @@ class Terminal(unittest.TestCase):
         app.number_input(key="setting_planned_load").set_value(.5).run()
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state["cfg"]["planned_load"],.5)
+
+    def test_consumer_pages(self):
+        app=AppTest.from_file(str(ROOT/"dashboard/app.py"),default_timeout=45).run()
+        self.assertIn("TOKEN-FLOOR — What will intelligence cost in 2036?",[t.value for t in app.title])
+        app.radio(key="navigation").set_value("Consumer subscription history").run()
+        self.assertFalse(app.exception)
+        self.assertIn("Prior-only targets",[m.label for m in app.metric])
+        next(b for b in app.selectbox if b.label=="Evidence market").select("ES").run()
+        self.assertFalse(app.exception)
+        app.radio(key="navigation").set_value("Subscription feasibility laboratory").run()
+        self.assertFalse(app.exception)
+        for regime in ("Competitive pass-through","Scarcity and rationing","Premium differentiation"):
+            next(b for b in app.selectbox if b.label=="Commercial response").select(regime).run()
+            self.assertFalse(app.exception,regime)

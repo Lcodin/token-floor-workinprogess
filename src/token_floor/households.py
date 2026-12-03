@@ -113,6 +113,28 @@ def feasibility(supply, work, fee, overhead, margin):
                 physically_possible=physically_possible, feasible=feasible)
 
 
+ILLUSTRATIVE_FEES = (5., 10., 20., 100.)
+
+
+def thresholds(supply, work, overhead, margin, fees=ILLUSTRATIVE_FEES):
+    """Feasibility conditions at illustrative EUR fees (not observed or Spotify prices).
+
+    P_sustainable = (C_inference + C_other) / (1 - margin) is a feasibility identity, not a price forecast.
+    For each fee: the highest EUR/basket at which the requested workload still meets the margin
+    (break_even_unit_cost), and whether the active scenario's capacity and unit cost satisfy it.
+    """
+    rows = []
+    for fee in fees:
+        quote = feasibility(supply, work, fee, overhead, margin)
+        budget = quote["basket_budget"]
+        ceiling = None if work.baskets == 0 else max(0., budget) / work.baskets
+        rows.append(dict(**quote, break_even_unit_cost=ceiling,
+                         overhead_covered=budget >= 0,
+                         cost_condition=None if supply.eur_per_basket is None or ceiling is None
+                         else supply.eur_per_basket <= ceiling))
+    return rows
+
+
 def commercial(supply, work, regime, anchor, overhead, margin, *, reference_cost,
                pass_through, scarcity_surcharge, frontier_premium, frontier):
     nonnegative(anchor=anchor, reference_cost=reference_cost, surcharge=scarcity_surcharge,

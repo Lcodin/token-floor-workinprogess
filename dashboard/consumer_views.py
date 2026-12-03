@@ -1,38 +1,100 @@
+import csv
+import json
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from token_floor.consumer_history import access_price, bundle, read_panel
-from token_floor.households import REGIMES, Supply, Workload, affordability, commercial, feasibility
+from token_floor.consumer_history import PANEL, access_price, bundle, read_panel
+from token_floor.households import REGIMES, Supply, Workload, affordability, commercial, thresholds
+
+
+def _csv(name):
+    with (PANEL / (name + ".csv")).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
 
 
 def history():
     rows = read_panel()
-    region = st.selectbox("Evidence market", ["US", "USD reference", "ES"])
+    metrics = json.loads((PANEL / "metrics.json").read_text(encoding="utf-8"))
+    region = st.selectbox("Evidence market", ["USD reference", "US", "ES"])
     currency = "EUR" if region == "ES" else "USD"
-    st.caption("OBSERVED · Dated offers. USD reference pages do not establish US checkout terms. Tax treatment is unstated.")
+    st.caption("OBSERVED · Dated offers from official pages, announcements and Wayback snapshots of official pages. "
+               "USD reference pages do not establish US checkout terms. Anthropic pages state prices exclude tax; "
+               "other tax treatment is unstated. ES is a separate EUR series, never converted.")
     subset = [r for r in rows if r["region"] == region]
     prices = pd.DataFrame([r for r in subset if r["price"] is not None])
     prices["date"] = pd.to_datetime(prices["date"])
+    prices["provider"] = prices["plan_id"].str.split("/").str[0]
     chart = alt.Chart(prices).mark_circle(size=85).encode(
         x=alt.X("date:T", title="Observation date", axis=alt.Axis(format="%b %Y")),
-        y=alt.Y("price:Q", title=f"Monthly list price ({currency})"),
-        color=alt.Color("plan_id:N", title="Plan"),
-        tooltip=["date:T", "plan_id:N", "price:Q"])
+        y=alt.Y("price:Q", title=f"Monthly list price ({currency}, log scale)", scale=alt.Scale(type="log")),
+        color=alt.Color("provider:N", title="Provider"),
+        shape=alt.Shape("price_basis:N", title="Price basis"),
+        tooltip=["date:T", "plan_id:N", "price:Q", "price_basis:N", "tax:N"])
     st.altair_chart(chart, width="stretch")
-    show = st.checkbox("Only show bundles priced at exactly 20 this date")
+    st.caption("Each point is one dated observation. Points do not imply uninterrupted prices between dates. "
+               "'from' marks a displayed starting price for a plan family.")
+
+    st.subheader("Witnessed price points by provider and year")
+    ladder = [dict(Provider=k.split("|")[0], Market=k.split("|")[1], Currency=k.split("|")[2], Year=k.split("|")[3],
+                   **{"Price points": ", ".join(f"{p:g}" for p in v)})
+              for k, v in metrics["Witnessed price ladder by provider, market and year"].items()]
+    st.dataframe(pd.DataFrame(ladder), hide_index=True)
+    st.caption("Distinct list prices seen in that year's sources only. A missing price point is unobserved, not absent.")
+
+    st.subheader("Capability and allowance changes")
+    show = st.checkbox("Only show bundles priced at exactly 20 on the observation date")
     shown = bundle(rows, 20, currency, region) if show else subset
     details = [{"Date": r["date"], "Plan": r["plan_id"], currency: r["price"], "Access": a.get("capability"),
                 "Allowance": a.get("allowance"), "Quantity": a.get("amount"), "Unit": a.get("unit"),
                 "Reset": a.get("reset"), "Service": a.get("service"), "Ads": r["ads"], "Credits": r["additional_credits"],
-                "Notes": r["notes"], "Source": r["url"]} for r in shown for a in r["access"] or [{}]]
-    st.dataframe(pd.DataFrame(details), hide_index=True, column_config={"Source": st.column_config.LinkColumn()})
-    st.caption("Blank fields are unobserved. Points do not imply uninterrupted prices or entitlements.")
+                "Notes": r["notes"], "Evidence": r["evidence"], "Source": r["url"], "Archive": r["archive_url"]}
+               for r in shown for a in r["access"] or [{}]]
+    st.dataframe(pd.DataFrame(details), hide_index=True,
+                 column_config={"Source": st.column_config.LinkColumn(), "Archive": st.column_config.LinkColumn()})
+    st.caption("Allowance status: documented unlimited / dynamic / undisclosed / numerical / relative / missing. "
+               "Missing is not unlimited. Blank fields are unobserved.")
+
     st.subheader("Capability-fixed access")
     hours = st.number_input("Required GPT-Live-1 voice hours per day", 1, 24, 10)
     fee = access_price(rows, "2026-09-09", "USD reference", "USD", "GPT-Live-1", "hours", "day", hours, "voice")
     st.metric("Lowest documented fee among jointly priced offers", f"${fee:.0f}/month" if fee is not None else "Unknown")
-    st.caption("USD reference · 9 September 2026 · Voice mode, no latency guarantee. Plus allowed 3 hours but its price was not restated on that date.")
+    st.caption("USD reference · 9 September 2026 · Voice mode, no latency guarantee. Plus allowed 3 hours but its price "
+               "was not restated on that date. This is the only capability with numeric allowances on several priced "
+               "tiers on one date; no capability-fixed price series over time is defensible yet.")
+
+    st.subheader("Chronological list-price baselines")
+    base = metrics["Chronological list-price baselines"]
+    a, b, c = st.columns(3)
+    a.metric("Prior-only targets", base["n_targets"], help=f"{base['n_series_with_targets']} plan/market series")
+    b.metric("Constant nominal MAE", f"{base['constant_mae']:.2f}")
+    c.metric("Log-trend MAE", "n/a" if base["trend_mae"] is None else f"{base['trend_mae']:.2f}",
+             help=f"{base['n_trend_targets']} targets with two earlier dates")
+    st.dataframe(pd.DataFrame(base["targets"]), hide_index=True)
+    st.caption("No witnessed nominal list-price change occurred inside any plan series, so both baselines are exact "
+               "in-sample of this sparse panel. This describes sticky sticker prices; it is not evidence that prices "
+               "will stay flat through 2036. Diffusion-lag and capability-fixed baselines are not evaluable "
+               "(one uncensored lag; one priced date).")
+
+    st.subheader("Diffusion of identical named features")
+    diff = [dict(Case=k, **v) for k, v in metrics.items() if k.startswith(("Deep research", "Astra"))]
+    st.dataframe(pd.DataFrame(diff), hide_index=True)
+    st.caption("Censored = not yet observed on the cheaper tier by the last checked date. Equivalent-benchmark diffusion "
+               "is not computed.")
+
+    with st.expander("Data coverage and limitations", expanded=False):
+        st.dataframe(pd.DataFrame(_csv("coverage")), hide_index=True)
+        checks = _csv("evidence_check")
+        counts = pd.Series([r["status"] for r in checks]).value_counts().to_dict()
+        st.write(f"Evidence strings checked against local captures: {counts}")
+        st.markdown("\n".join([
+            "- Perplexity: live page returned HTTP 403 to the capture; archived pricing pages did not render prices.",
+            "- xAI: one dated announcement (Oct 2026); archived plan pages did not render prices.",
+            "- Microsoft: Copilot Pro launch only (Jan 2024); the Spanish M365 Premium price is an unverified transcription.",
+            "- No plan documents a token-denominated allowance, so API-equivalent plan value is not computed; "
+            "Claude API credits are reported at face value only.",
+            "- Wayback snapshot geography is not documented; such rows are labelled USD reference, not US."]))
 
 
 def laboratory(result, cfg):
@@ -59,12 +121,15 @@ def laboratory(result, cfg):
     unit_cost = "unknown" if supply.eur_per_basket is None else f"{supply.eur_per_basket:.2f}"
     st.caption(f"One basket = one million generated tokens plus the selected M2 prompt burden. Equal fleet allocation: {supply.baskets_per_subscriber:.2f} baskets per subscriber. Scenario cost: {unit_cost} EUR/basket.")
     st.subheader("Subscription feasibility")
-    grid = [feasibility(supply, work, p, overhead, margin) for p in (5, 10, 20, 100)]
+    grid = thresholds(supply, work, overhead, margin)
     labels = {"fee": "Fee (EUR)", "subscriber_cost": "Cost/user (EUR)", "required_fee": "Required fee (EUR)",
-              "max_baskets": "Basket ceiling", "max_sessions": "Session ceiling*", "max_agent_jobs": "Job ceiling*",
+              "break_even_unit_cost": "Break-even EUR/basket", "max_baskets": "Basket ceiling",
+              "max_sessions": "Session ceiling*", "max_agent_jobs": "Job ceiling*",
               "physically_possible": "Capacity sufficient", "feasible": "Meets margin and capacity"}
     st.dataframe(pd.DataFrame(grid)[list(labels)].rename(columns=labels).round(2), hide_index=True)
-    st.caption("* Each workload ceiling reserves the requested volume of the other workload. Fractional counts are subscriber averages.")
+    st.caption("* Each workload ceiling reserves the requested volume of the other workload. Fractional counts are subscriber averages. "
+               "Required fee = (inference cost + other cost) / (1 − margin): a feasibility condition, not a price forecast. "
+               "EUR 5/10/20/100 are illustrative thresholds, not observed or Spotify prices.")
     offer = commercial(supply, work, regime, anchor, overhead, margin, reference_cost=reference,
                        pass_through=share, scarcity_surcharge=surcharge, frontier_premium=premium, frontier=frontier)
     a,b,c = st.columns(3)
