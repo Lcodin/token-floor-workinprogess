@@ -10,9 +10,9 @@ It does **not** forecast prices.
 
 | Deliverable | Location |
 |---|---|
-| Raw evidence (27 source files, verbatim excerpts) | `data/raw/m2_1/*.json`; private captures in `data/raw/private/` (gitignored) |
+| Raw evidence (37 source files, verbatim excerpts) | `data/raw/m2_1/*.json`; private captures in `data/raw/private/` (gitignored) |
 | Normalized panel: sources, observations, prices, access, coverage | `data/processed/m2_1/*.csv` |
-| Evidence verification (82 strings) | `data/processed/m2_1/evidence_check.csv`, `scripts/verify_consumer_evidence.py` |
+| Evidence verification (110 strings) | `data/processed/m2_1/evidence_check.csv`, `scripts/verify_consumer_evidence.py` |
 | Data dictionary | `data/processed/m2_1/DATA_DICTIONARY.md` |
 | Metrics | `data/processed/m2_1/metrics.json`, `src/token_floor/consumer_history.py` |
 | Consumer economics layer (extended, not duplicated) | `src/token_floor/households.py` |
@@ -26,9 +26,9 @@ It does **not** forecast prices.
 official pricing pages. Third-party trackers were not used as evidence. Every row is `OBSERVED`; no row is
 estimated or backfilled.
 
-**Size.** 57 plan observations, 48 witnessed prices, 60 access statements, 27 sources, 2023-02-01 → 2026-12-03.
+**Size.** 67 plan observations, 48 witnessed prices, 76 access statements, 37 sources, 2023-02-01 → 2026-12-03.
 
-**Verification.** 80 of 82 excerpt/evidence strings were reproduced verbatim from stored captures. Exceptions:
+**Verification.** 108 of 110 excerpt/evidence strings were reproduced verbatim from stored captures. Exceptions:
 Perplexity (live page HTTP 403, no capture) and Microsoft 365 Premium Spain (client-rendered page; the EUR 22.00
 transcription is flagged `unverified`). Two inherited transcriptions were corrected after comparison with
 the captures: the Oct 2026 Claude API credits apply to **Max** (USD 100) and **Ultra** (USD 200), not "Max
@@ -59,11 +59,15 @@ The EUR/Spain series is separate and is never converted.
    - lower: ChatGPT Go USD 8 (US, Jan 2026); X Subscription Plus USD 8 (Oct 2026)
    - upper: ChatGPT Pro USD 200 (Dec 2024), Claude Max USD 100/200 (Apr 2025), Google AI Ultra USD 249.99
      (May 2025), ChatGPT Pro 100 (by Apr 2026) and Pro 500 (Sep 2026), Claude Ultra USD 200 (Dec 2026)
-3. **The USD 20 tier improves in capability, but its quantity is unobservable.** The headline model at fixed
-   price moved GPT-4 → o1 (limited) → GPT-5 → GPT-5.2 Thinking, and Gemini Ultra 1.0 → 1.5 Pro → 2.5 Pro →
-   3 Pro. In 18 of 18 flagship observations, the allowance is `missing`, `undisclosed`, `dynamic` or relative.
-   None is numeric. Scarcity is rationed through undisclosed limits and model gating, which the panel can
-   document but not measure.
+3. **The USD 20 tier improves in capability; quantity is observed only on help pages.** The headline model at
+   fixed price moved GPT-4 → o1 (limited) → GPT-5 → GPT-5.2 Thinking, and Gemini Ultra 1.0 → 1.5 Pro → 2.5 Pro →
+   3 Pro. The 18 flagship priced-page observations carry no numbers (allowance `missing`, `undisclosed`,
+   `dynamic` or relative; statuses are "as stated on that page"). Help-centre snapshots do give dated numerical
+   allowances for Claude Pro (at least 100 messages / 8 h in 2023-10; reset ambiguous 8 h vs 5 h in 2024-04;
+   around 45 messages / 5 h in 2025-01 and 2025-07), ChatGPT Plus (o1 50/week 2024-12 and 2025-02; o3 100/week
+   2025-09, a snapshot that may describe legacy-model access) and Google AI Pro (Pro prompts up to 100/day,
+   2025-10 to 2026-05). They differ in model, reset and bound, so they are **not** like-for-like and are listed in
+   `metrics.json` ("Dated numerical allowances by plan") without a trend.
 4. **Allowances are restructured at constant price.** In Apr 2025, USD 200 bought "20x more usage than Pro"
    (Max 20x). In Dec 2026 the USD 200 Ultra plan states "10x Pro usage every week" with no 5-hour limit, plus
    USD 200/month API credits. Reset windows differ, so the two multiples are **not** directly comparable.
@@ -103,7 +107,8 @@ between the baselines. What remains unidentified:
 - per-subscriber usage
 - provider costs and margins
 - churn and elasticities
-- whether undisclosed limits tightened or loosened over time
+- realized usage against the stated limits
+- comparability of allowances across resets, models and qualifiers (at least / around / up to)
 
 ## 6. Consumer economics layer (`households.py`)
 
@@ -176,10 +181,21 @@ There are no event probabilities.
 historical trend or a bottom-up path, never both. `speed_gain` events are rejected unless declared
 deviations from that baseline. Time profiles are left for M2.2 (`NotImplementedError`).
 
+**Efficiency baseline.** `EfficiencyPath` defines a cumulative multiplicative speed factor
+`(1 + annual_speed_gain)^(month/12)` (`EfficiencyPath.factor(month)`), applied to the profile's measured
+throughput (`output_tps_gpu`) before `evaluate`. It is never routed through `cfg` (which rejects unknown keys and
+bounds `serving_efficiency` to [0.01, 1]) or through the `speed_gain` shock channel (clipped at 5). Event
+`speed_gain` deviations apply on top. `annual_speed_gain` is validated only as finite and > -1; any plausibility
+cap would be a separate ASSUMED choice.
+
 ## 8. Limitations
 
 - Sparse dates: points, not continuous series; prices between observations are unknown.
-- Wayback snapshot geography is undocumented, so those rows are "USD reference", not US.
+- Wayback snapshot geography is undocumented, so those rows are "USD reference", not US. On unpriced help pages
+  "USD reference" means only that geography is not stated. The Claude Pro 2023-09-07 row is "US" while later rows
+  are "USD reference", so the Claude Pro series is split by region label.
+- Access statuses describe what a given page states, not the plan. Allowance `bound` (lower/approx/upper/exact)
+  and ambiguous resets (Claude Pro 2024-04) limit comparability.
 - Plan renames (Google AI Premium → AI Pro) are kept as separate series rather than asserted continuations.
 - Tax is stated only by Anthropic (excluded); elsewhere it is unstated.
 - Perplexity and xAI are thin; Microsoft coverage is mostly outside the AI-only product.

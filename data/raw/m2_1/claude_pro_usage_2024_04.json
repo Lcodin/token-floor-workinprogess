@@ -23,10 +23,11 @@
           "kind": "numerical",
           "amount": 100,
           "unit": "messages",
-          "reset": "8 hours"
+          "reset": "ambiguous (8 hours vs 5 hours)",
+          "bound": "lower"
         }
       ],
-      "note": "Claude Pro messages (short conversations): at least; page also states the message limit resets every 5 hours"
+      "note": "Claude Pro messages (short conversations): at least 100 messages 'every 8 hours', but the same page also states 'your message limit will reset every 5 hours'; the operative reset is ambiguous and the row is excluded from comparisons"
     }
   ]
 }

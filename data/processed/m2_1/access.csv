@@ -1,77 +1,77 @@
-id,capability,allowance,amount,unit,reset,service
-OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1 messages,numerical,50,messages,week,
-OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1-mini messages,numerical,50,messages,day,
-OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1 messages,numerical,50,messages,week,
-OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1-mini messages,numerical,50,messages,day,
-OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o3 messages,numerical,100,messages,week,
-OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini-high messages,numerical,100,messages,day,
-OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini messages,numerical,300,messages,day,
-OpenAI/ChatGPT/Plus|USD reference|2024-01-10,GPT-4,missing,,,,
-OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1,undisclosed,,,,
-OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1-mini,undisclosed,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,o1,documented unlimited,,,,asterisked terms
-OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,GPT-4o,documented unlimited,,,,asterisked terms
-OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,Advanced Voice,documented unlimited,,,,asterisked terms
-OpenAI/ChatGPT/Plus|USD reference|2025-09-06,GPT-5,undisclosed,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06,GPT-5,documented unlimited,,,,subject to abuse guardrails
-Anthropic/Claude/Pro|US|2023-09-07,Claude 2,relative,5,multiple of free usage,,priority at peak
-Anthropic/Claude/Max 5x|USD reference|2025-04-09,Claude usage,relative,5,multiple of Pro usage,,
-Anthropic/Claude/Max 20x|USD reference|2025-04-09,Claude usage,relative,20,multiple of Pro usage,,
-Anthropic/Claude/Pro|USD reference|2025-06-03,Claude usage,undisclosed,,,,
-Anthropic/Claude/Max|USD reference|2025-06-03,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,
-Anthropic/Claude/Pro|USD reference|2025-10-01,Claude usage,undisclosed,,,,
-Anthropic/Claude/Max|USD reference|2025-10-01,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,
-Anthropic/Claude/Pro|USD reference|2026-06-01,Claude usage,undisclosed,,,,
-Anthropic/Claude/Max|USD reference|2026-06-01,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,
-Anthropic/Claude/Pro|USD reference|2026-12-01,Claude usage,undisclosed,,,,
-Anthropic/Claude/Max|USD reference|2026-12-01,Claude usage,relative,5,multiple of Pro usage,5 hours and week,
-Anthropic/Claude/Ultra|USD reference|2026-12-01,Claude usage,relative,10,multiple of Pro usage,week,no 5-hour limit for verified accounts
-Anthropic/Claude/Pro|USD reference|2023-10-11,Claude Pro messages (short conversations),numerical,100,messages,8 hours,
-Anthropic/Claude/Pro|USD reference|2024-04-02,Claude Pro messages (short conversations),numerical,100,messages,8 hours,
-Anthropic/Claude/Pro|USD reference|2025-01-16,Claude Pro messages (short conversations),numerical,45,messages,5 hours,
-Anthropic/Claude/Pro|USD reference|2025-07-07,Claude Pro messages (short conversations),numerical,45,messages,5 hours,
-Microsoft/Copilot/Pro|US|2024-01-15,GPT-4 Turbo,missing,,,,priority at peak
-Google/Gemini/Google One AI Premium|USD reference|2024-02-08,Ultra 1.0,missing,,,,
-Google/Gemini/Google AI Pro|ES|2025-10-07,Gemini 2.5 Pro,undisclosed,,,,
-Google/Gemini/Google AI Pro|USD reference|2025-10-01,Gemini 2.5 Pro prompts,numerical,100,prompts,day,
-Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Pro prompts,numerical,100,prompts,day,
-Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Thinking prompts,numerical,300,prompts,day,
-Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Pro 3.1 prompts,numerical,100,prompts,day,
-Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Thinking prompts,numerical,300,prompts,day,
-Google/Gemini/Google AI Pro|USD reference|2025-05-20,Gemini 2.5 Pro,undisclosed,,,,
-Google/Gemini/Google AI Pro|USD reference|2026-01-05,Gemini 3 Pro,undisclosed,,,,
-OpenAI/ChatGPT/Go|US|2026-01-16,GPT-5.2 Instant,documented unlimited,,,,chatting
-OpenAI/ChatGPT/Go|US|2026-01-16,File uploads,relative,10,multiple of free usage,,
-OpenAI/ChatGPT/Plus|US|2026-01-16,GPT-5.2 Thinking,undisclosed,,,,
-OpenAI/ChatGPT/Plus|US|2026-01-16,Codex,missing,,,,
-OpenAI/ChatGPT/Pro 200|US|2026-01-16,GPT-5.2 Pro,missing,,,,
-Google/Gemini/Google One AI Premium|USD reference|2025-01-01,Gemini 1.5 Pro (Gemini Advanced),missing,,,,
-Google/Gemini/Google AI Ultra|US|2025-05-20,Veo 3,undisclosed,,,,
-xAI/The X Subscription/Plus|USD reference|2026-10-12,Shared Grok and Cursor pool,undisclosed,,,,
-xAI/The X Subscription/Premium|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,4,multiple of Plus pool,,
-xAI/The X Subscription/Super|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,15,multiple of Plus pool,,
-xAI/The X Subscription/Ultra|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,50,multiple of Plus pool,,
-OpenAI/ChatGPT/Plus|USD reference|2026-04-09,Codex,undisclosed,,,,
-OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,GPT-5.4,documented unlimited,,,,
-OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,GPT-5.4 Pro,missing,,,,
-OpenAI/ChatGPT/Plus|USD reference|2026-09-09,GPT-Live-1,numerical,3,hours,day,voice
-OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,GPT-Live-1,numerical,15,hours,day,voice
-OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,GPT-Live-1,documented unlimited,,hours,day,voice
-OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,Astra Ultrafast,undisclosed,,,,web launch exclusive
-OpenAI/ChatGPT/Plus|US|2026-12-02,ChatGPT Wallet,missing,,,,eligible US dot holders
-Perplexity/Perplexity/Pro|USD reference|2026-12-03,Pro Search,undisclosed,,,,
-Perplexity/Perplexity/Pro|USD reference|2026-12-03,Projects,missing,,,,
-OpenAI/ChatGPT/Plus|US|2023-02-01,Chat access,missing,,,,
-OpenAI/ChatGPT/Plus|USD reference|2026-12-03,Chat messages,dynamic,,,,priority at peak
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1,documented unlimited,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1-mini,documented unlimited,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,GPT-4o,documented unlimited,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,Advanced Voice,documented unlimited,,,,
-OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1 pro mode,missing,,,,
-OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,Astra Ultrafast,undisclosed,,,,included
-OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02,Deep research (original),numerical,100,queries,month,
-OpenAI/ChatGPT/Plus|USD reference|2025-02-25,Deep research (original),missing,,,,
-OpenAI/ChatGPT/Plus|USD reference|2025-04-24,Deep research (including lightweight),numerical,25,queries,month,
-OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24,Deep research (including lightweight),numerical,250,queries,month,
-OpenAI/ChatGPT/Free|USD reference|2025-04-24,Deep research (including lightweight),numerical,5,queries,month,
-Microsoft/Microsoft 365/Premium|ES|2026-12-03,Copilot,undisclosed,,,,subscription owner only
+id,capability,allowance,amount,unit,reset,bound,service
+OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1 messages,numerical,50,messages,week,provisional,
+OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1-mini messages,numerical,50,messages,day,provisional,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1 messages,numerical,50,messages,week,provisional,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1-mini messages,numerical,50,messages,day,provisional,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o3 messages,numerical,100,messages,week,exact,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini-high messages,numerical,100,messages,day,exact,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini messages,numerical,300,messages,day,exact,
+OpenAI/ChatGPT/Plus|USD reference|2024-01-10,GPT-4,missing,,,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1,undisclosed,,,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1-mini,undisclosed,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,o1,documented unlimited,,,,,asterisked terms
+OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,GPT-4o,documented unlimited,,,,,asterisked terms
+OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02,Advanced Voice,documented unlimited,,,,,asterisked terms
+OpenAI/ChatGPT/Plus|USD reference|2025-09-06,GPT-5,undisclosed,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06,GPT-5,documented unlimited,,,,,subject to abuse guardrails
+Anthropic/Claude/Pro|US|2023-09-07,Claude 2,relative,5,multiple of free usage,,,priority at peak
+Anthropic/Claude/Max 5x|USD reference|2025-04-09,Claude usage,relative,5,multiple of Pro usage,,,
+Anthropic/Claude/Max 20x|USD reference|2025-04-09,Claude usage,relative,20,multiple of Pro usage,,,
+Anthropic/Claude/Pro|USD reference|2025-06-03,Claude usage,undisclosed,,,,,
+Anthropic/Claude/Max|USD reference|2025-06-03,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,,
+Anthropic/Claude/Pro|USD reference|2025-10-01,Claude usage,undisclosed,,,,,
+Anthropic/Claude/Max|USD reference|2025-10-01,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,,
+Anthropic/Claude/Pro|USD reference|2026-06-01,Claude usage,undisclosed,,,,,
+Anthropic/Claude/Max|USD reference|2026-06-01,Claude usage,relative,5 or 20,multiple of Pro usage (tier choice),,,
+Anthropic/Claude/Pro|USD reference|2026-12-01,Claude usage,undisclosed,,,,,
+Anthropic/Claude/Max|USD reference|2026-12-01,Claude usage,relative,5,multiple of Pro usage,5 hours and week,,
+Anthropic/Claude/Ultra|USD reference|2026-12-01,Claude usage,relative,10,multiple of Pro usage,week,,no 5-hour limit for verified accounts
+Anthropic/Claude/Pro|USD reference|2023-10-11,Claude Pro messages (short conversations),numerical,100,messages,8 hours,lower,
+Anthropic/Claude/Pro|USD reference|2024-04-02,Claude Pro messages (short conversations),numerical,100,messages,ambiguous (8 hours vs 5 hours),lower,
+Anthropic/Claude/Pro|USD reference|2025-01-16,Claude Pro messages (short conversations),numerical,45,messages,5 hours,approx,
+Anthropic/Claude/Pro|USD reference|2025-07-07,Claude Pro messages (short conversations),numerical,45,messages,5 hours,approx,
+Microsoft/Copilot/Pro|US|2024-01-15,GPT-4 Turbo,missing,,,,,priority at peak
+Google/Gemini/Google One AI Premium|USD reference|2024-02-08,Ultra 1.0,missing,,,,,
+Google/Gemini/Google AI Pro|ES|2025-10-07,Gemini 2.5 Pro,undisclosed,,,,,
+Google/Gemini/Google AI Pro|USD reference|2025-10-01,Gemini 2.5 Pro prompts,numerical,100,prompts,day,upper,
+Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Pro prompts,numerical,100,prompts,day,upper,
+Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Thinking prompts,numerical,300,prompts,day,upper,
+Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Pro 3.1 prompts,numerical,100,prompts,day,upper,
+Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Thinking prompts,numerical,300,prompts,day,upper,
+Google/Gemini/Google AI Pro|USD reference|2025-05-20,Gemini 2.5 Pro,undisclosed,,,,,
+Google/Gemini/Google AI Pro|USD reference|2026-01-05,Gemini 3 Pro,undisclosed,,,,,
+OpenAI/ChatGPT/Go|US|2026-01-16,GPT-5.2 Instant,documented unlimited,,,,,chatting
+OpenAI/ChatGPT/Go|US|2026-01-16,File uploads,relative,10,multiple of free usage,,,
+OpenAI/ChatGPT/Plus|US|2026-01-16,GPT-5.2 Thinking,undisclosed,,,,,
+OpenAI/ChatGPT/Plus|US|2026-01-16,Codex,missing,,,,,
+OpenAI/ChatGPT/Pro 200|US|2026-01-16,GPT-5.2 Pro,missing,,,,,
+Google/Gemini/Google One AI Premium|USD reference|2025-01-01,Gemini 1.5 Pro (Gemini Advanced),missing,,,,,
+Google/Gemini/Google AI Ultra|US|2025-05-20,Veo 3,undisclosed,,,,,
+xAI/The X Subscription/Plus|USD reference|2026-10-12,Shared Grok and Cursor pool,undisclosed,,,,,
+xAI/The X Subscription/Premium|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,4,multiple of Plus pool,,,
+xAI/The X Subscription/Super|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,15,multiple of Plus pool,,,
+xAI/The X Subscription/Ultra|USD reference|2026-10-12,Shared Grok and Cursor pool,relative,50,multiple of Plus pool,,,
+OpenAI/ChatGPT/Plus|USD reference|2026-04-09,Codex,undisclosed,,,,,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,GPT-5.4,documented unlimited,,,,,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,GPT-5.4 Pro,missing,,,,,
+OpenAI/ChatGPT/Plus|USD reference|2026-09-09,GPT-Live-1,numerical,3,hours,day,,voice
+OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,GPT-Live-1,numerical,15,hours,day,,voice
+OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,GPT-Live-1,documented unlimited,,hours,day,,voice
+OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,Astra Ultrafast,undisclosed,,,,,web launch exclusive
+OpenAI/ChatGPT/Plus|US|2026-12-02,ChatGPT Wallet,missing,,,,,eligible US dot holders
+Perplexity/Perplexity/Pro|USD reference|2026-12-03,Pro Search,undisclosed,,,,,
+Perplexity/Perplexity/Pro|USD reference|2026-12-03,Projects,missing,,,,,
+OpenAI/ChatGPT/Plus|US|2023-02-01,Chat access,missing,,,,,
+OpenAI/ChatGPT/Plus|USD reference|2026-12-03,Chat messages,dynamic,,,,,priority at peak
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1,documented unlimited,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1-mini,documented unlimited,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,GPT-4o,documented unlimited,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,Advanced Voice,documented unlimited,,,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,o1 pro mode,missing,,,,,
+OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03,Astra Ultrafast,undisclosed,,,,,included
+OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02,Deep research (original),numerical,100,queries,month,,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-25,Deep research (original),missing,,,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-04-24,Deep research (including lightweight),numerical,25,queries,month,,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24,Deep research (including lightweight),numerical,250,queries,month,,
+OpenAI/ChatGPT/Free|USD reference|2025-04-24,Deep research (including lightweight),numerical,5,queries,month,,
+Microsoft/Microsoft 365/Premium|ES|2026-12-03,Copilot,undisclosed,,,,,subscription owner only

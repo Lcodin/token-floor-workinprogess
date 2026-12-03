@@ -9,12 +9,20 @@ Pipeline (one evaluation per month t, 2026-01 = month 0, through 2036-12 = month
 2. Combination: deviations of simultaneous events on the same channel ADD, then the sum is clipped
    to the registry bounds. Clipping is reported, never silent. No interaction terms unless a later
    decision names them.
-3. token_floor.structural.evaluate(profile, cfg_t, shocks_t) yields sustainable cost, capacity and
-   service eligibility. cfg_t carries the baseline efficiency path (see EfficiencyPath).
+3. The baseline efficiency path scales the profile's measured throughput: output_tps_gpu_t =
+   output_tps_gpu * EfficiencyPath.factor(t), with factor(t) = (1 + annual_speed_gain)**(t/12). This is
+   applied to the Profile BEFORE evaluation. It is never passed through cfg (evaluate rejects unknown
+   keys and bounds serving_efficiency to [0.01, 1]) and never through the speed_gain shock channel
+   (clipped at 5). Then token_floor.structural.evaluate(profile_t, cfg, shocks_t) yields sustainable
+   cost, capacity and service eligibility; event speed_gain deviations apply on top of the baseline.
 4. token_floor.households.Supply.from_m2(...) converts that result to EUR per basket and baskets per
    subscriber; households.commercial(...) applies ONE named commercial regime with its named
    assumptions; households.affordability(...) tests the configured dimensions.
 5. ConsumerOutcome records the fee, allowances served and feasibility per month and regime.
+
+Rebound asymmetry (open for M2.2): structural.evaluate scales demand by (1+speed_gain)**rebound, so
+event speed gains raise demand but the baseline factor applied to the profile does not. With rebound > 0,
+M2.2 must apply the same rebound to EfficiencyPath.factor or document why not. Default rebound is 0.
 
 Double counting rule: technological progress enters exactly once. Either the baseline uses a
 historical capability-cost trend (EfficiencyPath.basis == "historical trend") or a bottom-up
@@ -86,7 +94,9 @@ class Event:
 @dataclass(frozen=True)
 class EfficiencyPath:
     """The single source of technological progress in the baseline. Annual fractional change in serving
-    speed at fixed quality/SLO. ASSUMED unless an M2.3 validation estimates it out of sample."""
+    speed at fixed quality/SLO, compounded as a cumulative multiplicative factor on measured throughput.
+    ASSUMED unless an M2.3 validation estimates it out of sample. Only finiteness and > -1 are enforced;
+    any plausibility cap (e.g. <= 5 per year) is a separate ASSUMED judgement, not a contract rule."""
     basis: str
     annual_speed_gain: float
     provenance: str = "ASSUMED"
@@ -94,8 +104,13 @@ class EfficiencyPath:
     def __post_init__(self):
         if self.basis not in BASES:
             raise ValueError(f"basis must be one of {BASES}")
-        if not isfinite(self.annual_speed_gain) or not -0.95 <= self.annual_speed_gain <= 5:
-            raise ValueError("annual_speed_gain outside the speed_gain registry bounds")
+        if not isfinite(self.annual_speed_gain) or self.annual_speed_gain <= -1:
+            raise ValueError("annual_speed_gain must be finite and greater than -1")
+
+    def factor(self, month):
+        """Cumulative speed multiplier at month t (0 = 2026-01): (1 + g)**(t/12). Pure formula."""
+        _whole("month", month, 0, HORIZON_MONTHS - 1)
+        return (1 + self.annual_speed_gain) ** (month / 12)
 
 
 @dataclass(frozen=True)
@@ -110,11 +125,11 @@ class ScenarioSpec:
         from .households import REGIMES
         if self.regime not in REGIMES:
             raise ValueError("Unknown commercial regime")
+        if not all(isinstance(e, Event) for e in self.events):
+            raise ValueError("events must be Event instances")
         names = [e.name for e in self.events]
         if len(names) != len(set(names)):
             raise ValueError("Event names must be unique")
-        if not all(isinstance(e, Event) for e in self.events):
-            raise ValueError("events must be Event instances")
 
 
 @dataclass(frozen=True)

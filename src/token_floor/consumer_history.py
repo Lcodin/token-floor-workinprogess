@@ -31,8 +31,39 @@ def provider(row):
     return row["plan_id"].split("/")[0]
 
 
+def allowance_series(rows):
+    """Dated numerical allowances per plan_id and capability class, from ANY source (help pages included).
+
+    Each point keeps amount, unit, reset, bound (lower/approx/upper/exact) and source. Points are listed
+    in date order and are NOT a like-for-like series: model, reset window and bound qualifier may differ
+    between dates (DECISIONS.md #10). `reset_unambiguous` is a per-point flag only; use like_for_like() to
+    decide whether two points may be compared.
+    """
+    out = {}
+    for r in rows:
+        for a in r["access"]:
+            if a["allowance"] != "numerical":
+                continue
+            reset = a.get("reset") or None
+            point = dict(date=r["date"], region=r["region"], amount=float(a["amount"]) if a["amount"] else None,
+                         unit=a["unit"] or None, reset=reset, bound=a.get("bound") or None, source=r["source"],
+                         reset_unambiguous=bool(reset) and not reset.startswith("ambiguous"))
+            out.setdefault(r["plan_id"], {}).setdefault(a["capability"], []).append(point)
+    return {plan: {cap: sorted(pts, key=lambda p: p["date"]) for cap, pts in sorted(caps.items())}
+            for plan, caps in sorted(out.items())}
+
+
+def like_for_like(p, q):
+    """Two allowance points of the same plan/capability are comparable only with identical unit, reset and
+    bound, both resets unambiguous and both bounds known and not provisional."""
+    return (p["reset_unambiguous"] and q["reset_unambiguous"] and p["unit"] == q["unit"]
+            and p["reset"] == q["reset"] and p["bound"] == q["bound"]
+            and p["bound"] not in (None, "provisional"))
+
+
 def bundle_timeline(rows, low=19.99, high=20.0, currency="USD"):
-    """What the flagship ~USD 20 tier documents on each observed date. Unobserved dates stay absent."""
+    """Priced-page observations: what the flagship ~USD 20 tier documents on each observed priced page.
+    Unobserved dates stay absent. Help-page allowances are in allowance_series, not here."""
     out = []
     for r in rows:
         if r["currency"] != currency or r["price"] is None or not low <= r["price"] <= high:
@@ -163,7 +194,8 @@ def historical_results(rows):
                 reference,"Astra Ultrafast",prefix+"Pro 500",prefix+"Pro 100","2026-09-29","2026-12-03")),
             "Equivalent-benchmark diffusion": "Not computed: no licensed, dated benchmark mapping between plan "
                                               "models was assembled; identical-feature cases only.",
-            "Flagship USD 19.99-20 bundle timeline": bundle_timeline(rows),
+            "Flagship USD 19.99-20 priced-page observations": bundle_timeline(rows),
+            "Dated numerical allowances by plan": allowance_series(rows),
             "Witnessed price ladder by provider, market and year": price_ladder(rows),
             "Chronological list-price baselines": chronological_baselines(rows),
             "API-equivalent plan value": dict(

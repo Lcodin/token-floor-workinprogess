@@ -22,7 +22,7 @@ FIELDS = {
     "observations": ["id", "source", "plan_id", "date", "effective_date", "region", "ads", "additional_credits",
                      "notes", "evidence"],
     "prices": ["id", "amount", "currency", "frequency", "price_basis", "tax"],
-    "access": ["id", "capability", "allowance", "amount", "unit", "reset", "service"],
+    "access": ["id", "capability", "allowance", "amount", "unit", "reset", "bound", "service"],
     "coverage": ["provider", "region", "year", "observations", "priced", "numerical_allowances",
                  "plans", "sources"],
 }
@@ -69,7 +69,7 @@ def build(raw=ROOT / "data/raw/m2_1", out=OUT):
                                              tax=tax))
             for entry in row["features"]:
                 tables["access"].append(dict(id=key, capability=entry["name"], allowance=entry["kind"],
-                    amount=entry.get("amount"), unit=entry.get("unit"), reset=entry.get("reset"),
+                    amount=entry.get("amount"), unit=entry.get("unit"), reset=entry.get("reset"), bound=entry.get("bound"),
                     service=entry.get("service")))
     ids = [r["id"] for r in tables["observations"]]
     if len(ids) != len(set(ids)):

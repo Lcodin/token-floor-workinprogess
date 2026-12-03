@@ -127,11 +127,14 @@ def thresholds(supply, work, overhead, margin, fees=ILLUSTRATIVE_FEES):
     for fee in fees:
         quote = feasibility(supply, work, fee, overhead, margin)
         budget = quote["basket_budget"]
-        ceiling = None if work.baskets == 0 else max(0., budget) / work.baskets
-        rows.append(dict(**quote, break_even_unit_cost=ceiling,
-                         overhead_covered=budget >= 0,
-                         cost_condition=None if supply.eur_per_basket is None or ceiling is None
-                         else supply.eur_per_basket <= ceiling))
+        if budget < 0:  # overhead and margin alone exceed the fee: no unit cost can be afforded
+            ceiling, condition = None, False
+        else:
+            ceiling = None if work.baskets == 0 else budget / work.baskets
+            condition = (None if supply.eur_per_basket is None or ceiling is None
+                         else supply.eur_per_basket <= ceiling)
+        rows.append(dict(**quote, break_even_unit_cost=ceiling, overhead_covered=budget >= 0,
+                         cost_condition=condition))
     return rows
 
 
@@ -156,6 +159,12 @@ def commercial(supply, work, regime, anchor, overhead, margin, *, reference_cost
     result = feasibility(supply, work, fee, overhead, margin)
     # Explicit scarcity policy reserves human sessions before allocating agent jobs.
     cap = result["max_baskets"]
+    served_basis = "budget and capacity"
+    if cap is None and supply.baskets_per_subscriber >= 0:
+        # Unit cost unknown: the budget may bind but cannot be evaluated; served quantities are upper bounds
+        # set by physical capacity alone.
+        cap = supply.baskets_per_subscriber if supply.service_eligible else 0.
+        served_basis = "capacity only"
     if cap is None:
         sessions = jobs = None
     elif regime == "Scarcity and rationing":
@@ -164,7 +173,7 @@ def commercial(supply, work, regime, anchor, overhead, margin, *, reference_cost
     else:
         share = min(1., cap / work.baskets) if work.baskets else 0.
         sessions, jobs = work.human_sessions * share, work.agent_jobs * share
-    return dict(**result, sessions_served=sessions, jobs_served=jobs,
+    return dict(**result, sessions_served=sessions, jobs_served=jobs, served_basis=served_basis,
                 capability="frontier" if frontier else "legacy",
                 agent_access=None if jobs is None else jobs > 0)
 

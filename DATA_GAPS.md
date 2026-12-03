@@ -48,7 +48,7 @@ Details: [coverage.csv](data/processed/m2_1/coverage.csv), [evidence_check.csv](
 | Microsoft | Only the Jan 2024 Copilot Pro launch. Spanish M365 Premium (EUR 22) is client-rendered and not reproducible from the capture. No Copilot Pro US history after launch. |
 | ChatGPT pricing 2026 | Jan 2026 snapshot of chatgpt.com/pricing is geo-rendered without prices; es-ES snapshots show no EUR prices. |
 | Anthropic Max 2025–mid 2026 | Pricing page shows only "From $100"; the 20x tier price is witnessed only in the Apr 2025 announcement. |
-| Allowances | No flagship USD 20 tier documents a numerical allowance. Realized limits, per-subscriber usage and limit changes over time are unobservable. |
+| Allowances | No flagship USD 20 priced page documents a numerical allowance; help-centre snapshots give dated ones for Claude Pro, ChatGPT Plus and Google AI Pro (not like-for-like across model, reset and bound). Unknown: realized usage and per-subscriber consumption, and comparability across resets, models and qualifiers. |
 | Geography and tax | Wayback crawl geography undocumented; tax stated only by Anthropic. |
 | Benchmarks | No licensed, dated plan-model benchmark mapping; equivalent-capability diffusion and cross-provider capability-fixed prices not computed. |
 | Validation | No within-series nominal price change observed, so baselines cannot be discriminated; one uncensored diffusion lag; one priced date for capability-fixed access. |

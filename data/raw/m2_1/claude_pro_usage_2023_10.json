@@ -23,7 +23,8 @@
           "kind": "numerical",
           "amount": 100,
           "unit": "messages",
-          "reset": "8 hours"
+          "reset": "8 hours",
+          "bound": "lower"
         }
       ],
       "note": "Claude Pro messages (short conversations): at least; approx. 200 English sentences per conversation"

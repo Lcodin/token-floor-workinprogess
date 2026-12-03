@@ -22,7 +22,8 @@
           "kind": "numerical",
           "amount": 100,
           "unit": "prompts",
-          "reset": "day"
+          "reset": "day",
+          "bound": "upper"
         }
       ],
       "note": "Gemini 2.5 Pro prompts: second column of Basic/Pro/Ultra table"

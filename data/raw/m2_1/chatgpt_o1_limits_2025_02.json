@@ -22,14 +22,16 @@
           "kind": "numerical",
           "amount": 50,
           "unit": "messages",
-          "reset": "week"
+          "reset": "week",
+          "bound": "provisional"
         },
         {
           "name": "o1-mini messages",
           "kind": "numerical",
           "amount": 50,
           "unit": "messages",
-          "reset": "day"
+          "reset": "day",
+          "bound": "provisional"
         }
       ],
       "note": "o1 messages: Plus or Team account; o1-mini messages: Plus or Team account"

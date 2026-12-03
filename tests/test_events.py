@@ -36,7 +36,26 @@ class Contract(unittest.TestCase):
             ScenarioSpec(EfficiencyPath("bottom-up", .2), (e, e))
         with self.assertRaises(ValueError):
             ScenarioSpec(EfficiencyPath("bottom-up", .2), (), "Free lunch")
+        with self.assertRaises(ValueError):
+            ScenarioSpec(EfficiencyPath("bottom-up", .2), ("not an event", "not an event"))
+        for bad in (-1., -2., float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                EfficiencyPath("bottom-up", bad)
         self.assertIsNone(ConsumerOutcome(0, "Sticky pricing", None, 1., 20., None, None, False).eur_per_basket)
+
+
+class Efficiency(unittest.TestCase):
+    def test_factor_is_cumulative_and_unclipped(self):
+        path = EfficiencyPath("historical trend", 1.)
+        self.assertEqual(path.factor(0), 1)
+        self.assertAlmostEqual(path.factor(12), 2)
+        self.assertAlmostEqual(path.factor(24), 4)
+        self.assertAlmostEqual(path.factor(6), 2 ** .5)
+        big = EfficiencyPath("bottom-up", 9.)   # allowed: no registry clip on the baseline
+        self.assertAlmostEqual(big.factor(12), 10)
+        self.assertLess(EfficiencyPath("bottom-up", -.5).factor(12), 1)
+        with self.assertRaises(ValueError):
+            path.factor(132)
 
 
 class Thresholds(unittest.TestCase):
@@ -54,7 +73,8 @@ class Thresholds(unittest.TestCase):
         self.assertIsNone(thresholds(Supply(None, 10, True), work, 2, .2)[2]["cost_condition"])
         broke = thresholds(Supply(3, 10, True), work, overhead=50, margin=.2)[0]
         self.assertFalse(broke["overhead_covered"])
-        self.assertEqual(broke["break_even_unit_cost"], 0)
+        self.assertIsNone(broke["break_even_unit_cost"])
+        self.assertIs(broke["cost_condition"], False)
 
 
 if __name__ == "__main__":

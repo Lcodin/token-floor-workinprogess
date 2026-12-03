@@ -22,24 +22,27 @@
           "kind": "numerical",
           "amount": 100,
           "unit": "messages",
-          "reset": "week"
+          "reset": "week",
+          "bound": "exact"
         },
         {
           "name": "o4-mini-high messages",
           "kind": "numerical",
           "amount": 100,
           "unit": "messages",
-          "reset": "day"
+          "reset": "day",
+          "bound": "exact"
         },
         {
           "name": "o4-mini messages",
           "kind": "numerical",
           "amount": 300,
           "unit": "messages",
-          "reset": "day"
+          "reset": "day",
+          "bound": "exact"
         }
       ],
-      "note": "o3 messages: Plus, Team or Enterprise account"
+      "note": "o3 messages: Plus, Team or Enterprise account; the 2025-09-01 snapshot post-dates the GPT-5 launch and the page reads 'Updated: 16 days ago', so it may describe legacy-model access (no retirement dates asserted)"
     }
   ]
 }

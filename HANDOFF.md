@@ -28,7 +28,7 @@ Inference economics (M1–M2) is an intermediate layer.
 - Logs: `DECISIONS.md`, `DATA_GAPS.md`, roadmap in `AGENTS.md`
 
 ## Tests
-`python -m unittest discover -s tests` → **44 tests, OK** (3 Dec 2026). At handoff, Codex's state had 36 passing.
+`python -m unittest discover -s tests` → **47 tests, OK** (3 Dec 2026).
 This suite was always run with unittest, not pytest; pytest is not installed. Passing tests check arithmetic,
 schema and traceability, not empirical validity.
 
@@ -38,7 +38,7 @@ baselines · `b194287` M2.2 contract, thresholds, dashboard · final docs commit
 
 ## Blockers and open gaps
 - Thin coverage: Perplexity, xAI and Microsoft
-- No numerical allowances on USD 20 tiers
+- Allowances: numbers exist only on help-page snapshots (3 plans); realized usage and like-for-like comparability unknown
 - No within-series price change observed, so baselines cannot be discriminated
 - Costs, margins and elasticities are unidentified
 
@@ -50,9 +50,13 @@ efficiency baseline. Before that, it is worth extending the panel with dated num
 (help-centre limit pages via Wayback), since that is the binding data gap.
 
 ## Update · numerical allowances (3 Dec 2026)
-Added 10 dated numerical allowance observations from help-centre snapshots:
-- **Claude Pro:** ≥100 messages / 8 h (2023-10, 2024-04) → ~45 messages / 5 h (2025-01, 2025-07)
-- **ChatGPT Plus:** o1 50/week (2024-12, 2025-02) → o3 100/week (2025-09)
-- **Google AI Pro:** 100 Pro prompts/day (2025-10, 2026-02, 2026-05)
+Added 10 dated numerical allowance observations from help-centre snapshots (each with a `bound` field). Dated values
+with qualifiers; these are **not** one series per plan and are not like-for-like (DECISIONS.md #10):
+- **Claude Pro** (messages, short conversations): at least 100 / 8 h (2023-10-11); at least 100 with reset
+  ambiguous, 8 h vs 5 h (2024-04-02, excluded from comparison); around 45 / 5 h (2025-01-16, 2025-07-07)
+- **ChatGPT Plus:** o1 50/week (2024-12-07, 2025-02-01), exact; o3 100/week (2025-09-01), exact, a snapshot that
+  post-dates GPT-5 and may describe legacy-model access. Different models, so no pair is a trend.
+- **Google AI Pro:** Pro-model prompts, up to 100/day (2025-10, 2026-02, 2026-05); the model name changes (2.5 Pro,
+  Pro, Pro 3.1)
 
 Evidence check: 108/110 strings verified. Agents: `.claude/agents/quant-builder.md` (QuantBuilder) and `.claude/agents/quant-reviewer.md` (QuantReviewer).

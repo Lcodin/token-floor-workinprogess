@@ -24,14 +24,16 @@
           "kind": "numerical",
           "amount": 100,
           "unit": "prompts",
-          "reset": "day"
+          "reset": "day",
+          "bound": "upper"
         },
         {
           "name": "Gemini Thinking prompts",
           "kind": "numerical",
           "amount": 300,
           "unit": "prompts",
-          "reset": "day"
+          "reset": "day",
+          "bound": "upper"
         }
       ]
     }

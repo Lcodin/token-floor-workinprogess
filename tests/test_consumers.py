@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from build_consumer import build
-from token_floor.consumer_history import (PANEL, access_price, api_equivalent_value, bundle, bundle_timeline,
-                                          chronological_baselines, diffusion, read_panel)
+from token_floor.consumer_history import (PANEL, like_for_like, access_price, api_equivalent_value, bundle, bundle_timeline,
+                                          allowance_series, chronological_baselines, diffusion, read_panel)
 from token_floor.households import REGIMES, Supply, Workload, affordability, commercial, feasibility
 
 
@@ -113,6 +113,25 @@ class Subscriber(unittest.TestCase):
         self.assertEqual(self.offer(REGIMES[3],frontier=True)["fee"],100)
         cheap = self.offer(REGIMES[0],Supply(1,100,True))
         self.assertGreater(cheap["max_baskets"],self.offer(REGIMES[0])["max_baskets"])
+
+    def test_allowance_series_bounds_and_ambiguous_reset(self):
+        series = allowance_series(read_panel())
+        pro = series["Anthropic/Claude/Pro"]["Claude Pro messages (short conversations)"]
+        self.assertEqual([p["bound"] for p in pro], ["lower", "lower", "approx", "approx"])
+        self.assertEqual([p["reset_unambiguous"] for p in pro], [True, False, True, True])
+        self.assertFalse(like_for_like(pro[0], pro[2]))  # lower bound/8 h vs approx/5 h
+        self.assertTrue(like_for_like(pro[2], pro[3]))
+        helped = [p for caps in series.values() for pts in caps.values() for p in pts if "usage" in p["source"] or "limits" in p["source"]]
+        self.assertEqual(len(helped), 16)  # 10 snapshots, 16 capability points
+        self.assertTrue(all(p["bound"] for p in helped))
+
+    def test_capacity_only_service_when_cost_unknown(self):
+        capacity_only = self.offer(REGIMES[0], Supply(None, 1, True))   # 2 baskets requested, 1 available
+        self.assertEqual(capacity_only["served_basis"], "capacity only")
+        self.assertAlmostEqual(capacity_only["sessions_served"], 50)
+        self.assertAlmostEqual(capacity_only["jobs_served"], 2.5)
+        self.assertEqual(self.offer(REGIMES[0], Supply(None, 1, False))["sessions_served"], 0)
+        self.assertEqual(self.offer(REGIMES[0])["served_basis"], "budget and capacity")
 
     def test_unknowns_and_extremes(self):
         self.assertIsNone(feasibility(Supply(None,1,True),self.work,20,2,.2)["required_fee"])
