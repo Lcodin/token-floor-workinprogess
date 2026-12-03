@@ -2,10 +2,13 @@
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/processed/m2_1"
+sys.path.insert(0,str(ROOT / "src"))
+from token_floor.consumer_history import historical_results, read_panel
 
 
 def build(raw=ROOT / "data/raw/m2_1", out=OUT):
@@ -37,6 +40,8 @@ def build(raw=ROOT / "data/raw/m2_1", out=OUT):
             writer = csv.DictWriter(handle, fieldnames=rows[0], lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
+    metrics = historical_results(read_panel(out))
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2)+"\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

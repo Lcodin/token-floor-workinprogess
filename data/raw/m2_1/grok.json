@@ -18,7 +18,8 @@
           "kind": "undisclosed"
         }
       ],
-      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+      "note": "Global rollout. Top-ups for third-party models on eligible plans.",
+      "effective_date": "2026-10-12"
     },
     {
       "date": "2026-10-12",
@@ -32,7 +33,8 @@
           "unit": "multiple of Plus pool"
         }
       ],
-      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+      "note": "Global rollout. Top-ups for third-party models on eligible plans.",
+      "effective_date": "2026-10-12"
     },
     {
       "date": "2026-10-12",
@@ -46,7 +48,8 @@
           "unit": "multiple of Plus pool"
         }
       ],
-      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+      "note": "Global rollout. Top-ups for third-party models on eligible plans.",
+      "effective_date": "2026-10-12"
     },
     {
       "date": "2026-10-12",
@@ -60,7 +63,8 @@
           "unit": "multiple of Plus pool"
         }
       ],
-      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+      "note": "Global rollout. Top-ups for third-party models on eligible plans.",
+      "effective_date": "2026-10-12"
     }
   ]
 }

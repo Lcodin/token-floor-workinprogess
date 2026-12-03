@@ -54,3 +54,23 @@ def diffusion(rows, capability, premium, cheaper, start, last_checked):
     end = min(dates(cheaper), default=None)
     return dict(days=(date.fromisoformat(end or last_checked) - date.fromisoformat(start)).days,
                 censored=end is None, endpoint=end or last_checked)
+
+
+def historical_results(rows):
+    """Fixed comparisons selected for documented geography, reset and access mode."""
+    prefix = "OpenAI/ChatGPT/"
+    plus_us = [r for r in rows if r["plan_id"] == prefix+"Plus" and r["region"] == "US"
+               and r["currency"] == "USD" and r["price"] is not None]
+    plus_us.sort(key=lambda r: r["date"])
+    holdouts = [dict(training_end=earlier["date"], target=later["date"], predicted_usd=earlier["price"],
+                     actual_usd=later["price"], absolute_error_usd=abs(earlier["price"]-later["price"]))
+                for earlier,later in zip(plus_us,plus_us[1:])]
+    reference = [r for r in rows if r["region"] == "USD reference"]
+    voice = {str(hours): access_price(reference, "2026-09-09","USD reference","USD","GPT-Live-1",
+                                      "hours","day",hours,"voice") for hours in (10,16)}
+    return {"US Plus chronological persistence": holdouts,
+            "USD reference GPT-Live-1 voice hours per day to witnessed fee": voice,
+            "Deep research feature Pro to Plus": diffusion(reference,"Deep research (original)",
+                prefix+"Pro 200",prefix+"Plus","2025-02-02","2025-02-25"),
+            "Astra Ultrafast Pro 500 to Pro 100": diffusion(reference,"Astra Ultrafast",
+                prefix+"Pro 500",prefix+"Pro 100","2026-09-29","2026-12-03")}

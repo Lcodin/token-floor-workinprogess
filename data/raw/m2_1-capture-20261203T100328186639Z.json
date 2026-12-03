@@ -1,0 +1,135 @@
+[
+  {
+    "source": "claude",
+    "url": "https://www.anthropic.com/news/claude-pro",
+    "retrieved_at": "2026-12-03T10:03:23.632764+00:00",
+    "status": 200,
+    "final_url": "https://www.anthropic.com/news/claude-pro",
+    "body_sha256": "74a320ef2e4cc9f5255b44b66f29fec655b6eea49efd1963489aeba76f61acd8",
+    "bytes": 137982
+  },
+  {
+    "source": "copilot",
+    "url": "https://www.microsoft.com/en-us/copilot/blog/2024/01/15/expanding-copilot-for-microsoft-365-to-businesses-of-all-sizes/",
+    "retrieved_at": "2026-12-03T10:03:23.633374+00:00",
+    "status": 200,
+    "final_url": "https://www.microsoft.com/en-us/copilot/blog/2024/01/15/expanding-copilot-for-microsoft-365-to-businesses-of-all-sizes/",
+    "body_sha256": "3cd50dd9e2c0c7e98b9ebfc17652e696641060401ee68ed9b4da8e5502b31f1c",
+    "bytes": 269922
+  },
+  {
+    "source": "credits",
+    "url": "https://www.anthropic.com/claude-haiku-5-5",
+    "retrieved_at": "2026-12-03T10:03:23.633961+00:00",
+    "status": 200,
+    "final_url": "https://www.anthropic.com/claude-haiku-5-5",
+    "body_sha256": "098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b",
+    "bytes": 231184
+  },
+  {
+    "source": "gemini",
+    "url": "https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/",
+    "retrieved_at": "2026-12-03T10:03:23.991222+00:00",
+    "status": 200,
+    "final_url": "https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/",
+    "body_sha256": "c93c701759c30cf4ea96138a6eb225a87fb51f535ee0b5bd0185dcad87d1655e",
+    "bytes": 439198
+  },
+  {
+    "source": "go",
+    "url": "https://openai.com/index/introducing-chatgpt-go/",
+    "retrieved_at": "2026-12-03T10:03:24.146785+00:00",
+    "status": 200,
+    "final_url": "https://openai.com/index/introducing-chatgpt-go/",
+    "body_sha256": "d4b1c49a6208982c5a1ec528745c88fbe03aa7c4d9ddcb26cf2081ee8a35a6a0",
+    "bytes": 368114
+  },
+  {
+    "source": "google_ultra",
+    "url": "https://blog.google/products-and-platforms/products/google-one/google-ai-ultra/",
+    "retrieved_at": "2026-12-03T10:03:24.568838+00:00",
+    "status": 200,
+    "final_url": "https://blog.google/products-and-platforms/products/google-one/google-ai-ultra/",
+    "body_sha256": "e2a695147ec96e5a1d6583c8ba852100788171fc42ee3b4fd018a83ab0f4a44f",
+    "bytes": 439152
+  },
+  {
+    "source": "grok",
+    "url": "https://grok.com/news/x-subscription",
+    "retrieved_at": "2026-12-03T10:03:25.043146+00:00",
+    "status": 200,
+    "final_url": "https://grok.com/news/x-subscription",
+    "body_sha256": "bc885d7aa4b8320a90a0481e2fb159272ce10d18350c28ef8b5ed7957373d97e",
+    "bytes": 200574
+  },
+  {
+    "source": "notes",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "retrieved_at": "2026-12-03T10:03:25.134126+00:00",
+    "status": 200,
+    "final_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "body_sha256": "de0017c2330417cd8787de4c3752da8f966aff6454644e3cbc4cd5f373702fff",
+    "bytes": 884179
+  },
+  {
+    "source": "perplexity",
+    "url": "https://www.perplexity.ai/hub",
+    "retrieved_at": "2026-12-03T10:03:25.248173+00:00",
+    "error": "HTTP Error 403: Forbidden",
+    "status": 403
+  },
+  {
+    "source": "plus",
+    "url": "https://openai.com/index/chatgpt-plus/",
+    "retrieved_at": "2026-12-03T10:03:25.287164+00:00",
+    "status": 200,
+    "final_url": "https://openai.com/index/chatgpt-plus/",
+    "body_sha256": "891544debf34eabe2be5b973f15b93880721cfbb929bef1c78f00ad3a252e813",
+    "bytes": 376380
+  },
+  {
+    "source": "plus_help",
+    "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "retrieved_at": "2026-12-03T10:03:25.297753+00:00",
+    "status": 200,
+    "final_url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "body_sha256": "3c235e383458e36c4e3273c8442d7f6830ea5ad65d241923bff8b445a32ba707",
+    "bytes": 72448
+  },
+  {
+    "source": "pro",
+    "url": "https://openai.com/index/introducing-chatgpt-pro/",
+    "retrieved_at": "2026-12-03T10:03:25.717010+00:00",
+    "status": 200,
+    "final_url": "https://openai.com/index/introducing-chatgpt-pro/",
+    "body_sha256": "da5fc4738ba151afa68f5c863613631e90f33b93b799a1133133e16ab456ad64",
+    "bytes": 410607
+  },
+  {
+    "source": "pro_tiers",
+    "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+    "retrieved_at": "2026-12-03T10:03:26.442635+00:00",
+    "status": 200,
+    "final_url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+    "body_sha256": "291d93f2c3ed165186253a0eda422105404a6d73c1e7c89fdbd40127b8b3110a",
+    "bytes": 81291
+  },
+  {
+    "source": "research",
+    "url": "https://openai.com/index/introducing-deep-research/",
+    "retrieved_at": "2026-12-03T10:03:26.490287+00:00",
+    "status": 200,
+    "final_url": "https://openai.com/index/introducing-deep-research/",
+    "body_sha256": "905d338b1e9464c9b90650435d4cb364e420e0bfe9139f45c646202ca16e25c6",
+    "bytes": 1525335
+  },
+  {
+    "source": "spain",
+    "url": "https://www.microsoft.com/es-es/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q",
+    "retrieved_at": "2026-12-03T10:03:26.846348+00:00",
+    "status": 200,
+    "final_url": "https://www.microsoft.com/es-es/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q",
+    "body_sha256": "5965b2c5472aaca1cd66ea5b0d07a971b961fee72fc27eb1f6c760042084b21b",
+    "bytes": 201253
+  }
+]

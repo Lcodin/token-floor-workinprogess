@@ -20,7 +20,8 @@
           "unit": "multiple of free usage",
           "service": "priority at peak"
         }
-      ]
+      ],
+      "effective_date": "2023-09-07"
     }
   ]
 }

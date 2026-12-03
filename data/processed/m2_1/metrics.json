@@ -1,0 +1,25 @@
+{
+  "US Plus chronological persistence": [
+    {
+      "training_end": "2023-02-01",
+      "target": "2026-01-16",
+      "predicted_usd": 20.0,
+      "actual_usd": 20.0,
+      "absolute_error_usd": 0.0
+    }
+  ],
+  "USD reference GPT-Live-1 voice hours per day to witnessed fee": {
+    "10": 100.0,
+    "16": 200.0
+  },
+  "Deep research feature Pro to Plus": {
+    "days": 23,
+    "censored": false,
+    "endpoint": "2025-02-25"
+  },
+  "Astra Ultrafast Pro 500 to Pro 100": {
+    "days": 65,
+    "censored": true,
+    "endpoint": "2026-12-03"
+  }
+}

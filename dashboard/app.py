@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"src"),str(ROOT/"dashboard")]
 from token_floor.audit import load_comparisons
 from token_floor.structural import BASE,PRESETS,ZERO,REGISTRY,evaluate,profile_from_row
+import consumer_views
 from views import overview,history,laboratory,market,geopolitics,commodity,methods
 
 st.set_page_config(page_title="Token Floor · Research terminal",page_icon="◈",layout="wide")
@@ -34,7 +35,7 @@ ss.setdefault("shock",ZERO.copy())
 ss.setdefault("custom_profile",{})
 cfg=ss.cfg
 pages=["Overview","Historical API pricing","Inference cost laboratory","Supply, demand & equilibrium",
-       "Geopolitical scenarios","The road to commodity AI","Research & methodology"]
+       "Geopolitical scenarios","The road to commodity AI","Research & methodology","Consumer subscription history","Subscription feasibility laboratory"]
 
 with st.sidebar:
     st.markdown('<div class="terminal-name">◈ <span>Token</span> Floor</div>',unsafe_allow_html=True)
@@ -67,7 +68,7 @@ def controls(names,section="settings"):
                 step=1 if integer else (1000. if name=="demand_m" else .01),
                 help=f"ASSUMED · {unit}. {meaning}")
 
-st.title(page)
+st.title("TOKEN-FLOOR — What will intelligence cost in 2036?" if page == "Overview" else page)
 if page==pages[2]:
     with st.expander("Serving profile and service-level requirements",expanded=False):
         options={r["id"]:r for r in rows}
@@ -123,6 +124,8 @@ try:
     elif page==pages[3]: market(result,cfg)
     elif page==pages[4]: geopolitics(result,cfg,profile,ss.limits,preset)
     elif page==pages[5]: commodity(result,cfg)
+    elif page==pages[7]: consumer_views.history()
+    elif page==pages[8]: consumer_views.laboratory(result,cfg)
     else: methods(ROOT,cfg,ss.shock,profile,ss.limits,ss.custom_profile)
 except ValueError as exc:
     st.error(str(exc))

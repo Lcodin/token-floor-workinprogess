@@ -1,0 +1,24 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+  "type": "live page",
+  "region": "USD reference",
+  "excerpt": "These limits may vary based on system conditions.",
+  "observations": [
+    {
+      "plan": "Plus",
+      "price": 20,
+      "features": [
+        {
+          "name": "Chat messages",
+          "kind": "dynamic",
+          "service": "priority at peak"
+        }
+      ],
+      "date": "2026-12-03"
+    }
+  ],
+  "archive_url": null,
+  "retrieved": "2026-12-03"
+}

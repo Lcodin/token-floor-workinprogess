@@ -1,0 +1,38 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+  "type": "live page",
+  "region": "USD reference",
+  "excerpt": "Pro 200 is also available for new subscriptions again.",
+  "observations": [
+    {
+      "plan": "Pro 100",
+      "price": 100,
+      "features": [],
+      "note": "Ultrafast excluded.",
+      "date": "2026-12-03"
+    },
+    {
+      "plan": "Pro 200",
+      "price": 200,
+      "features": [],
+      "note": "Ultrafast limited to GPT-6.2 Sol in Codex. Sign-ups reopened.",
+      "date": "2026-12-03"
+    },
+    {
+      "plan": "Pro 500",
+      "price": 500,
+      "features": [
+        {
+          "name": "Astra Ultrafast",
+          "kind": "undisclosed",
+          "service": "included"
+        }
+      ],
+      "date": "2026-12-03"
+    }
+  ],
+  "archive_url": null,
+  "retrieved": "2026-12-03"
+}

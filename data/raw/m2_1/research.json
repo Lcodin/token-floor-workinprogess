@@ -19,7 +19,8 @@
           "unit": "queries",
           "reset": "month"
         }
-      ]
+      ],
+      "effective_date": "2025-02-02"
     },
     {
       "date": "2025-02-25",
@@ -29,7 +30,8 @@
           "name": "Deep research (original)",
           "kind": "missing"
         }
-      ]
+      ],
+      "effective_date": "2025-02-25"
     },
     {
       "date": "2025-04-24",
@@ -43,7 +45,8 @@
           "reset": "month"
         }
       ],
-      "note": "Includes lightweight version. Full-version quota unavailable."
+      "note": "Includes lightweight version. Full-version quota unavailable.",
+      "effective_date": "2025-04-24"
     },
     {
       "date": "2025-04-24",
@@ -57,7 +60,8 @@
           "reset": "month"
         }
       ],
-      "note": "Includes lightweight version. Full-version quota unavailable."
+      "note": "Includes lightweight version. Full-version quota unavailable.",
+      "effective_date": "2025-04-24"
     },
     {
       "date": "2025-04-24",
@@ -71,7 +75,8 @@
           "reset": "month"
         }
       ],
-      "note": "Includes lightweight version. Full-version quota unavailable."
+      "note": "Includes lightweight version. Full-version quota unavailable.",
+      "effective_date": "2025-04-24"
     }
   ]
 }
