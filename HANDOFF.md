@@ -73,3 +73,29 @@ side (`basis` column, `sensitivity.csv`, dashboard); ASSUMED `workload_rebound`,
 flag; pass-through ineligible serves 0.0; "Credit tightening (ASSUMED mapping to grid_delay)" preset. Decisions #16-#17, gap logged in
 DATA_GAPS. Tests: `python -m unittest discover -s tests` -> **75 tests, OK**. Rebuild: `python scripts/run_m2_2.py`. Open: second
 QuantReviewer pass; M2.3 life sweep 3/4/5/6 and validation, on authorization.
+
+## M2.2 closed and rental break-even check · 3 Dec 2026
+
+The project owner confirmed both QuantReviewer passes and closure at `e39f76a`.
+The earlier pending-review entries above describe intermediate states.
+
+At January 2026, profile 95297 can supply 2.836 baskets per subscriber-month. The default
+plan requires 2. At 20% target margin and EUR 2 overhead, the inference budget is EUR 2 for
+a EUR 5 net fee and EUR 6 for a EUR 10 net fee. With the no-event Rental configuration,
+unit cost in EUR/basket is 0.072 + 0.389899946234 × rental in USD/GPU-hour.
+
+| Net monthly fee | Maximum rental (USD/GPU-hour) | Cut from 7.912 USD/GPU-hour |
+|---|---:|---:|
+| EUR 5 | 2.38010 | 69.92% |
+| EUR 10 | 7.50962 | 5.09% |
+
+Reproduce by varying only `rental_usd_gpu_hour` in the January no-event case and applying
+`first_month_thresholds`. Checks at each unrounded crossing ±0.001 USD/GPU-hour
+passed below and failed above. At list rental the sustainable monthly fee is EUR 10.39.
+These conditional boundaries hold the planned load, workload, exchange rate, capacity and
+other inputs fixed. QuantReviewer independently recovered both thresholds from the benchmark
+and parameter files. The benchmark and list rental refer to February 2026. January is the
+illustrative starting month. These calculations assign no date, probability or cause to a rental decline.
+
+Next decision: authorize a dated rental-decline scenario. M2.3 validation and sensitivity
+(including 3/4/5/6-year hardware lives), M3 and M4 remain separate milestones.

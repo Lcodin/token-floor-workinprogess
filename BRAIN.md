@@ -62,11 +62,12 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 
 ## 4. Status
 - **Done:** M0 → M1.2 → M2 engine → M2.1 consumer panel and feasibility (two QuantReviewer passes, PASS WITH FIXES applied).
-- **M2.2 built, awaiting QuantReviewer:** deterministic monthly event simulator 2026-01 → 2036-12
+- **M2.2 closed at `e39f76a`:** deterministic monthly event simulator 2026-01 → 2036-12
   (`src/token_floor/simulator.py`, contract in `events.py`, ASSUMED presets in `config/m2_2_events.json`,
   `python scripts/run_m2_2.py` writes paths, summary and `sensitivity.csv` for both bases; dashboard page "Event simulator
   2026–2036"; report `reports/M2_2_event_simulator.md`). QuantReviewer M2.2 findings and Economist items applied
-  2026-12-03 (DECISIONS #16-#17), awaiting second review.
+  2026-12-03 (DECISIONS #16-#17). The project owner confirmed the second independent review.
+  The January 2026 rental break-even diagnostic is recorded in HANDOFF.md.
 - **Next:** M2.3 validation/sensitivity → M3 constrained Monte Carlo → M4 public platform. Each milestone needs
   explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
