@@ -1,0 +1,24 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://blog.google/products-and-platforms/products/google-one/google-ai-ultra/",
+  "type": "announcement",
+  "region": "US",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "Google AI Ultra is available today in the U.S. for $249.99/month",
+  "observations": [
+    {
+      "date": "2025-05-20",
+      "plan": "Google AI Ultra",
+      "price": 249.99,
+      "features": [
+        {
+          "name": "Veo 3",
+          "kind": "undisclosed"
+        }
+      ],
+      "note": "Regular price. Early access. Introductory discount excluded."
+    }
+  ]
+}

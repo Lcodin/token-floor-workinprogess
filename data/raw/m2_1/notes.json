@@ -1,0 +1,113 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "type": "dated changelog",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "Pro ($100/month): Up to 15 hours with GPT-Live-1.",
+  "observations": [
+    {
+      "date": "2026-04-09",
+      "plan": "Plus",
+      "price": 20,
+      "features": [
+        {
+          "name": "Codex",
+          "kind": "undisclosed"
+        }
+      ],
+      "note": "Weekly session allocation rebalanced."
+    },
+    {
+      "date": "2026-04-09",
+      "plan": "Pro 100",
+      "price": 100,
+      "features": [
+        {
+          "name": "GPT-5.4",
+          "kind": "documented unlimited"
+        },
+        {
+          "name": "GPT-5.4 Pro",
+          "kind": "missing"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-09",
+      "plan": "Pro 200",
+      "price": 200,
+      "features": [],
+      "note": "Codex promotion continued."
+    },
+    {
+      "date": "2026-09-09",
+      "plan": "Plus",
+      "features": [
+        {
+          "name": "GPT-Live-1",
+          "kind": "numerical",
+          "unit": "hours",
+          "reset": "day",
+          "service": "voice",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "plan": "Pro 100",
+      "price": 100,
+      "features": [
+        {
+          "name": "GPT-Live-1",
+          "kind": "numerical",
+          "unit": "hours",
+          "reset": "day",
+          "service": "voice",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "plan": "Pro 200",
+      "price": 200,
+      "features": [
+        {
+          "name": "GPT-Live-1",
+          "kind": "documented unlimited",
+          "unit": "hours",
+          "reset": "day",
+          "service": "voice"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "plan": "Pro 500",
+      "price": 500,
+      "features": [
+        {
+          "name": "Astra Ultrafast",
+          "kind": "undisclosed",
+          "service": "web launch exclusive"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "plan": "Plus",
+      "features": [
+        {
+          "name": "ChatGPT Wallet",
+          "kind": "missing",
+          "service": "eligible US dot holders"
+        }
+      ],
+      "region": "US"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/index/chatgpt-plus/",
+  "type": "announcement",
+  "region": "US",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "will be available for $20/month",
+  "observations": [
+    {
+      "date": "2023-02-01",
+      "plan": "Plus",
+      "price": 20,
+      "features": [
+        {
+          "name": "Chat access",
+          "kind": "missing"
+        }
+      ],
+      "note": "US pilot. Peak-time access and faster responses."
+    }
+  ]
+}

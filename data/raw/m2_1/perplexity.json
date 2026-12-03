@@ -1,0 +1,27 @@
+{
+  "provider": "Perplexity",
+  "product": "Perplexity",
+  "url": "https://www.perplexity.ai/hub",
+  "type": "live page",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "Perplexity Pro is $20/month or $200/year",
+  "observations": [
+    {
+      "date": "2026-12-03",
+      "plan": "Pro",
+      "price": 20,
+      "features": [
+        {
+          "name": "Pro Search",
+          "kind": "undisclosed"
+        },
+        {
+          "name": "Projects",
+          "kind": "missing"
+        }
+      ]
+    }
+  ]
+}

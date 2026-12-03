@@ -1,0 +1,29 @@
+id,source,plan_id,date,effective_date,region,ads,additional_credits,notes
+Anthropic/Claude/Pro|US|2023-09-07,claude,Anthropic/Claude/Pro,2023-09-07,,US,,,
+Microsoft/Copilot/Pro|US|2024-01-15,copilot,Microsoft/Copilot/Pro,2024-01-15,,US,,,
+Google/Gemini/Google One AI Premium|USD reference|2024-02-08,gemini,Google/Gemini/Google One AI Premium,2024-02-08,,USD reference,,,Standard recurring price after introductory trial.
+OpenAI/ChatGPT/Go|US|2026-01-16,go,OpenAI/ChatGPT/Go,2026-01-16,,US,US test planned,,
+OpenAI/ChatGPT/Plus|US|2026-01-16,go,OpenAI/ChatGPT/Plus,2026-01-16,,US,ad-free,,
+OpenAI/ChatGPT/Pro 200|US|2026-01-16,go,OpenAI/ChatGPT/Pro 200,2026-01-16,,US,ad-free,,
+Google/Gemini/Google AI Ultra|US|2025-05-20,google_ultra,Google/Gemini/Google AI Ultra,2025-05-20,,US,,,Regular price. Early access. Introductory discount excluded.
+xAI/The X Subscription/Plus|USD reference|2026-10-12,grok,xAI/The X Subscription/Plus,2026-10-12,,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
+xAI/The X Subscription/Premium|USD reference|2026-10-12,grok,xAI/The X Subscription/Premium,2026-10-12,,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
+xAI/The X Subscription/Super|USD reference|2026-10-12,grok,xAI/The X Subscription/Super,2026-10-12,,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
+xAI/The X Subscription/Ultra|USD reference|2026-10-12,grok,xAI/The X Subscription/Ultra,2026-10-12,,USD reference,,,Global rollout. Top-ups for third-party models on eligible plans.
+OpenAI/ChatGPT/Plus|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Plus,2026-04-09,,USD reference,,,Weekly session allocation rebalanced.
+OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 100,2026-04-09,,USD reference,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09,notes,OpenAI/ChatGPT/Pro 200,2026-04-09,,USD reference,,,Codex promotion continued.
+OpenAI/ChatGPT/Plus|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Plus,2026-09-09,,USD reference,,,
+OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 100,2026-09-09,,USD reference,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09,notes,OpenAI/ChatGPT/Pro 200,2026-09-09,,USD reference,,,
+OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29,notes,OpenAI/ChatGPT/Pro 500,2026-09-29,,USD reference,,,
+OpenAI/ChatGPT/Plus|US|2026-12-02,notes,OpenAI/ChatGPT/Plus,2026-12-02,,US,,,
+Perplexity/Perplexity/Pro|USD reference|2026-12-03,perplexity,Perplexity/Perplexity/Pro,2026-12-03,,USD reference,,,
+OpenAI/ChatGPT/Plus|US|2023-02-01,plus,OpenAI/ChatGPT/Plus,2023-02-01,,US,,,US pilot. Peak-time access and faster responses.
+OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05,pro,OpenAI/ChatGPT/Pro 200,2024-12-05,,USD reference,,,
+OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02,research,OpenAI/ChatGPT/Pro 200,2025-02-02,,USD reference,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-25,research,OpenAI/ChatGPT/Plus,2025-02-25,,USD reference,,,
+OpenAI/ChatGPT/Plus|USD reference|2025-04-24,research,OpenAI/ChatGPT/Plus,2025-04-24,,USD reference,,,Includes lightweight version. Full-version quota unavailable.
+OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24,research,OpenAI/ChatGPT/Pro 200,2025-04-24,,USD reference,,,Includes lightweight version. Full-version quota unavailable.
+OpenAI/ChatGPT/Free|USD reference|2025-04-24,research,OpenAI/ChatGPT/Free,2025-04-24,,USD reference,,,Includes lightweight version. Full-version quota unavailable.
+Microsoft/Microsoft 365/Premium|ES|2026-12-03,spain,Microsoft/Microsoft 365/Premium,2026-12-03,,ES,,,Office suite bundle. Regular monthly renewal.

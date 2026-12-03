@@ -1,0 +1,24 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/",
+  "type": "announcement",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "Gemini Advanced is available as part of our brand new Google One AI Premium Plan for $19.99/month",
+  "observations": [
+    {
+      "date": "2024-02-08",
+      "plan": "Google One AI Premium",
+      "price": 19.99,
+      "features": [
+        {
+          "name": "Ultra 1.0",
+          "kind": "missing"
+        }
+      ],
+      "note": "Standard recurring price after introductory trial."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://www.anthropic.com/news/claude-pro",
+  "type": "announcement",
+  "region": "US",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "5x more usage of our latest model, Claude 2, for a monthly price of $20 (US)",
+  "observations": [
+    {
+      "date": "2023-09-07",
+      "plan": "Pro",
+      "price": 20,
+      "features": [
+        {
+          "name": "Claude 2",
+          "kind": "relative",
+          "amount": 5,
+          "unit": "multiple of free usage",
+          "service": "priority at peak"
+        }
+      ]
+    }
+  ]
+}

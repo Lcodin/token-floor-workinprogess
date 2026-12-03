@@ -1,0 +1,39 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/index/introducing-chatgpt-pro/",
+  "type": "announcement",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "This plan includes unlimited access to our smartest model, OpenAI o1",
+  "observations": [
+    {
+      "date": "2024-12-05",
+      "plan": "Pro 200",
+      "price": 200,
+      "features": [
+        {
+          "name": "o1",
+          "kind": "documented unlimited"
+        },
+        {
+          "name": "o1-mini",
+          "kind": "documented unlimited"
+        },
+        {
+          "name": "GPT-4o",
+          "kind": "documented unlimited"
+        },
+        {
+          "name": "Advanced Voice",
+          "kind": "documented unlimited"
+        },
+        {
+          "name": "o1 pro mode",
+          "kind": "missing"
+        }
+      ]
+    }
+  ]
+}

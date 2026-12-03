@@ -1,0 +1,25 @@
+{
+  "provider": "Microsoft",
+  "product": "Microsoft 365",
+  "url": "https://www.microsoft.com/es-es/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q",
+  "type": "live page",
+  "region": "ES",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "22,00 €/mes",
+  "observations": [
+    {
+      "date": "2026-12-03",
+      "plan": "Premium",
+      "price": 22,
+      "features": [
+        {
+          "name": "Copilot",
+          "kind": "undisclosed",
+          "service": "subscription owner only"
+        }
+      ],
+      "note": "Office suite bundle. Regular monthly renewal."
+    }
+  ]
+}

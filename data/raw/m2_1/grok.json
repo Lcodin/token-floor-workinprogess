@@ -1,0 +1,66 @@
+{
+  "provider": "xAI",
+  "product": "The X Subscription",
+  "url": "https://grok.com/news/x-subscription",
+  "type": "announcement",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "Premium | $30/month",
+  "observations": [
+    {
+      "date": "2026-10-12",
+      "plan": "Plus",
+      "price": 8,
+      "features": [
+        {
+          "name": "Shared Grok and Cursor pool",
+          "kind": "undisclosed"
+        }
+      ],
+      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+    },
+    {
+      "date": "2026-10-12",
+      "plan": "Premium",
+      "price": 30,
+      "features": [
+        {
+          "name": "Shared Grok and Cursor pool",
+          "kind": "relative",
+          "amount": 4,
+          "unit": "multiple of Plus pool"
+        }
+      ],
+      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+    },
+    {
+      "date": "2026-10-12",
+      "plan": "Super",
+      "price": 100,
+      "features": [
+        {
+          "name": "Shared Grok and Cursor pool",
+          "kind": "relative",
+          "amount": 15,
+          "unit": "multiple of Plus pool"
+        }
+      ],
+      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+    },
+    {
+      "date": "2026-10-12",
+      "plan": "Ultra",
+      "price": 200,
+      "features": [
+        {
+          "name": "Shared Grok and Cursor pool",
+          "kind": "relative",
+          "amount": 50,
+          "unit": "multiple of Plus pool"
+        }
+      ],
+      "note": "Global rollout. Top-ups for third-party models on eligible plans."
+    }
+  ]
+}

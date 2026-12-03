@@ -1,0 +1,59 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/index/introducing-chatgpt-go/",
+  "type": "announcement",
+  "region": "US",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "In the US, Go is available for $8 per month.",
+  "observations": [
+    {
+      "date": "2026-01-16",
+      "plan": "Go",
+      "price": 8,
+      "features": [
+        {
+          "name": "GPT-5.2 Instant",
+          "kind": "documented unlimited",
+          "service": "chatting"
+        },
+        {
+          "name": "File uploads",
+          "kind": "relative",
+          "amount": 10,
+          "unit": "multiple of free usage"
+        }
+      ],
+      "ads": "US test planned"
+    },
+    {
+      "date": "2026-01-16",
+      "plan": "Plus",
+      "price": 20,
+      "features": [
+        {
+          "name": "GPT-5.2 Thinking",
+          "kind": "undisclosed"
+        },
+        {
+          "name": "Codex",
+          "kind": "missing"
+        }
+      ],
+      "ads": "ad-free"
+    },
+    {
+      "date": "2026-01-16",
+      "plan": "Pro 200",
+      "price": 200,
+      "features": [
+        {
+          "name": "GPT-5.2 Pro",
+          "kind": "missing"
+        }
+      ],
+      "ads": "ad-free"
+    }
+  ]
+}

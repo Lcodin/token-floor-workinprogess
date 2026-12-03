@@ -1,0 +1,77 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://openai.com/index/introducing-deep-research/",
+  "type": "dated product updates",
+  "region": "USD reference",
+  "retrieved": "2026-12-03",
+  "archive_url": null,
+  "excerpt": "up to 100 queries per month. Plus and Team users will get access next",
+  "observations": [
+    {
+      "date": "2025-02-02",
+      "plan": "Pro 200",
+      "features": [
+        {
+          "name": "Deep research (original)",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "queries",
+          "reset": "month"
+        }
+      ]
+    },
+    {
+      "date": "2025-02-25",
+      "plan": "Plus",
+      "features": [
+        {
+          "name": "Deep research (original)",
+          "kind": "missing"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-24",
+      "plan": "Plus",
+      "features": [
+        {
+          "name": "Deep research (including lightweight)",
+          "kind": "numerical",
+          "amount": 25,
+          "unit": "queries",
+          "reset": "month"
+        }
+      ],
+      "note": "Includes lightweight version. Full-version quota unavailable."
+    },
+    {
+      "date": "2025-04-24",
+      "plan": "Pro 200",
+      "features": [
+        {
+          "name": "Deep research (including lightweight)",
+          "kind": "numerical",
+          "amount": 250,
+          "unit": "queries",
+          "reset": "month"
+        }
+      ],
+      "note": "Includes lightweight version. Full-version quota unavailable."
+    },
+    {
+      "date": "2025-04-24",
+      "plan": "Free",
+      "features": [
+        {
+          "name": "Deep research (including lightweight)",
+          "kind": "numerical",
+          "amount": 5,
+          "unit": "queries",
+          "reset": "month"
+        }
+      ],
+      "note": "Includes lightweight version. Full-version quota unavailable."
+    }
+  ]
+}
