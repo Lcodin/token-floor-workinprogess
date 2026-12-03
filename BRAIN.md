@@ -1,0 +1,88 @@
+# TOKEN-FLOOR · BRAIN (single source of context and logic)
+
+Read this first. It replaces long prompts for any agent: Claude Code, Codex or subagents. Keep it under ~150
+lines. **Update it in the same commit whenever a rule, a model choice or a milestone changes.** Details live in
+the linked files; this file holds the logic and where to find things.
+
+## 1. Mission
+"What will intelligence cost in 2036?" Will consumer AI subscription prices rise or fall through 2036, and when
+does AI become an affordable, Spotify-like mass-market utility (€20 → €5–10? €100 capability at €20? practically
+unlimited)? Inference economics is an intermediate layer, not the goal.
+
+## 2. Non-negotiable rules (full text: AGENTS.md)
+- **Data integrity.** Never invent data, sources, dates or probabilities. Missing = null, never zero or
+  unlimited. Tag every parameter OBSERVED / ESTIMATED / ASSUMED with unit, geography, date and source.
+- **Time discipline.** No backfilling history from current pages. No look-ahead. No circular calibration. No
+  in-sample "validation". Passing tests is not empirical validation.
+- **Modelling restraint.** No Monte Carlo over arbitrary assumptions. No composite commodity index; report
+  dimensions separately. No event probabilities.
+- **Logs.** Material judgments go in DECISIONS.md; gaps and failed sources go in DATA_GAPS.md. Never relax a
+  criterion to pass a gate.
+- **Housekeeping.** Repo content in English. Small local commits; no push, deploy or paid services without
+  explicit permission. No new heavy dependencies.
+
+## 3. Core logic (why the model looks like this)
+1. **Cost and price are different things.** Falling inference cost does not mean a falling subscription price.
+   Observed: the ~USD 20 flagship tier stays flat. Firms adjust through better models, allowance changes and
+   new tiers (USD 5–8 low; USD 100–500 high), not the sticker price.
+2. **Scarcity is rationed through limits and model gating**, not price. Allowance status is "as stated on that
+   page": documented unlimited / dynamic / undisclosed / numerical / relative / missing. Compare two allowance
+   points only when `like_for_like()` holds: same unit, reset and known non-provisional bound.
+3. **The M2 engine is a cost/capacity scenario engine**, not a consumer-price model:
+   `P = max(C_sustainable, P_market_clearing)`. Keep it; don't extend it into pricing.
+4. **The consumer layer keeps five objects apart:**
+   - production cost
+   - sustainable subscription economics: `P_sust = (C_inf + C_other)/(1 − margin)`. This is a feasibility
+     condition, not a forecast.
+   - nominal commercial price, set by a named regime: sticky / competitive pass-through / scarcity-rationing /
+     premium differentiation
+   - capability-fixed access price
+   - allowances
+5. **Two workload classes:** human-paced vs reasoning/agentic. A flat rate for human use is not unlimited
+   agentic compute.
+6. **Unidentifiable parameters are named ASSUMED scenario inputs**, never distributions: proprietary costs,
+   usage, margins, elasticities, FX and fleet allocation.
+7. **Technological progress enters exactly once.** `EfficiencyPath.factor(t) = (1+g)^(t/12)` multiplies
+   measured throughput. Event `speed_gain` values are declared deviations on top of it. The same `rebound`
+   demand response applies to both, so baseline and event gains are treated symmetrically (decided
+   2026-12-03, closes review item C).
+8. **Combining events.** Events on the same channel add, then are clipped to the registry bounds; clipping is
+   reported. Events have a start, ramp, duration, recovery and persistence, and no probabilities.
+9. **Currency.** USD and EUR series are kept separate and never converted in data; FX appears only as an
+   ASSUMED model input. €5/€10/€20/€100 are illustrative thresholds, not Spotify prices.
+10. **Known gap: no cost of capital yet.** Hardware is amortized as price/(life × hours) with no interest
+    rate. Interest-rate and macro channels are under review by the Economist agent (see §6).
+
+## 4. Status
+- **Done:** M0 → M1.2 → M2 engine → M2.1 consumer panel and feasibility (two QuantReviewer passes, PASS WITH FIXES applied).
+- **Current milestone:** M2.2 dynamic event simulator 2026-01 → 2036-12, monthly. It implements the contract in
+  `src/token_floor/events.py`.
+- **Next:** M2.3 validation/sensitivity → M3 constrained Monte Carlo → M4 public platform. Each milestone needs
+  explicit authorization.
+- **Live status, latest tests and commits:** HANDOFF.md.
+
+## 5. Map
+| What | Where |
+|---|---|
+| Rules, roadmap | AGENTS.md |
+| Decisions / gaps | DECISIONS.md / DATA_GAPS.md |
+| Latest state | HANDOFF.md |
+| Consumer data | data/raw/m2_1 → `python scripts/build_consumer.py` → data/processed/m2_1 (DATA_DICTIONARY.md) |
+| Evidence check | `python scripts/verify_consumer_evidence.py` (private captures in data/raw/private, gitignored) |
+| Cost/capacity engine | src/token_floor/{production,market,structural}.py; config/m2*.json |
+| Consumer layer | src/token_floor/{consumer_history,households}.py |
+| M2.2 contract / simulator | src/token_floor/events.py |
+| Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
+| Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
+| Reports | reports/M*_*.md |
+
+## 6. Agent workflow
+- **QuantBuilder** (`.claude/agents/quant-builder.md`) builds. Each deliverable ends with a BUILD NOTE.
+- **QuantReviewer** (`.claude/agents/quant-reviewer.md`) recomputes independently, files BLOCKER / MAJOR /
+  MINOR findings and gives a verdict. It also runs market scans.
+- **Economist** (`.claude/agents/economist.md`) covers interest rates and macro channels. It writes opinionated
+  memos to QuantReviewer, who turns them into findings.
+- **Cycle:** build → review → fix → second review → commit. The main session dispatches parallel workers;
+  subagents cannot spawn subagents.
+- **Codex** reads AGENTS.md, which points here. **Claude Code** reads CLAUDE.md, which imports this file. Do not
+  duplicate this content elsewhere: link to it.

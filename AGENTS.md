@@ -1,3 +1,5 @@
+> **Start here:** read [BRAIN.md](BRAIN.md) (mission, core logic, status, map, agent workflow), then [HANDOFF.md](HANDOFF.md). Keep BRAIN.md updated whenever logic or status changes.
+
 # Token Floor — research protocol
 
 ## Objective
