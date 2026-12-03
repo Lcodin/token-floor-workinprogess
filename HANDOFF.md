@@ -1,0 +1,50 @@
+# TOKEN-FLOOR · Handoff
+
+**Mission.** Open-source research and simulator: *What will intelligence cost in 2036?* Will consumer AI
+subscription prices rise or fall through 2036, and when does AI become an affordable mass-market utility?
+Inference economics (M1–M2) is an intermediate layer.
+
+**Status (3 Dec 2026).** M2.1 complete within its stated limits. M2.2 has not started and needs explicit authorization.
+
+## M2.1 checklist (state found → final)
+| Deliverable | Codex left | Now |
+|---|---|---|
+| A. Subscription panel (raw, processed) | Partial: 15 sources, source-level excerpts, 2 transcription errors | Done: 27 sources, per-row evidence for archived rows, 80/82 strings verified, corrections logged |
+| A. Data dictionary, source manifest, coverage report | Missing (sources.csv only) | Done: `DATA_DICTIONARY.md`, `sources.csv`, `coverage.csv`, `evidence_check.csv` |
+| B. Metrics | Partial: 1 capability-fixed case, 2 diffusion cases | Done: + bundle timeline, price ladder, baselines, API-equivalent status, explicit not-computed reasons |
+| C. Consumer economics layer | Mostly done (workloads, regimes, affordability) | Done: + `thresholds()` feasibility conditions at EUR 5/10/20/100 |
+| D. M2.2 interface | Missing | Done (contract only): `src/token_floor/events.py` |
+| E. Affordability test | Done | Unchanged |
+| F. Historical evaluation | 1 persistence pair | Done as far as data allow: 19 prior-only targets; non-evaluable baselines documented |
+| G. Dashboard | 2 pages, title | Done: history page extended (ladder, evidence, baselines, diffusion, coverage), lab uses backend thresholds |
+| Report, docs, handoff | Missing | Done |
+
+## Key paths
+- Report: `reports/M2_1_consumer_pricing.md`
+- Data: `data/raw/m2_1/`, `data/processed/m2_1/` (rebuild: `python scripts/build_consumer.py`; verify: `python scripts/verify_consumer_evidence.py`)
+- Code: `src/token_floor/{consumer_history,households,events}.py`
+- Dashboard: `python -m streamlit run dashboard/app.py` → http://localhost:8501 (also `run_dashboard.bat`)
+- Screenshots: `reports/screenshots/{overview-landing,consumer-history,consumer-laboratory}.png`
+- Logs: `DECISIONS.md`, `DATA_GAPS.md`, roadmap in `AGENTS.md`
+
+## Tests
+`python -m unittest discover -s tests` → **44 tests, OK** (3 Dec 2026). At handoff, Codex's state had 36 passing.
+This suite was always run with unittest, not pytest; pytest is not installed. Passing tests check arithmetic,
+schema and traceability, not empirical validity.
+
+## Commits (M2.1)
+`b740ab3` Codex panel · `0df5055` Codex WIP preserved · `056ee33` Wayback evidence, corrections, verification,
+baselines · `b194287` M2.2 contract, thresholds, dashboard · final docs commit (see `git log`).
+
+## Blockers and open gaps
+- Thin coverage: Perplexity, xAI and Microsoft
+- No numerical allowances on USD 20 tiers
+- No within-series price change observed, so baselines cannot be discriminated
+- Costs, margins and elasticities are unidentified
+
+See `DATA_GAPS.md`.
+
+## Next milestone (M2.2, on authorization)
+Implement `Event.channel_value` time profiles and a monthly 2026–2036 loop over the existing chain, keeping one
+efficiency baseline. Before that, it is worth extending the panel with dated numerical allowance evidence
+(help-centre limit pages via Wayback), since that is the binding data gap.

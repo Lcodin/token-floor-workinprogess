@@ -36,3 +36,20 @@ Keys below resolve to exact URLs, retrieval times, HTTP statuses, license dispos
 - Of 878 candidate eight-GPU GPT OSS records, 227 lack output throughput. Nineteen matched producer-date records cross a rental catalogue version boundary on the workflow UTC clock. Sub-node packing assumes replicas can coexist at unchanged performance. The tail screen evaluates separate percentiles. Actual managed-service joint latency, utilization, hardware and quality equivalence are unknown.
 - The eight presets lack empirically identified probabilities, demand intercepts, elasticities, rebound effects, tariff pass-through and realized outages. Installed fleet and grid assumptions describe a hypothetical workload. Rental prices include provider-specific costs and margins. Private cost, realized profit, physically unserved demand and causal historical scarcity remain unidentified.
 - Fixed-load cost recovery can overstate or understate realized costs. Tail measurements do not identify how queueing, dynamic batching or service quality would change under altered load or future hardware. Subscription conclusions depend on assumed usage, overhead, margin and willingness to pay. Scenario ranges and regime switches cannot validate proprietary API price predictions.
+
+## 2026-12-03 · M2.1 consumer subscription panel
+
+Details: [coverage.csv](data/processed/m2_1/coverage.csv), [evidence_check.csv](data/processed/m2_1/evidence_check.csv), [report](reports/M2_1_consumer_pricing.md).
+
+| Source or variable | Gap and consequence |
+|---|---|
+| Perplexity | Live hub page HTTP 403 to the capture; Wayback copies of perplexity.ai/pro (2024-01, 2026-01) rendered no price; 2025-01 snapshot connection refused. One unverified-by-capture observation only. |
+| xAI / SuperGrok | Wayback copies of x.ai/grok and grok.com/plans rendered no prices. Only the Oct 2026 X Subscription announcement is in the panel; SuperGrok history is missing. |
+| Microsoft | Only the Jan 2024 Copilot Pro launch. Spanish M365 Premium (EUR 22) is client-rendered and not reproducible from the capture. No Copilot Pro US history after launch. |
+| ChatGPT pricing 2026 | Jan 2026 snapshot of chatgpt.com/pricing is geo-rendered without prices; es-ES snapshots show no EUR prices. |
+| Anthropic Max 2025–mid 2026 | Pricing page shows only "From $100"; the 20x tier price is witnessed only in the Apr 2025 announcement. |
+| Allowances | No flagship USD 20 tier documents a numerical allowance. Realized limits, per-subscriber usage and limit changes over time are unobservable. |
+| Geography and tax | Wayback crawl geography undocumented; tax stated only by Anthropic. |
+| Benchmarks | No licensed, dated plan-model benchmark mapping; equivalent-capability diffusion and cross-provider capability-fixed prices not computed. |
+| Validation | No within-series nominal price change observed, so baselines cannot be discriminated; one uncensored diffusion lag; one priced date for capability-fixed access. |
+| Costs and behaviour | Provider costs, margins, elasticities, churn and willingness to pay remain unidentified; consumer-layer parameters are assumptions. |
