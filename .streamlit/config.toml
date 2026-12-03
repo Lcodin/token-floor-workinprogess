@@ -1,0 +1,15 @@
+[theme]
+base="dark"
+primaryColor="#4dd8ba"
+backgroundColor="#0d131b"
+secondaryBackgroundColor="#171f2a"
+textColor="#e6edf3"
+
+[server]
+address="127.0.0.1"
+headless=true
+port=8501
+fileWatcherType="none"
+
+[browser]
+gatherUsageStats=false

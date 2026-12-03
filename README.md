@@ -1,5 +1,25 @@
 # Token Floor
 
+## Local research terminal
+
+The seven-page English dashboard runs on localhost. From the directory containing this README:
+
+~~~powershell
+python -m pip install -r requirements-dashboard.txt
+python -m streamlit run dashboard/app.py
+~~~
+
+Open http://localhost:8501. On Windows, double-click `run_dashboard.bat` after installing the dependencies. Stop the foreground server with Ctrl+C. The terminal reads committed datasets and calls the Python engine on each change. Select **Active scenario** to compare market regimes. Open **Inference cost laboratory** to vary the latency contract and accounting basis.
+
+~~~powershell
+python scripts/run_m2.py
+python -m unittest discover -s tests -v
+~~~
+
+[Audit corrections](reports/M1_2_methodological_revision.md) · [Structural model and equations](reports/M2_structural_model.md) · [Deterministic scenario output](data/processed/m2/scenarios.csv) · [Dashboard overview](reports/screenshots/overview.png)
+
+M2 supports conditional comparative statics. Demand, commercial service equivalence and private production costs remain unidentified. Prior empirical verdicts are preserved below.
+
 M0 feasibility passed. The [M1 historical decomposition](reports/M1_decomposition.md) reached an **INCONCLUSIVE** gate. The evidence supports a change in the posted price of a fixed DeepSeek-V3 workload. It does not identify a change in serving cost, efficiency or scarcity.
 
 ## Reproduce the frozen analysis
