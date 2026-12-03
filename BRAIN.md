@@ -45,7 +45,8 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 7. **Technological progress enters exactly once.** `EfficiencyPath.factor(t) = (1+g)^(t/12)` multiplies
    measured throughput. Event `speed_gain` values are declared deviations on top of it. The same `rebound`
    demand response applies to both, so baseline and event gains are treated symmetrically (decided
-   2026-12-03, closes review item C).
+   2026-12-03, closes review item C). Implemented by scaling `cfg["demand_m"]` by `factor**rebound`;
+   `structural.evaluate` is unchanged (DECISIONS #14).
 8. **Combining events.** Events on the same channel add, then are clipped to the registry bounds; clipping is
    reported. Events have a start, ramp, duration, recovery and persistence, and no probabilities.
 9. **Currency.** USD and EUR series are kept separate and never converted in data; FX appears only as an
@@ -55,8 +56,9 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 
 ## 4. Status
 - **Done:** M0 → M1.2 → M2 engine → M2.1 consumer panel and feasibility (two QuantReviewer passes, PASS WITH FIXES applied).
-- **Current milestone:** M2.2 dynamic event simulator 2026-01 → 2036-12, monthly. It implements the contract in
-  `src/token_floor/events.py`.
+- **M2.2 built, awaiting QuantReviewer:** deterministic monthly event simulator 2026-01 → 2036-12
+  (`src/token_floor/simulator.py`, contract in `events.py`, ASSUMED presets in `config/m2_2_events.json`,
+  `python scripts/run_m2_2.py`, dashboard page "Event simulator 2026–2036", report `reports/M2_2_event_simulator.md`).
 - **Next:** M2.3 validation/sensitivity → M3 constrained Monte Carlo → M4 public platform. Each milestone needs
   explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
@@ -71,7 +73,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 | Evidence check | `python scripts/verify_consumer_evidence.py` (private captures in data/raw/private, gitignored) |
 | Cost/capacity engine | src/token_floor/{production,market,structural}.py; config/m2*.json |
 | Consumer layer | src/token_floor/{consumer_history,households}.py |
-| M2.2 contract / simulator | src/token_floor/events.py |
+| M2.2 contract / simulator | src/token_floor/{events,simulator}.py; config/m2_2_events.json; scripts/run_m2_2.py |
 | Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
 | Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
 | Reports | reports/M*_*.md |

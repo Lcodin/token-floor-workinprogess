@@ -1,7 +1,8 @@
 """M2.2 interface contract: event -> cost/capacity channels -> consumer layer -> price/allowances.
 
-DEFINED, NOT IMPLEMENTED. This module fixes the data that an M2.2 dynamic simulator must accept and
-return, and validates it. It contains no time stepping, no event probabilities and no forecasts.
+This module fixes the data that the M2.2 simulator (token_floor.simulator) accepts and returns, validates
+it and implements the pure event time profile. It contains no time stepping, no event probabilities and
+no forecasts.
 
 Pipeline (one evaluation per month t, 2026-01 = month 0, through 2036-12 = month 131):
 1. Event.channel_value(channel, t) gives each event's deviation on an M2 shock channel
@@ -20,9 +21,9 @@ Pipeline (one evaluation per month t, 2026-01 = month 0, through 2036-12 = month
    assumptions; households.affordability(...) tests the configured dimensions.
 5. ConsumerOutcome records the fee, allowances served and feasibility per month and regime.
 
-Rebound asymmetry (open for M2.2): structural.evaluate scales demand by (1+speed_gain)**rebound, so
-event speed gains raise demand but the baseline factor applied to the profile does not. With rebound > 0,
-M2.2 must apply the same rebound to EfficiencyPath.factor or document why not. Default rebound is 0.
+Rebound (DECISIONS #13, implemented in token_floor.simulator): structural.evaluate scales demand by
+(1+speed_gain)**rebound for event speed gains; the simulator applies factor(t)**rebound to the baseline by
+scaling cfg["demand_m"], so both are treated symmetrically. Default rebound is 0.
 
 Double counting rule: technological progress enters exactly once. Either the baseline uses a
 historical capability-cost trend (EfficiencyPath.basis == "historical trend") or a bottom-up
@@ -48,7 +49,7 @@ def _whole(name, value, low=0, high=HORIZON_MONTHS):
 class Event:
     """A conditional scenario shock. severity maps channel -> peak deviation in registry units.
 
-    Shape (to be implemented in M2.2): linear ramp over ramp_months from start_month to the peak,
+    Shape: linear ramp over ramp_months from start_month to the peak,
     held for duration_months (None = permanent), then linear recovery over recovery_months to
     persistence * peak, which remains thereafter. No probability attaches to any event.
     """
@@ -88,7 +89,31 @@ class Event:
             raise ValueError("Unknown provenance label")
 
     def channel_value(self, channel, month):
-        raise NotImplementedError("Event time profiles are an M2.2 deliverable")
+        """Deviation of one channel at `month` (pure). s = month - start_month; zero while s < 0.
+
+        ramp:     0 <= s < ramp          value = peak * s / ramp  (peak at s = 0 when ramp == 0)
+        hold:     ramp <= s < ramp+dur   value = peak (dur None: held forever)
+        recovery: r = s - ramp - dur >= 0  value = peak * (1 - (1 - persistence) * min(1, r / recovery))
+                  (recovery == 0: steps to persistence * peak at r = 0); the end value is held thereafter.
+        """
+        if channel not in CHANNELS:
+            raise ValueError(f"Unknown channel {channel}")
+        if not isinstance(month, int) or isinstance(month, bool) or month < 0:
+            raise ValueError("month must be a nonnegative whole number")
+        peak = self.severity.get(channel, 0.)
+        s = month - self.start_month
+        if s < 0:
+            return 0.
+        if s < self.ramp_months:
+            return peak * s / self.ramp_months
+        if self.duration_months is None:
+            return peak
+        r = s - self.ramp_months - self.duration_months
+        if r < 0:
+            return peak
+        if self.recovery_months == 0:
+            return peak * self.persistence
+        return peak * (1 - (1 - self.persistence) * min(1., r / self.recovery_months))
 
 
 @dataclass(frozen=True)

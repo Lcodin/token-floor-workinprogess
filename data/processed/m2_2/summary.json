@@ -1,0 +1,545 @@
+{
+  "label": "CONDITIONAL on ASSUMED inputs in config/m2_2_events.json. Illustrative scenarios, not forecasts; no probabilities. EUR 5/10/20 are illustrative thresholds, not observed or Spotify prices. No cost of capital is modelled.",
+  "scenario_note": "M2.2 illustrative event scenarios. Every start, ramp, duration, recovery and persistence value is an ASSUMED choice (2026-12-03), not an estimate or forecast; no probability attaches to any scenario. Severities are the config/m2_scenarios.json preset values.",
+  "profile_id": "95297",
+  "horizon": "2026-01..2036-12 (months 0..131)",
+  "workload": {
+    "human_sessions": 100,
+    "agent_jobs": 5,
+    "baskets_per_session": 0.01,
+    "baskets_per_job": 0.2
+  },
+  "thresholds_eur": [
+    5.0,
+    10.0,
+    20.0
+  ],
+  "results": {
+    "No baseline progress (0%/yr)": {
+      "No events": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "GPU tariff shock": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Semiconductor export restrictions": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Energy crisis": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Grid connection delays": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Demand surge": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Efficiency breakthrough": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "2029-03",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Combined adverse scenario": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Overlapping supply disruptions (clipping demo)": {
+        "cost_feasible_first_month": {
+          "EUR 5": "not reached by 2036-12",
+          "EUR 10": "not reached by 2036-12",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      }
+    },
+    "Illustrative baseline 30%/yr": {
+      "No events": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "GPU tariff shock": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-09",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Semiconductor export restrictions": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Energy crisis": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Grid connection delays": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Demand surge": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Efficiency breakthrough": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2029-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Combined adverse scenario": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2031-01",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      },
+      "Overlapping supply disruptions (clipping demo)": {
+        "cost_feasible_first_month": {
+          "EUR 5": "2030-08",
+          "EUR 10": "2026-04",
+          "EUR 20": "2026-01"
+        },
+        "regime_fee_and_feasible_first_month": {
+          "Sticky pricing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Competitive pass-through": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Scarcity and rationing": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          },
+          "Premium differentiation": {
+            "EUR 5": "not reached by 2036-12",
+            "EUR 10": "not reached by 2036-12",
+            "EUR 20": "2026-01"
+          }
+        }
+      }
+    }
+  }
+}

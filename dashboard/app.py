@@ -35,7 +35,8 @@ ss.setdefault("shock",ZERO.copy())
 ss.setdefault("custom_profile",{})
 cfg=ss.cfg
 pages=["Overview","Historical API pricing","Inference cost laboratory","Supply, demand & equilibrium",
-       "Geopolitical scenarios","The road to commodity AI","Research & methodology","Consumer subscription history","Subscription feasibility laboratory"]
+       "Geopolitical scenarios","The road to commodity AI","Research & methodology","Consumer subscription history","Subscription feasibility laboratory",
+       "Event simulator 2026–2036"]
 
 with st.sidebar:
     st.markdown('<div class="terminal-name">◈ <span>Token</span> Floor</div>',unsafe_allow_html=True)
@@ -126,6 +127,7 @@ try:
     elif page==pages[5]: commodity(result,cfg)
     elif page==pages[7]: consumer_views.history()
     elif page==pages[8]: consumer_views.laboratory(result,cfg)
+    elif page==pages[9]: consumer_views.simulator(cfg,profile,ss.limits)
     else: methods(ROOT,cfg,ss.shock,profile,ss.limits,ss.custom_profile)
 except ValueError as exc:
     st.error(str(exc))

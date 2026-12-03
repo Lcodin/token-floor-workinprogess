@@ -4,7 +4,7 @@
 subscription prices rise or fall through 2036, and when does AI become an affordable mass-market utility?
 Inference economics (M1–M2) is an intermediate layer.
 
-**Status (3 Dec 2026).** M2.1 complete within its stated limits. M2.2 has not started and needs explicit authorization.
+**Status (3 Dec 2026).** M2.1 complete within its stated limits. M2.2 simulator built (3 Dec 2026), awaiting QuantReviewer; see the M2.2 update at the end of this file.
 
 ## M2.1 checklist (state found → final)
 | Deliverable | Codex left | Now |
@@ -60,3 +60,9 @@ with qualifiers; these are **not** one series per plan and are not like-for-like
   Pro, Pro 3.1)
 
 Evidence check: 108/110 strings verified. Agents: `.claude/agents/quant-builder.md` (QuantBuilder) and `.claude/agents/quant-reviewer.md` (QuantReviewer).
+
+## Update · M2.2 event simulator (3 Dec 2026)
+Built: `Event.channel_value`, `src/token_floor/simulator.py`, `config/m2_2_events.json` (ASSUMED presets), `scripts/run_m2_2.py`
+-> `data/processed/m2_2/{paths.csv,summary.json}`, dashboard page "Event simulator 2026-2036", `tests/test_m2_2.py`,
+`reports/M2_2_event_simulator.md`. Tests: `python -m unittest discover -s tests` -> **64 tests, OK**. Not committed; needs
+QuantReviewer. Open: no cost of capital (Economist memo pending); M2.3 validation/sensitivity next, on authorization.

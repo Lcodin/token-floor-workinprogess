@@ -1,0 +1,46 @@
+{
+  "label": "M2.2 illustrative event scenarios. Every start, ramp, duration, recovery and persistence value is an ASSUMED choice (2026-12-03), not an estimate or forecast; no probability attaches to any scenario. Severities are the config/m2_scenarios.json preset values.",
+  "provenance": "ASSUMED",
+  "efficiency_cases": {
+    "No baseline progress (0%/yr)": {"basis": "historical trend", "annual_speed_gain": 0.0, "provenance": "ASSUMED"},
+    "Illustrative baseline 30%/yr": {"basis": "historical trend", "annual_speed_gain": 0.3, "provenance": "ASSUMED"}
+  },
+  "consumer_assumptions": {
+    "provenance": "ASSUMED",
+    "note": "Defaults mirror the Subscription feasibility laboratory widgets. EUR net of tax; 30-day month.",
+    "subscribers": 100000, "eur_per_usd": 0.9, "anchor": 20.0,
+    "human_sessions": 100, "agent_jobs": 5, "baskets_per_session": 0.01, "baskets_per_job": 0.2,
+    "overhead": 2.0, "margin": 0.2, "reference_cost": 5.0, "pass_through": 0.5,
+    "scarcity_surcharge": 0.0, "frontier_premium": 80.0, "frontier": false
+  },
+  "scenarios": {
+    "No events": {"events": []},
+    "GPU tariff shock": {"events": [
+      {"name": "GPU tariff", "start_month": 12, "severity": {"gpu_tariff": 0.25, "rental_pass": 0.4},
+       "ramp_months": 3, "duration_months": 24, "recovery_months": 12, "persistence": 0.25}]},
+    "Semiconductor export restrictions": {"events": [
+      {"name": "Export restrictions", "start_month": 12, "severity": {"export_loss": 0.4},
+       "ramp_months": 6, "duration_months": 36, "recovery_months": 24, "persistence": 0.5}]},
+    "Energy crisis": {"events": [
+      {"name": "Energy crisis", "start_month": 24, "severity": {"energy_shock": 1.0, "power_loss": 0.2},
+       "ramp_months": 3, "duration_months": 12, "recovery_months": 12, "persistence": 0.0}]},
+    "Grid connection delays": {"events": [
+      {"name": "Grid delays", "start_month": 6, "severity": {"grid_delay": 30.0},
+       "ramp_months": 0, "duration_months": 24, "recovery_months": 0, "persistence": 0.0}]},
+    "Demand surge": {"events": [
+      {"name": "Demand surge", "start_month": 18, "severity": {"demand_shock": 1.0}, "ramp_months": 6}]},
+    "Efficiency breakthrough": {"events": [
+      {"name": "Efficiency breakthrough", "start_month": 36, "severity": {"speed_gain": 0.6},
+       "ramp_months": 12, "deviation_from_baseline": true}]},
+    "Combined adverse scenario": {"events": [
+      {"name": "Combined adverse", "start_month": 24,
+       "severity": {"gpu_tariff": 0.25, "rental_pass": 0.4, "export_loss": 0.2, "supply_loss": 0.2,
+                    "energy_shock": 0.75, "power_loss": 0.2, "grid_delay": 20.0, "compliance_usd_m": 0.2},
+       "ramp_months": 6, "duration_months": 18, "recovery_months": 12, "persistence": 0.2}]},
+    "Overlapping supply disruptions (clipping demo)": {"events": [
+      {"name": "Supply disruption A", "start_month": 12, "severity": {"supply_loss": 0.6},
+       "ramp_months": 2, "duration_months": 12, "recovery_months": 6, "persistence": 0.0},
+      {"name": "Supply disruption B", "start_month": 18, "severity": {"supply_loss": 0.6},
+       "ramp_months": 2, "duration_months": 12, "recovery_months": 6, "persistence": 0.0}]}
+  }
+}

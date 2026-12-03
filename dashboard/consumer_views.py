@@ -146,3 +146,49 @@ def laboratory(result, cfg):
     dimensions = affordability(offer,supply,budget,capability,min_sessions,min_jobs,alternatives)
     st.table([{"Dimension": k, "Result": "Unknown" if v is None else ("Meets" if v else "Below requirement")} for k,v in dimensions.items()])
     st.caption("Illustrative thresholds. Human sessions and agent jobs have finite budgets. Change the p99 service contract in the inference laboratory.")
+
+
+def simulator(cfg, profile, limits):
+    """M2.2 event simulator page. Backend results only: token_floor.simulator does all the computing."""
+    from token_floor.events import ScenarioSpec
+    from token_floor.simulator import first_month_thresholds, load_config, month_label, run
+    efficiencies, assumptions, scenarios, note = load_config()
+    st.caption("CONDITIONAL on ASSUMED inputs · Deterministic monthly scenario paths 2026-01 to 2036-12. Not a forecast; "
+               "no event has a probability. No cost of capital is modelled. EUR net of tax; EUR 5/10/20 are illustrative "
+               "thresholds, not observed or Spotify prices.")
+    a, b, c = st.columns(3)
+    scenario = a.selectbox("Event scenario", list(scenarios))
+    efficiency = b.selectbox("Baseline efficiency case", list(efficiencies))
+    regime = c.selectbox("Simulated commercial regime", REGIMES)
+    records = run(ScenarioSpec(efficiencies[efficiency], scenarios[scenario]), profile, cfg, assumptions, slo=limits)
+    frame = pd.DataFrame([dict(date=pd.Timestamp(month_label(r.month) + "-01"), month=month_label(r.month),
+                               fee=r.outcomes[regime].fee_eur, eur_per_basket=r.outcomes[regime].eur_per_basket,
+                               baskets_per_subscriber=r.outcomes[regime].baskets_per_subscriber,
+                               sessions_served=r.outcomes[regime].sessions_served,
+                               jobs_served=r.outcomes[regime].jobs_served, feasible=r.outcomes[regime].feasible,
+                               clipped=", ".join(r.clipped_channels), active_events=", ".join(r.active_events))
+                          for r in records])
+    left, right = st.columns(2)
+    for col, field, title in ((left, "fee", "Illustrative monthly fee (EUR)"),
+                              (right, "eur_per_basket", "Sustainable cost (EUR per basket)")):
+        col.subheader(title)
+        col.altair_chart(alt.Chart(frame).mark_line().encode(
+            x=alt.X("date:T", title="Month", axis=alt.Axis(format="%Y")),
+            y=alt.Y(field + ":Q", title=title, scale=alt.Scale(zero=False)),
+            tooltip=["month:N", alt.Tooltip(field + ":Q", format=".2f"), "active_events:N"]), width="stretch")
+    st.subheader("Illustrative threshold table")
+    first = first_month_thresholds(records, assumptions)
+    show = lambda m: "not reached by 2036-12" if m is None else month_label(m)
+    st.dataframe(pd.DataFrame([{"Threshold (EUR)": int(fee), "Cost and capacity meet margin at this fee (first month)": show(first["cost_feasible"][fee]),
+                                f"{regime}: fee at or below threshold and feasible (first month)": show(first["regime_fee"][regime][fee])}
+                               for fee in first["cost_feasible"]]), hide_index=True)
+    st.caption("First column: households.thresholds() on that month's cost and capacity, independent of regime. Second column: "
+               "the selected regime's own fee must also be at or below the threshold. Workload: "
+               f"{assumptions.human_sessions:g} human sessions and {assumptions.agent_jobs:g} agent jobs per subscriber, "
+               f"{assumptions.subscribers:,.0f} subscribers sharing the fleet, margin {assumptions.margin:.0%}. "
+               "Selected profile and fleet come from the sidebar scenario and inference laboratory settings.")
+    clip = frame[frame["clipped"] != ""]
+    st.write(f"Months with clipped event channels: {len(clip)}" + (f" ({clip['clipped'].iloc[0]} first)" if len(clip) else ""))
+    with st.expander("Monthly path", expanded=False):
+        st.dataframe(frame.drop(columns="date"), hide_index=True)
+    st.caption(note)

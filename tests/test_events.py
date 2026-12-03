@@ -18,8 +18,7 @@ class Contract(unittest.TestCase):
         grid = Event("Grid delay", 12, {"grid_delay": 365.})
         spec = ScenarioSpec(EfficiencyPath("historical trend", .3), (chip, grid), "Scarcity and rationing")
         self.assertEqual(len(spec.events), 2)
-        with self.assertRaises(NotImplementedError):
-            chip.channel_value("supply_loss", 7)
+        self.assertAlmostEqual(chip.channel_value("supply_loss", 7), .15)
 
     def test_rejections(self):
         for kwargs in (dict(severity={"unknown": 1.}), dict(severity={"supply_loss": 2.}),
