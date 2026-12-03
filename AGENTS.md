@@ -31,3 +31,9 @@ Simulate conditional scenarios: baseline, chip supply shock, grid delay, energy 
 
 ## M4 — publication (only after approval)
 Package reproducible outputs, methodology, limitations, figures and optional lightweight dashboard. Include subscription break-even as separate affordability analysis, not a commodity definition. Obtain explicit approval before public release; audit data licenses and secrets.
+
+## Authorization and methodology amendment · 3 December 2026
+
+The accepted independent review authorizes M1.2 corrections, a deterministic M2 structural scenario engine and an English local-only dashboard. This amendment governs the earlier frontend and milestone stopping restrictions for those deliverables. Keep historical reports and negative results intact. Stop after M2 and local verification; M3 requires explicit authorization.
+
+Distinguish five objects throughout: observed commercial API tariffs, observed retail GPU rentals, estimated hypothetical self-hosting expenditure, unavailable proprietary production costs, and scenario-conditioned theoretical equilibrium prices. Benchmark identifiers denote settings and sweeps, not independent episodes or price changes. Keep tail service levels, workload units, timestamp basis and utilization assumptions attached to any cost range. Separate observed performance from assumed replica packing. Never use a rental comparison to infer provider margins or market scarcity. Model competitive equilibrium, commercial overlays and quantity rationing separately. [M1.2 revision](reports/M1_2_methodological_revision.md)

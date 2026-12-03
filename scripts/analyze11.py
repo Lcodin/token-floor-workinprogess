@@ -2,7 +2,7 @@
 import csv
 import io
 import json
-from collections import Counter
+from math import isfinite
 from evidence11 import ROOT, SOURCES, member, raw, study_archive
 
 OUT=ROOT/"data/processed/m1_1"
@@ -26,7 +26,7 @@ def rate(table,usage,unit):
     return matches[0]
 
 def proxy(hourly,throughput,utilization=1):
-    if hourly<=0 or throughput<=0 or not 0<utilization<=1:
+    if not all(isfinite(x) for x in (hourly,throughput,utilization)) or hourly<=0 or throughput<=0 or not 0<utilization<=1:
         raise ValueError("positive price, rate and valid utilization required")
     return hourly*1e6/(3600*throughput*utilization)
 

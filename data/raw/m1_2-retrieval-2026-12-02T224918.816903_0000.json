@@ -1,0 +1,12 @@
+{
+  "key": "ix_gptoss_tail",
+  "url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gpt-oss-120b&isl=1024&osl=1024",
+  "retrieved": "2026-12-02T22:49:18.816903+00:00",
+  "status": 200,
+  "sha256": "1360a1a89c31721c7ce85bbd475e8eca047d22711700d1472be0b9163ae862bd",
+  "license": "unverified; local evidence only",
+  "final_url": "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gpt-oss-120b&isl=1024&osl=1024",
+  "path": "data/raw/private/1360a1a89c31721c7ce85bbd475e8eca047d22711700d1472be0b9163ae862bd",
+  "bytes": 12008258,
+  "matches_audit": true
+}
