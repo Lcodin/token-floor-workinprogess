@@ -1,0 +1,32 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://support.anthropic.com/en/articles/8324991-about-claude-pro-usage",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "you can expect to send around 45 messages every 5 hours",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250707132907/https://support.anthropic.com/en/articles/8324991-about-claude-pro-usage",
+  "capture_sha256": "41e9d6e9130069226e05c6419bb0bbf2f5b34a3cb1579f10d3e49e594456affe",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-07-07",
+      "plan": "Pro",
+      "evidence": [
+        "you can expect to send around 45 messages every 5 hours",
+        "your message limit will reset every 5 hours."
+      ],
+      "features": [
+        {
+          "name": "Claude Pro messages (short conversations)",
+          "kind": "numerical",
+          "amount": 45,
+          "unit": "messages",
+          "reset": "5 hours"
+        }
+      ],
+      "note": "Claude Pro messages (short conversations): around; approx. 200 English sentences per conversation"
+    }
+  ]
+}

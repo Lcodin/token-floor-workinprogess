@@ -1,0 +1,38 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://help.openai.com/en/articles/9824962-openai-o1-and-o1-mini-usage-limits-on-chatgpt-and-the-api",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20241207030642/https://help.openai.com/en/articles/9824962-openai-o1-and-o1-mini-usage-limits-on-chatgpt-and-the-api",
+  "capture_sha256": "836fe6d9203c895aaa193d482a0c7e1bfc41023a8a1253712fc317ef9b766549",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2024-12-07",
+      "plan": "Plus",
+      "evidence": [
+        "you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start."
+      ],
+      "features": [
+        {
+          "name": "o1 messages",
+          "kind": "numerical",
+          "amount": 50,
+          "unit": "messages",
+          "reset": "week"
+        },
+        {
+          "name": "o1-mini messages",
+          "kind": "numerical",
+          "amount": 50,
+          "unit": "messages",
+          "reset": "day"
+        }
+      ],
+      "note": "o1 messages: Plus or Team account; o1-mini messages: Plus or Team account"
+    }
+  ]
+}

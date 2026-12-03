@@ -1,4 +1,11 @@
 id,capability,allowance,amount,unit,reset,service
+OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1 messages,numerical,50,messages,week,
+OpenAI/ChatGPT/Plus|USD reference|2024-12-07,o1-mini messages,numerical,50,messages,day,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1 messages,numerical,50,messages,week,
+OpenAI/ChatGPT/Plus|USD reference|2025-02-01,o1-mini messages,numerical,50,messages,day,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o3 messages,numerical,100,messages,week,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini-high messages,numerical,100,messages,day,
+OpenAI/ChatGPT/Plus|USD reference|2025-09-01,o4-mini messages,numerical,300,messages,day,
 OpenAI/ChatGPT/Plus|USD reference|2024-01-10,GPT-4,missing,,,,
 OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1,undisclosed,,,,
 OpenAI/ChatGPT/Plus|USD reference|2025-01-02,o1-mini,undisclosed,,,,
@@ -19,9 +26,18 @@ Anthropic/Claude/Max|USD reference|2026-06-01,Claude usage,relative,5 or 20,mult
 Anthropic/Claude/Pro|USD reference|2026-12-01,Claude usage,undisclosed,,,,
 Anthropic/Claude/Max|USD reference|2026-12-01,Claude usage,relative,5,multiple of Pro usage,5 hours and week,
 Anthropic/Claude/Ultra|USD reference|2026-12-01,Claude usage,relative,10,multiple of Pro usage,week,no 5-hour limit for verified accounts
+Anthropic/Claude/Pro|USD reference|2023-10-11,Claude Pro messages (short conversations),numerical,100,messages,8 hours,
+Anthropic/Claude/Pro|USD reference|2024-04-02,Claude Pro messages (short conversations),numerical,100,messages,8 hours,
+Anthropic/Claude/Pro|USD reference|2025-01-16,Claude Pro messages (short conversations),numerical,45,messages,5 hours,
+Anthropic/Claude/Pro|USD reference|2025-07-07,Claude Pro messages (short conversations),numerical,45,messages,5 hours,
 Microsoft/Copilot/Pro|US|2024-01-15,GPT-4 Turbo,missing,,,,priority at peak
 Google/Gemini/Google One AI Premium|USD reference|2024-02-08,Ultra 1.0,missing,,,,
 Google/Gemini/Google AI Pro|ES|2025-10-07,Gemini 2.5 Pro,undisclosed,,,,
+Google/Gemini/Google AI Pro|USD reference|2025-10-01,Gemini 2.5 Pro prompts,numerical,100,prompts,day,
+Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Pro prompts,numerical,100,prompts,day,
+Google/Gemini/Google AI Pro|USD reference|2026-02-10,Gemini Thinking prompts,numerical,300,prompts,day,
+Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Pro 3.1 prompts,numerical,100,prompts,day,
+Google/Gemini/Google AI Pro|USD reference|2026-05-04,Gemini Thinking prompts,numerical,300,prompts,day,
 Google/Gemini/Google AI Pro|USD reference|2025-05-20,Gemini 2.5 Pro,undisclosed,,,,
 Google/Gemini/Google AI Pro|USD reference|2026-01-05,Gemini 3 Pro,undisclosed,,,,
 OpenAI/ChatGPT/Go|US|2026-01-16,GPT-5.2 Instant,documented unlimited,,,,chatting

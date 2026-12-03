@@ -1,18 +1,20 @@
 provider,region,year,observations,priced,numerical_allowances,plans,sources
 Anthropic,US,2023,1,1,0,Pro,claude
-Anthropic,USD reference,2025,6,6,0,Max;Max 20x;Max 5x;Pro,claude_max_2025;claude_pricing_2025_06;claude_pricing_2025_10
+Anthropic,USD reference,2023,1,0,1,Pro,claude_pro_usage_2023_10
+Anthropic,USD reference,2024,1,0,1,Pro,claude_pro_usage_2024_04
+Anthropic,USD reference,2025,8,6,2,Max;Max 20x;Max 5x;Pro,claude_max_2025;claude_pricing_2025_06;claude_pricing_2025_10;claude_pro_usage_2025_01;claude_pro_usage_2025_07
 Anthropic,USD reference,2026,7,5,0,Max;Pro;Ultra,claude_pricing_2026_06;claude_pricing_2026_12;credits
 Google,ES,2025,2,2,0,Google AI Pro;Google AI Ultra,gemini_es_2025_10
 Google,US,2025,1,1,0,Google AI Ultra,google_ultra
 Google,USD reference,2024,1,1,0,Google One AI Premium,gemini
-Google,USD reference,2025,3,3,0,Google AI Pro;Google AI Ultra;Google One AI Premium,gemini_subs_2025_05;google_one_2025_01
-Google,USD reference,2026,2,2,0,Google AI Pro;Google AI Ultra,gemini_subs_2026_01
+Google,USD reference,2025,4,3,1,Google AI Pro;Google AI Ultra;Google One AI Premium,gemini_limits_2025_10;gemini_subs_2025_05;google_one_2025_01
+Google,USD reference,2026,4,2,2,Google AI Pro;Google AI Ultra,gemini_limits_2026_02;gemini_limits_2026_05;gemini_subs_2026_01
 Microsoft,ES,2026,1,1,0,Premium,spain
 Microsoft,US,2024,1,1,0,Pro,copilot
 OpenAI,US,2023,1,1,0,Plus,plus
 OpenAI,US,2026,4,3,0,Go;Plus;Pro 200,go;notes
-OpenAI,USD reference,2024,2,2,0,Plus;Pro 200,chatgpt_pricing_2024_01;pro
-OpenAI,USD reference,2025,9,4,4,Free;Plus;Pro 200,chatgpt_pricing_2025_01;chatgpt_pricing_2025_09;research
+OpenAI,USD reference,2024,3,2,1,Plus;Pro 200,chatgpt_o1_limits_2024_12;chatgpt_pricing_2024_01;pro
+OpenAI,USD reference,2025,11,4,6,Free;Plus;Pro 200,chatgpt_o1_limits_2025_02;chatgpt_o3_limits_2025_09;chatgpt_pricing_2025_01;chatgpt_pricing_2025_09;research
 OpenAI,USD reference,2026,11,10,2,Plus;Pro 100;Pro 200;Pro 500,notes;plus_help;pro_tiers
 Perplexity,USD reference,2026,1,1,0,Pro,perplexity
 xAI,USD reference,2026,4,4,0,Plus;Premium;Super;Ultra,grok

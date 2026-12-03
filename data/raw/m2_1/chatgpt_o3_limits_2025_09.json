@@ -1,0 +1,45 @@
+{
+  "provider": "OpenAI",
+  "product": "ChatGPT",
+  "url": "https://help.openai.com/en/articles/9824962-openai-o1-and-o1-mini-usage-limits-on-chatgpt-and-the-api",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "you have access to 100 messages a week with o3, 100 messages a day with o4-mini-high, and 300 messages a day with o4-mini.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20250901060922/https://help.openai.com/en/articles/9824962-openai-o1-and-o1-mini-usage-limits-on-chatgpt-and-the-api",
+  "capture_sha256": "3c6d02ce185f8addd488dedefe2153dc62e105dbe94401971a63ce6085ae7f1a",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-09-01",
+      "plan": "Plus",
+      "evidence": [
+        "you have access to 100 messages a week with o3, 100 messages a day with o4-mini-high, and 300 messages a day with o4-mini."
+      ],
+      "features": [
+        {
+          "name": "o3 messages",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "messages",
+          "reset": "week"
+        },
+        {
+          "name": "o4-mini-high messages",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "messages",
+          "reset": "day"
+        },
+        {
+          "name": "o4-mini messages",
+          "kind": "numerical",
+          "amount": 300,
+          "unit": "messages",
+          "reset": "day"
+        }
+      ],
+      "note": "o3 messages: Plus, Team or Enterprise account"
+    }
+  ]
+}

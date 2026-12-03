@@ -1,0 +1,32 @@
+{
+  "provider": "Anthropic",
+  "product": "Claude",
+  "url": "https://support.anthropic.com/en/articles/8324991-about-claude-pro-usage",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "Claude Pro offers at least 5x the usage compared to our free service.",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20231011121958/https://support.anthropic.com/en/articles/8324991-about-claude-pro-usage",
+  "capture_sha256": "06591dad0d37384611bbba164c94b50355ee6ad15e0277b1289741cd3f1361af",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2023-10-11",
+      "plan": "Pro",
+      "evidence": [
+        "Claude Pro offers at least 5x the usage compared to our free service.",
+        "you can expect to send at least 100 messages every 8 hours"
+      ],
+      "features": [
+        {
+          "name": "Claude Pro messages (short conversations)",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "messages",
+          "reset": "8 hours"
+        }
+      ],
+      "note": "Claude Pro messages (short conversations): at least; approx. 200 English sentences per conversation"
+    }
+  ]
+}

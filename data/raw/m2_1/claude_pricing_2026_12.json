@@ -21,11 +21,10 @@
       "features": [
         {
           "name": "Claude usage",
-          "kind": "undisclosed",
-          "note": "Usage limits apply"
+          "kind": "undisclosed"
         }
       ],
-      "note": "Monthly billing. Annual option USD 200 up front not used."
+      "note": "Monthly billing. Annual option USD 200 up front not used.; Claude usage: Usage limits apply"
     },
     {
       "date": "2026-12-01",

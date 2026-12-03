@@ -1,4 +1,10 @@
 source,scope,string,capture_sha256,status
+chatgpt_o1_limits_2024_12,source excerpt,you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start.,836fe6d9203c895aaa193d482a0c7e1bfc41023a8a1253712fc317ef9b766549,verified
+chatgpt_o1_limits_2024_12,Plus 2024-12-07,you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start.,836fe6d9203c895aaa193d482a0c7e1bfc41023a8a1253712fc317ef9b766549,verified
+chatgpt_o1_limits_2025_02,source excerpt,you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start.,79802043c1cac528958109be36c075b4dccec9ff6549d1a4e279d8eb8dd952dd,verified
+chatgpt_o1_limits_2025_02,Plus 2025-02-01,you have access to 50 messages a week with OpenAI o1 and 50 messages a day with OpenAI o1-mini to start.,79802043c1cac528958109be36c075b4dccec9ff6549d1a4e279d8eb8dd952dd,verified
+chatgpt_o3_limits_2025_09,source excerpt,"you have access to 100 messages a week with o3, 100 messages a day with o4-mini-high, and 300 messages a day with o4-mini.",3c6d02ce185f8addd488dedefe2153dc62e105dbe94401971a63ce6085ae7f1a,verified
+chatgpt_o3_limits_2025_09,Plus 2025-09-01,"you have access to 100 messages a week with o3, 100 messages a day with o4-mini-high, and 300 messages a day with o4-mini.",3c6d02ce185f8addd488dedefe2153dc62e105dbe94401971a63ce6085ae7f1a,verified
 chatgpt_pricing_2024_01,source excerpt,$20 per user billed monthly,48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
 chatgpt_pricing_2024_01,Plus 2024-01-10,$20 per user billed monthly,48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
 chatgpt_pricing_2024_01,Plus 2024-01-10,"Access to GPT-4, our most capable model",48536b17ba0251cedcd660dfebae5434fb14ca94d09a1e3c62b14a1741e66dc1,verified
@@ -48,6 +54,18 @@ claude_pricing_2026_12,Ultra 2026-12-01,Ultra For your longest tasks $200 Per mo
 claude_pricing_2026_12,Ultra 2026-12-01,No 5-hour limit ‡ 10x Pro usage every week*,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
 claude_pricing_2026_12,Ultra 2026-12-01,"$200 a month in API credits, up from $100 on Max",8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
 claude_pricing_2026_12,Ultra 2026-12-01,Prices shown don't include applicable tax.,8f78f55345627222fd1855f42b551f928fafca1e610602681ca2ec48e73f9e69,verified
+claude_pro_usage_2023_10,source excerpt,Claude Pro offers at least 5x the usage compared to our free service.,06591dad0d37384611bbba164c94b50355ee6ad15e0277b1289741cd3f1361af,verified
+claude_pro_usage_2023_10,Pro 2023-10-11,Claude Pro offers at least 5x the usage compared to our free service.,06591dad0d37384611bbba164c94b50355ee6ad15e0277b1289741cd3f1361af,verified
+claude_pro_usage_2023_10,Pro 2023-10-11,you can expect to send at least 100 messages every 8 hours,06591dad0d37384611bbba164c94b50355ee6ad15e0277b1289741cd3f1361af,verified
+claude_pro_usage_2024_04,source excerpt,you can expect to send at least 100 messages every 8 hours,fcc98905149a1b55e96bbf9955b348dd8ea6afd78e648f59dce333deb70c1079,verified
+claude_pro_usage_2024_04,Pro 2024-04-02,you can expect to send at least 100 messages every 8 hours,fcc98905149a1b55e96bbf9955b348dd8ea6afd78e648f59dce333deb70c1079,verified
+claude_pro_usage_2024_04,Pro 2024-04-02,your message limit will reset every 5 hours.,fcc98905149a1b55e96bbf9955b348dd8ea6afd78e648f59dce333deb70c1079,verified
+claude_pro_usage_2025_01,source excerpt,you can expect to send around 45 messages every 5 hours,f6a638521868670e6568fa9f415c127b71f39feab4d0f86e377c101c05774c3c,verified
+claude_pro_usage_2025_01,Pro 2025-01-16,you can expect to send around 45 messages every 5 hours,f6a638521868670e6568fa9f415c127b71f39feab4d0f86e377c101c05774c3c,verified
+claude_pro_usage_2025_01,Pro 2025-01-16,your message limit will reset every 5 hours.,f6a638521868670e6568fa9f415c127b71f39feab4d0f86e377c101c05774c3c,verified
+claude_pro_usage_2025_07,source excerpt,you can expect to send around 45 messages every 5 hours,41e9d6e9130069226e05c6419bb0bbf2f5b34a3cb1579f10d3e49e594456affe,verified
+claude_pro_usage_2025_07,Pro 2025-07-07,you can expect to send around 45 messages every 5 hours,41e9d6e9130069226e05c6419bb0bbf2f5b34a3cb1579f10d3e49e594456affe,verified
+claude_pro_usage_2025_07,Pro 2025-07-07,your message limit will reset every 5 hours.,41e9d6e9130069226e05c6419bb0bbf2f5b34a3cb1579f10d3e49e594456affe,verified
 copilot,source excerpt,a new Copilot subscription for individuals priced at $20 per individual per month,3cd50dd9e2c0c7e98b9ebfc17652e696641060401ee68ed9b4da8e5502b31f1c,verified
 credits,source excerpt,"Max users will get $100 in credits per month, Ultra users will get $200",098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b,verified
 credits,Max 2026-10-07,"Max users will get $100 in credits per month, Ultra users will get $200",098d05e3df84a01c39852fb6c21a42ad0e36625221caae52a7c8c473b53cd58b,verified
@@ -59,6 +77,16 @@ gemini_es_2025_10,Google AI Pro 2025-10-07,21.99 EUR / month,17e5cc34679a0678c2d
 gemini_es_2025_10,Google AI Pro 2025-10-07,Get higher access to our most capable model 2.5 Pro,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
 gemini_es_2025_10,Google AI Ultra 2025-10-07,Upgrade Spain,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
 gemini_es_2025_10,Google AI Ultra 2025-10-07,274.99 EUR / month,17e5cc34679a0678c2d3e4c475db62e598ea97b7e34f9caf7e79afe68220d48f,verified
+gemini_limits_2025_10,source excerpt,Gemini Models 2.5 Pro Up to 5 prompts / day Up to 100 prompts / day Up to 500 prompts / day,54abe21d6af8ec7301b4454db1bcf2b6fe3bafddec0c4310a8866c889197a469,verified
+gemini_limits_2025_10,Google AI Pro 2025-10-01,Gemini Models 2.5 Pro Up to 5 prompts / day Up to 100 prompts / day Up to 500 prompts / day,54abe21d6af8ec7301b4454db1bcf2b6fe3bafddec0c4310a8866c889197a469,verified
+gemini_limits_2026_02,source excerpt,Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra,7f93b3118e76a6ba857fc474221b747a40dd037334f0307bc6019d9da6890b95,verified
+gemini_limits_2026_02,Google AI Pro 2026-02-10,Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra,7f93b3118e76a6ba857fc474221b747a40dd037334f0307bc6019d9da6890b95,verified
+gemini_limits_2026_02,Google AI Pro 2026-02-10,Up to 30 prompts / day Up to 100 prompts / day Up to 500 prompts / day,7f93b3118e76a6ba857fc474221b747a40dd037334f0307bc6019d9da6890b95,verified
+gemini_limits_2026_02,Google AI Pro 2026-02-10,Up to 90 prompts / day Up to 300 prompts / day Up to 1500 prompts / day,7f93b3118e76a6ba857fc474221b747a40dd037334f0307bc6019d9da6890b95,verified
+gemini_limits_2026_05,source excerpt,Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra,dce932c7a0b00149e2ffeca7879c24514cfa8f9d3e197d442330c503d7ad2976,verified
+gemini_limits_2026_05,Google AI Pro 2026-05-04,Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra,dce932c7a0b00149e2ffeca7879c24514cfa8f9d3e197d442330c503d7ad2976,verified
+gemini_limits_2026_05,Google AI Pro 2026-05-04,Pro 3.1 Basic access Up to 30 prompts / day Up to 100 prompts / day Up to 500 prompts / day,dce932c7a0b00149e2ffeca7879c24514cfa8f9d3e197d442330c503d7ad2976,verified
+gemini_limits_2026_05,Google AI Pro 2026-05-04,Up to 90 prompts / day Up to 300 prompts / day Up to 1500 prompts / day,dce932c7a0b00149e2ffeca7879c24514cfa8f9d3e197d442330c503d7ad2976,verified
 gemini_subs_2025_05,source excerpt,Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
 gemini_subs_2025_05,Google AI Pro 2025-05-20,Google AI Pro Get more access to new and powerful features to boost your productivity and creativity. $19.99 / month,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified
 gemini_subs_2025_05,Google AI Pro 2025-05-20,Get more access to our most capable model 2.5 Pro,718fe2d4204e88000291b430a0560296310dfc44dfc9bec3c23b42d6dccefd55,verified

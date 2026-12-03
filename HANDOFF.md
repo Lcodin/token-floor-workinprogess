@@ -48,3 +48,11 @@ See `DATA_GAPS.md`.
 Implement `Event.channel_value` time profiles and a monthly 2026–2036 loop over the existing chain, keeping one
 efficiency baseline. Before that, it is worth extending the panel with dated numerical allowance evidence
 (help-centre limit pages via Wayback), since that is the binding data gap.
+
+## Update · numerical allowances (3 Dec 2026)
+Added 10 dated numerical allowance observations from help-centre snapshots:
+- **Claude Pro:** ≥100 messages / 8 h (2023-10, 2024-04) → ~45 messages / 5 h (2025-01, 2025-07)
+- **ChatGPT Plus:** o1 50/week (2024-12, 2025-02) → o3 100/week (2025-09)
+- **Google AI Pro:** 100 Pro prompts/day (2025-10, 2026-02, 2026-05)
+
+Evidence check: 108/110 strings verified. Agents: `.claude/agents/quant-builder.md` (QuantBuilder) and `.claude/agents/quant-reviewer.md` (QuantReviewer).

@@ -1,0 +1,39 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://support.google.com/gemini/answer/16275805",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20260504144701/https://support.google.com/gemini/answer/16275805",
+  "capture_sha256": "dce932c7a0b00149e2ffeca7879c24514cfa8f9d3e197d442330c503d7ad2976",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2026-05-04",
+      "plan": "Google AI Pro",
+      "evidence": [
+        "Plan Gemini Basic (without a Google AI plan) Google AI Plus Google AI Pro Google AI Ultra",
+        "Pro 3.1 Basic access Up to 30 prompts / day Up to 100 prompts / day Up to 500 prompts / day",
+        "Up to 90 prompts / day Up to 300 prompts / day Up to 1500 prompts / day"
+      ],
+      "features": [
+        {
+          "name": "Gemini Pro 3.1 prompts",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "prompts",
+          "reset": "day"
+        },
+        {
+          "name": "Gemini Thinking prompts",
+          "kind": "numerical",
+          "amount": 300,
+          "unit": "prompts",
+          "reset": "day"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "provider": "Google",
+  "product": "Gemini",
+  "url": "https://support.google.com/gemini/answer/16275805",
+  "type": "archived help page",
+  "region": "USD reference",
+  "excerpt": "Gemini Models 2.5 Pro Up to 5 prompts / day Up to 100 prompts / day Up to 500 prompts / day",
+  "retrieved": "2026-12-03",
+  "archive_url": "https://web.archive.org/web/20251001145844/https://support.google.com/gemini/answer/16275805",
+  "capture_sha256": "54abe21d6af8ec7301b4454db1bcf2b6fe3bafddec0c4310a8866c889197a469",
+  "tax": "unstated",
+  "observations": [
+    {
+      "date": "2025-10-01",
+      "plan": "Google AI Pro",
+      "evidence": [
+        "Gemini Models 2.5 Pro Up to 5 prompts / day Up to 100 prompts / day Up to 500 prompts / day"
+      ],
+      "features": [
+        {
+          "name": "Gemini 2.5 Pro prompts",
+          "kind": "numerical",
+          "amount": 100,
+          "unit": "prompts",
+          "reset": "day"
+        }
+      ],
+      "note": "Gemini 2.5 Pro prompts: second column of Basic/Pro/Ultra table"
+    }
+  ]
+}
