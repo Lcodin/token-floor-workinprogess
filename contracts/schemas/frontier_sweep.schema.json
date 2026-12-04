@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/frontier_sweep.schema.json",
+  "title": "TOKEN-FLOOR M3 export: frontier_sweep",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.1.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "frontier_sweep"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "measure": {
+            "enum": [
+              "cost_feasible",
+              "commercial_feasible"
+            ]
+          },
+          "threshold_eur": {
+            "type": "number"
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-12$"
+          },
+          "n_points": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "n_feasible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "share_of_swept_space": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "label": {
+            "type": "string"
+          },
+          "n_points_with_unknown_months": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "active_dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "inert_dimensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feasible_minimal_box": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "pair_frontiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "string"
+                },
+                "y": {
+                  "type": "string"
+                },
+                "bins": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x_low": {
+                        "type": "number"
+                      },
+                      "x_high": {
+                        "type": "number"
+                      },
+                      "n_points": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "n_feasible": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "y_min_feasible": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "y_max_feasible": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "n_feasible",
+                      "n_points",
+                      "x_high",
+                      "x_low",
+                      "y_max_feasible",
+                      "y_min_feasible"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "bins",
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "boundary_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feasible_side": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "infeasible_side": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "normalized_gap": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "feasible_side",
+                "infeasible_side",
+                "normalized_gap"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "active_dimensions",
+          "basis",
+          "boundary_points",
+          "deadline",
+          "feasible_minimal_box",
+          "inert_dimensions",
+          "label",
+          "measure",
+          "n_feasible",
+          "n_points",
+          "n_points_with_unknown_months",
+          "pair_frontiers",
+          "scenario_id",
+          "share_of_swept_space",
+          "threshold_eur",
+          "tier_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -190,10 +190,12 @@ def v2(add, spec):
         transformation="Payment cost of a fee F: 0.015 F + 0.25. EUR 0.325 at EUR 5, 0.40 at 10, 0.55 at 20.",
         uncertainty="List price; negotiated rates differ. Context for break-even overhead, not added to the account.")
     add("m3.fleet_sizing", "category", d.get("fleet_sizing", "right_sized"), "config/m3.json",
-        transformation="right_sized (default): resold spare per subscriber <= planned_load x one node's capacity per "
-                       "subscriber (Owned and Rental); fleet_not_right_sized: the whole idle fleet must be resold "
-                       "(sensitivity variant only, excluded from headlines).",
-        uncertainty="ASSUMED operator behaviour (DECISIONS #39).")
+        transformation="right_sized (default): the operator provisions whole nodes at the planned load and resells the "
+                       "exact whole-node spare per subscriber = min(n x node, planned_load x capacity) - baskets, "
+                       "n = ceil(baskets / node), node = planned_load x one node's capacity per subscriber (Owned and "
+                       "Rental); fleet_not_right_sized: the whole idle fleet must be resold (sensitivity variant only, "
+                       "excluded from headlines).",
+        uncertainty="ASSUMED operator behaviour (DECISIONS #39, exact whole-node formula DECISIONS #46).")
     add("m3.entrant_overhead", "EUR/subscriber/30 days (real 2026)", d.get("entrant_overhead"), "config/m3.json",
         transformation="Null = the setting's overhead grid value (x0.5/1/2 of tier overhead) is also the entrant's "
                        "overhead. Entrant margin 0; markup m on cost.",
@@ -215,6 +217,13 @@ def v2(add, spec):
         transformation="Verified coupons (DECISIONS #17; cited in reports/memos/2026-12-03_economist_rates_capital.md). "
                        "Context for the real capital-rate labels.",
         uncertainty="Issuer-specific.")
+    from token_floor import frontier
+    for dim in frontier.DIMENSIONS:
+        add("m3_1.sweep." + dim["id"], dim["unit"], [dim["low"], dim["high"]], "src/token_floor/frontier.py",
+            sampling="swept_sobol",
+            transformation=f"Swept range [low, high] by {frontier.N_POINTS} deterministic unscrambled Sobol points "
+                           "(uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+            uncertainty="ASSUMED range. Shares of the swept box are not probabilities.")
     add("m3.ensemble_grid", "settings per scenario x basis x tier",
         len(ens["pricing"]) * len(ens["resale"]) * len(ens["overhead_multiplier"]), "config/m3.json#ensemble",
         sampling="enumerated",

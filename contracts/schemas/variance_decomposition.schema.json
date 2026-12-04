@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/variance_decomposition.schema.json",
+  "title": "TOKEN-FLOOR M3 export: variance_decomposition",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.1.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "variance_decomposition"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "pooled",
+              "sticky",
+              "contestable"
+            ],
+            "description": "pooled: regimes weighted 5:3 by declared variant count (#42 caveat); sticky and contestable are the within-regime grids"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "outcome_kind": {
+            "enum": [
+              "numeric",
+              "indicator_reached_by_2036_12"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "measure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "threshold_eur": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "n_points": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "n_missing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "factor": {
+                  "type": "string"
+                },
+                "levels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "factor",
+                "levels"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "decomposed",
+              "zero_variance",
+              "undefined_missing_values"
+            ]
+          },
+          "mean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "total_variance": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2
+                },
+                "order": {
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "variance": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "share": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "order",
+                "share",
+                "terms",
+                "variance"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "higher_order": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "level_means": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "factor": {
+                  "type": "string"
+                },
+                "levels": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "level": {
+                        "type": "string"
+                      },
+                      "mean": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "level",
+                      "mean"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "factor",
+                "levels"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pricing_main_effect_split": {
+            "type": "object"
+          },
+          "first_reached_by_level": {
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "basis",
+          "factors",
+          "first_reached_by_level",
+          "higher_order",
+          "label",
+          "level_means",
+          "mean",
+          "measure",
+          "n_missing",
+          "n_points",
+          "outcome",
+          "outcome_kind",
+          "scenario_id",
+          "scope",
+          "status",
+          "terms",
+          "threshold_eur",
+          "tier_id",
+          "total_variance",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

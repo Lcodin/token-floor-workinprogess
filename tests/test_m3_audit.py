@@ -346,7 +346,7 @@ class CompletionChecks(unittest.TestCase):
 
     def test_only_registered_observed_inputs_are_sampled(self):
         evidence = read_json("config/m3_evidence.json")["parameters"]
-        sampled = {p["id"] for p in evidence if p["sampling"] not in ("fixed", "enumerated")}
+        sampled = {p["id"] for p in evidence if p["sampling"] not in ("fixed", "enumerated", "swept_sobol")}
         self.assertEqual(sampled, {"eia_or_industrial_price", "cpi_u_annual", "historical_window_start"})
         by_id = {p["id"]: p for p in evidence}
         self.assertEqual(by_id["eia_or_industrial_price"]["classification"], "OBSERVED")
@@ -429,13 +429,17 @@ class ModelV2(unittest.TestCase):
             self.m3.anchor_path(20, "step_reset", .02)
 
     def _spare(self, row, right_sized=True):
-        spare = max(0., .75 * row["capacity_baskets"] - row["requested_baskets"])
-        if right_sized:
-            spare = min(spare, .75 * row["capacity_baskets"] * row["node_share"])
-        return spare
+        """Independent statement of the spare (DECISIONS #39 whole-fleet bound; #46 exact whole-node formula)."""
+        ceiling, b = .75 * row["capacity_baskets"], row["requested_baskets"]
+        if not right_sized:
+            return max(0., ceiling - b)
+        node = ceiling * row["node_share"]
+        if node <= 0:
+            return 0.
+        return max(0., min(math.ceil(b / node - 1e-9) * node, ceiling) - b)
 
     def test_resale_shortfall_right_sized_and_capped_at_avoidable_cost(self):
-        # F1/F4/F5 (DECISIONS #39, #42): spare <= 0.75 x one node's capacity per subscriber; loss per resold basket
+        # F1/F4/F5 (DECISIONS #39, #42, #46): exact whole-node spare (< 0.75 x one node's capacity per subscriber); loss per resold basket
         # min(d c, c - marginal x FX); no credit when baskets exceed 0.75 x capacity.
         for scenario_id, basis in (("balanced", "Owned"), ("abundance", "Rental"), ("scarcity", "Rental")):
             args = (self.config, scenario_id, basis, "mainstream")

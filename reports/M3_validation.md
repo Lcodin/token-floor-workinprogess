@@ -6,7 +6,10 @@
   authorized 2026-12-04 (DECISIONS #29–#38). Awaiting QuantReviewer re-review; stops before M4, per AGENTS.md.
 - v2.1 (same report): QuantReviewer re-review PASS WITH FIXES, F1–F14 applied 2026-12-04 (DECISIONS #39–#43):
   right-sized fleet, market resale at the spare quantity, explicit contestable entrant, avoidable-cost cap.
-- Baseline commit `776d3f2`; branch `quant-m3-codex`. Model 3.1.0; data contract 2.0.0 (`exports/v2`).
+- v2.2 = M3.1 (DECISIONS #45-#47, [M3_1_validation.md](M3_1_validation.md)): the exact whole-node spare replaced the conservative
+  one-node bound, so the discounted-resale rows below are the **M3.1 values** (model 3.2.0). Before/after deltas are in
+  M3_1_validation.md. Everything with resale d = 0 or at-market resale is unchanged.
+- Baseline commit `776d3f2`; branch `quant-m3-codex`. Model 3.2.0 (3.1.0 at the v2 review); data contract 2.1.0 (2.0.0 at the v2 review) (`exports/v2`).
 
 ## Conventions (read first)
 
@@ -53,11 +56,13 @@ rate on the whole owned fleet: an upper bound).
 | `hicp` | 0.02, stress 0.03 | 0.02 |
 | `pricing_regime` | `sticky` (v1 additive two-sided pass-through on the indexed anchor), `contestable_low_tier` (explicit entrant: posted = (baskets × cost + entrant overhead) × (1+m), m ∈ {0.2, 0.5, 1.0}), `proportional` (anchor × (c_t/c_0)^ρ; no theoretical basis when inference is under 10% of price; sensitivity only) | `sticky` |
 | `resale` | `discount` with d ∈ {0, 0.1, 0.5}: spare capacity sold at (1−d) × cost; `market`: spare quantity sold at min(cost, inverse demand at that quantity) | d = 0 |
-| `fleet_sizing` | `right_sized` (spare ≤ 0.75 × one node's capacity per subscriber), `fleet_not_right_sized` (sensitivity only) | `right_sized` |
+| `fleet_sizing` | `right_sized` (exact whole-node spare, below 0.75 × one node's capacity per subscriber), `fleet_not_right_sized` (sensitivity only) | `right_sized` |
 | overhead | ×{0.5, 1, 2} of tier overhead: mainstream €1/2/4, premium €2.5/5/10 | ×1 |
 | `model_rd_eur` | null (unidentified); sensitivity €1, €3 | null |
 
-Spare per subscriber = min(max(0, 0.75 × capacity − basket), 0.75 × capacity × node_share) for a right-sized fleet;
+Spare per subscriber = min(n × node, 0.75 × capacity) − basket, clipped at 0, with node = 0.75 × capacity × node_share and
+n = ceil(basket / node) for a right-sized fleet (exact whole-node spare, M3.1; the v2.1 bound was
+min(max(0, 0.75 × capacity − basket), node));
 shortfall = min(d × cost, cost − marginal × FX) × spare, charged to subscribers (formulas and tables below,
 DECISIONS #39–#42). The market option prices the spare quantity on the inverse M2 demand curve; with a right-sized
 fleet this gives d = 0, so compute-demand shocks reach consumer fees only in the `fleet_not_right_sized` variant
@@ -185,19 +190,19 @@ Scarcity. Before the review fixes the entrant's price embedded the operator's 20
 ## Results · how resale and overhead move the €5 cost-feasibility date (mainstream)
 
 Spare capacity is resold only for a **right-sized fleet** (DECISIONS #39, ASSUMED): an operator scales its fleet to
-its subscribers at node granularity, so the spare it must resell per subscriber is at most planned load 0.75 × one
-node's capacity per subscriber. This bound is conservative (an upper bound, not the exact whole-node spare
-0.75 × ncap × ceil(b / (0.75 × ncap)) − b): with the exact spare, the discounted-resale Rental €5 dates come up to
-~6 months earlier (e.g. Balanced d50 at €1: 2031-08 instead of 2032-02); d0 and market dates are unchanged. The exact
-formula is deferred to M3.1 (`node_share` = 8 GPUs / provisioned GPUs; 0.05 for Abundance Rental in December
-2036), on both bases:
+its subscribers at whole-node granularity at the planned load 0.75, so the spare it must resell per subscriber is the
+exact whole-node spare (DECISIONS #46, M3.1; `node_share` = 8 GPUs / provisioned GPUs, 0.05 for Abundance Rental in
+December 2036), on both bases:
 
 ```
-spare = min(max(0, 0.75 × capacity − baskets), 0.75 × capacity × node_share)
+node  = 0.75 × capacity × node_share                    (one node's planned-load baskets per subscriber)
+spare = max(0, min(ceil(baskets / node) × node, 0.75 × capacity) − baskets)      (< one node)
 shortfall = min(d × unit_cost, unit_cost − marginal × FX) × spare          (loss capped at the avoidable cost)
 d_market = max(0, 1 − min(unit_cost, P_inv(Q_spare)) / unit_cost),   P_inv(Q) = 3 × (demand_scale / Q)^(1/1.1) × FX
 ```
 
+The v2.1 build used the conservative bound min(max(0, 0.75 × capacity − baskets), node); the exact spare is never larger
+and moves discounted-resale Rental €5 dates up to 6 months earlier ([M3_1_validation.md](M3_1_validation.md)).
 Q_spare = spare × subscribers. Subscribers and the third-party API market **share one fleet**: the spare is sold
 into the same ASSUMED M2 demand curve (`demand_scale` per row: 220,000 baskets scaled by the scenario's demand
 rebound and events; 242,000 for Abundance in December 2036). When subscribers use more
@@ -209,8 +214,8 @@ The whole-idle-fleet assumption of the first v2 build survives only as the sensi
 |---|---|---|---|---|
 | Owned, Abundance / Balanced | 2026-01 · 2026-01 · never | same | same | same |
 | Owned, Scarcity | 2026-01 · 2026-01 (spell to 2031-12) · never | same | same | same |
-| Rental, Abundance | 2029-01 · 2030-08 · never | 2029-01 · 2030-10 · never | 2029-04 · 2031-02 · never | as d0 |
-| Rental, Balanced | 2031-08 · 2034-09 · never | 2031-09 · 2034-11 · never | 2032-02 · 2035-08 · never | as d0 |
+| Rental, Abundance | 2029-01 · 2030-08 · never | 2029-01 · 2030-09 · never | 2029-01 · 2031-02 · never | as d0 |
+| Rental, Balanced | 2031-08 · 2034-09 · never | 2031-08 · 2034-10 · never | 2031-08 · 2035-07 · never | as d0 |
 | Rental, Scarcity | never | never | never | never |
 
 At-market resale of a right-sized spare gives d = 0 in every month and case: one node's spare is small against the
@@ -258,7 +263,7 @@ spell after `first_reached`; only for those is the per-month share recipe exact.
 Balanced, December 2036 sustainable fee (Owned / Rental mainstream; default 3.00 / 4.36):
 - overhead €1 → 1.75 / 3.11; €4 → 5.50 / 6.86 (Rental €5 date 2034-09 → 2031-08 / never);
 - `model_rd_eur` €1 → 4.25 / 5.61 (Owned €5 first reached 2028-05; Rental never); €3 → never for both;
-- resale d = 0.5 → 3.08 / 4.64 (Rental €5 date 2035-08); market resale → 3.00 / 4.36 (d = 0, right-sized);
+- resale d = 0.5 → 3.06 / 4.56 (Rental €5 date 2035-07; M3.1 exact spare); market resale → 3.00 / 4.36 (d = 0, right-sized);
 - `fleet_not_right_sized` (sensitivity only): d = 0.5 → 3.98 / 7.97 (Rental €5 never); market → 3.00 / 4.36
   (Abundance Rental 6.30: €5 reached 2030-08, lost again as d rises from 0 in 2031-07 to 0.23 in December 2036);
 - subscribers ×2 → capacity-short until 2028-07 (Owned €5 date moves from 2026-01 to 2028-07);
@@ -302,11 +307,11 @@ Conditional on €2 overhead, a right-sized fleet reselling spare capacity at co
 | Ensemble enumeration | PASS | 96 settings × 14 analogues per case, every analogue once per setting, deterministic (test) |
 | Shock propagation | PASS | electricity Owned only; deployment capacity only; compute demand none at cost and under right-sized market resale, positive under `fleet_not_right_sized` market resale; financing raises Owned cost only |
 | Threshold logic | PASS | non-monotone spells; capacity-short months are known not-full-service (QR4) |
-| Schemas and identifiers | PASS | 23 datasets validate; ids resolve; malformed rows rejected |
+| Schemas and identifiers | PASS | 26 datasets validate (23 at the v2 review); ids resolve; malformed rows rejected |
 | Historical predictive validation | **INCONCLUSIVE** | No consumer price or provider cost target after the freeze (as in M2.3) |
 | Calibrated uncertainty about 2036 prices | **Not claimed** | Analogue spreads cover one minor cost input; ensemble shares describe a declared grid |
 
-Tests: `python -m unittest discover -s tests` → **114 tests, OK (1 pre-existing skip)**, about 170 s (the release
+Tests: `python -m unittest discover -s tests` → **142 tests, OK (1 pre-existing skip)** after M3.1 (114 at the v2.1 close), 4-12 min (the release
 rebuild test runs the full export). Passing tests check arithmetic and contracts, not empirical validity.
 
 ## Status of each part
@@ -317,7 +322,7 @@ rebuild test runs the full export). Passing tests check arithmetic and contracts
 | Conditional on assumptions | Every 2026–2036 level, date, posted price and grid share. |
 | Excluded by construction | Posted €5 under the sticky regime (floor identity). |
 | Inconclusive | Predictive validity; any probability of €5–10 plans or of commoditization. |
-| Ready for frontend integration | `exports/v2` + `contracts/schemas` + QUANT_DATA_CONTRACT.md 2.0.0 (mapping to `m3_paths.json`). |
+| Ready for frontend integration | `exports/v2` + `contracts/schemas` + QUANT_DATA_CONTRACT.md 2.1.0 (mapping to `m3_paths.json`). |
 | Needs research | Resale market for spare inference capacity; per-subscriber overhead and model R&D; EUR low-tier prices; repricing history; GPU price, efficiency and demand distributions (DATA_GAPS.md). |
 
 ## Reproduction
@@ -325,7 +330,7 @@ rebuild test runs the full export). Passing tests check arithmetic and contracts
 ```bash
 python scripts/build_m3_energy.py
 python scripts/build_m3_registry.py
-python scripts/export_m3.py --schema-out contracts/schemas          # exact mode, about 90 s, writes exports/v2
+python scripts/export_m3.py --schema-out contracts/schemas          # exact mode, about 3 min, writes exports/v2
 python scripts/export_m3.py --count 1000 --seed 7 --out <dir>        # optional sampled mode
 python -m unittest discover -s tests
 ```

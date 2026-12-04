@@ -59,7 +59,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 11. **Feasibility is not monotone.** Report first-reached month with last infeasible month and spells; never
     "feasible from". Rental ignores `energy_shock`; Demand surge equals No events in consumer outputs; residual
     capacity is assumed sold at sustainable cost. M3 (DECISIONS #33, #39-#40): fleets are right-sized, so resold
-    spare per subscriber is at most 0.75 × one node's capacity per subscriber (Owned and Rental); a resale discount
+    spare per subscriber is the exact whole-node spare, below 0.75 × one node's capacity per subscriber (Owned and Rental; #46); a resale discount
     or at-market resale (inverse demand at the spare quantity) charges the shortfall to subscribers. The oversized
     fleet is the sensitivity variant `fleet_not_right_sized` only.
 12. **M3 money is real 2026 EUR net of VAT** (euro-area HICP, ASSUMED 2%/yr). The default anchor is
@@ -87,9 +87,14 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   never probabilities). Review fixes F1-F14 applied (DECISIONS #39-#43). Sticky pricing excludes posted €5 by
   construction; an explicit contestable entrant, posted = (baskets × cost + overhead) × (1+m), posts €5 on owned
   hardware from 2026-01 with overhead ≤ €2 and m ≤ 0.5 (a cost-plus rule: b·c + overhead ≤ €5/(1+m), not market evidence), on rented hardware from 2028-10 (Abundance) / 2031-03
-  (Balanced) at m 0.2 and €1 (rent held flat). Exports `exports/v2`, contract 2.0.0.
-- **Next (owner-approved roadmap toward Agent-Based Modeling):** M3.1 exact factorial variance decomposition, Sobol
-  frontier sweep, exact whole-node spare, engine manifest → M4a System Dynamics investment loop + threshold regimes →
+  (Balanced) at m 0.2 and €1 (rent held flat). Exports `exports/v2`.
+- **M3.1 built 2026-12-04 (DECISIONS #45-#47; awaiting QuantReviewer; model 3.2.0, contract 2.1.0, 26 datasets):**
+  [report](reports/M3_1_validation.md). Exact factorial variance decomposition of the declared M3 v2 grid
+  (`variance_decomposition.json`; shares describe the grid design, never probabilities), deterministic Sobol sweep of six
+  ASSUMED continuous inputs with feasibility frontiers (`frontier_sweep.json`; "share of the swept space, not a
+  probability"), exact whole-node spare (moves only d10/d50 settings, up to 6 months earlier for Rental mainstream
+  EUR 5), and `engine_manifest.json` for the frontend Engine page.
+- **Next (owner-approved roadmap toward Agent-Based Modeling):** M4a System Dynamics investment loop + threshold regimes →
   M5 oligopoly pricing game (ABM), gated by pattern-oriented validation; probabilistic DBN rejected. M4 public platform. Each milestone needs explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
 
@@ -106,7 +111,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 | M2.2 contract / simulator | src/token_floor/{events,simulator}.py; config/m2_2_events.json; scripts/run_m2_2.py |
 | Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
 | Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
-| M3 engine / exports | src/token_floor/m3.py; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v2 (QUANT_DATA_CONTRACT.md) |
+| M3 engine / exports | src/token_floor/m3.py; M3.1 anova, grid_variance, sobol, frontier, engine_manifest; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v2 (QUANT_DATA_CONTRACT.md) |
 | Reports | reports/M*_*.md |
 
 ## 6. Agent workflow

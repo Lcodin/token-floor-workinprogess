@@ -11,10 +11,10 @@ from statistics import fmean
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from token_floor import m3
+from token_floor import engine_manifest, frontier, grid_variance, m3
 from token_floor.structural import BASE
 
-CONTRACT_VERSION = "2.0.0"
+CONTRACT_VERSION = "2.1.0"
 SCHEMA_VERSION = "2"
 REAL = "real EUR at 2026 prices (euro-area HICP), net of VAT"
 METRICS = ("unit_cost_eur", "sustainable_fee_eur", "commercial_fee_eur", "commercial_fee_nominal_eur",
@@ -310,8 +310,9 @@ def ensemble_grid(config):
     return [(p, r, o) for p in spec["pricing"] for r in spec["resale"] for o in spec["overhead_multiplier"]]
 
 
-def build_ensemble(config, panel):
-    """Scenario ensemble: exhaustive enumeration of the declared ASSUMED grid x every frozen analogue."""
+def build_ensemble(config, panel, collect=None):
+    """Scenario ensemble: exhaustive enumeration of the declared ASSUMED grid x every frozen analogue.
+    `collect`, if given, receives per case {(pricing, resale, overhead, window position): outcomes} for M3.1."""
     rows = defaultdict(list)
     windows = m3.enumerate_windows(panel)
     grid = ensemble_grid(config)
@@ -338,19 +339,25 @@ def build_ensemble(config, panel):
         spell_free = defaultdict(lambda: defaultdict(lambda: True))
         physical = {}
         december = defaultdict(list)     # year -> [(setting, S, P, flags)]
-        for window in windows:
+        shape = (len(config["ensemble"]["resale"]), len(config["ensemble"]["overhead_multiplier"]))
+        for wi, window in enumerate(windows):
             window_id = None if window is None else window["start_year"]
             results = m3.run_settings(config, scenario, basis, tier_id, [k for _, k in settings],
                                       annual_inputs=window)
             dec0 = annually(results[0])
             key = (tuple(sig4(r["unit_cost_eur"]) for r in dec0), tuple(sig4(r["capacity_baskets"]) for r in dec0))
             physical.setdefault(key, []).append(window_id)
-            for (sid, knobs), months in zip(settings, results, strict=True):
+            for si, ((sid, knobs), months) in enumerate(zip(settings, results, strict=True)):
                 dec = annually(months)
                 s_path = tuple(sig4(r["sustainable_fee_eur"]) for r in dec)
                 p_path = tuple(sig4(r["commercial_fee_eur"]) for r in dec)
                 paths[sid].setdefault((s_path, p_path), []).append(window_id)
-                for t in m3.threshold_summary(months):
+                summary_rows = m3.threshold_summary(months)
+                if collect is not None:
+                    pi, rest = divmod(si, shape[0] * shape[1])
+                    ri, oi = divmod(rest, shape[1])
+                    collect.setdefault((scenario, basis, tier_id), {})[(pi, ri, oi, wi)] =                         grid_variance.extract(months, summary_rows)
+                for t in summary_rows:
                     tkey = (t["measure"], str(int(t["threshold_eur"])))
                     histories[sid][tkey][(t["first_reached"], t["last_infeasible"])] += 1
                     # True only if, in every analogue, no infeasible spell follows first_reached and no month is unknown.
@@ -456,13 +463,26 @@ def publish(args):
     evidence_path = ROOT / "config/m3_evidence.json"
     geography_path = ROOT / "config/m3_geography.json"
     rows = build(config, panel, args.count, args.seed, args.path_limit, read(evidence_path), read(geography_path))
-    rows.update(build_ensemble(config, panel))
+    collect = {}
+    rows.update(build_ensemble(config, panel, collect))
+    windows = m3.enumerate_windows(panel)
+    labels = [None if w is None else w["start_year"] for w in windows]
+    for scenario, basis, tier_id in CASES(config):
+        rows["variance_decomposition"].extend(grid_variance.case_rows(
+            config, dict(scenario_id=scenario, basis=basis, tier_id=tier_id), collect[(scenario, basis, tier_id)], labels))
+    for scenario in config["scenarios"]:
+        for basis in ("Owned", "Rental"):
+            rows["frontier_sweep"].extend(frontier.sweep_rows(config, scenario, basis))
+    rows["engine_manifest"] = engine_manifest.rows()
     evidence = "config/m3_evidence.json"
     sources = {
         "historical_prices": [f"data/processed/m2_1/{f}.csv" for f in ("observations", "prices", "sources", "access")],
         "geographic_nodes": ["config/m3_geography.json", "config/m3.json"],
         "causal_edges": ["config/m3_geography.json", "config/m3.json"],
         "evidence": [evidence],
+        "variance_decomposition": ["config/m3.json", "src/token_floor/anova.py", "src/token_floor/grid_variance.py"],
+        "frontier_sweep": ["config/m3.json", "src/token_floor/sobol.py", "src/token_floor/frontier.py"],
+        "engine_manifest": ["src/token_floor/engine_manifest.py"],
     }
     inputs = set(MODEL_SOURCES + [p for paths in sources.values() for p in paths])
     inputs.update(("config/m2_parameters.json", "data/raw/m3/manifest.json", "data/raw/m3/cpi_manifest.json"))
@@ -488,7 +508,11 @@ def publish(args):
                       dimensions={"pricing": [p["id"] for p in config["ensemble"]["pricing"]],
                                   "resale": [r["id"] for r in config["ensemble"]["resale"]],
                                   "overhead_multiplier": config["ensemble"]["overhead_multiplier"]},
-                      share_semantics="share of the declared grid; depends on grid design; not a probability"))]
+                      share_semantics="share of the declared grid; depends on grid design; not a probability"),
+        variance_decomposition=dict(factors=["pricing", "resale", "overhead", "window"], weights="equal",
+                                    outcomes=grid_variance.outcome_ids(), scopes=list(grid_variance.SCOPE_FACTOR),
+                                    semantics=grid_variance.LABEL),
+        frontier_sweep=frontier.design(config))]
     rows.setdefault("paths", [])
     special_units = {
         "historical_prices": {"amount": "nominal monthly price in row currency, tax as stated", "access": "native units and resets"},
@@ -524,6 +548,18 @@ def publish(args):
         "ensemble_summary": {"share_*": "fraction of declared grid points (not a probability)",
                              "sustainable_fee_eur": UNITS["sustainable_fee_eur"], "commercial_fee_eur": UNITS["commercial_fee_eur"]},
     }
+    special_units.update({
+        "variance_decomposition": {"mean": "outcome unit", "total_variance": "outcome unit squared (indicator: 0/1 squared)",
+                                   "variance": "outcome unit squared", "share": "fraction of total variance of the declared grid",
+                                   "unit": "outcome unit", "first_*": "YYYY-MM"},
+        "frontier_sweep": {"share_of_swept_space": "fraction of the 1024 Sobol points; uniform design measure",
+                           "overhead_eur": "real 2026 EUR/subscriber/30 days", "resale_discount": "fraction",
+                           "contestable_markup": "fraction", "capital_rate_real": "real fraction/yr",
+                           "energy_multiplier": "multiple of the scenario electricity anchor",
+                           "workload_scale": "multiple of the tier workload", "threshold_eur": UNITS["threshold_eur"],
+                           "deadline": "YYYY-MM; first-reached month at or before it"},
+        "engine_manifest": {"commits": "git commits of the listed source files", "equations": "plain text"},
+    })
     cautions = {
         "historical_prices": "Irregular dated quotes. Starting prices are lower bounds. Source-specific service, tax and region qualifiers apply.",
         "geographic_nodes": "Coordinate basis identifies regional or site display anchors. Scenario stages have null coordinates.",
@@ -538,6 +574,17 @@ def publish(args):
                                 "inference - resale shortfall. Null when capacity is short. Payment fees alone are "
                                 "1.5% + EUR 0.25 (Stripe EEA, OBSERVED). " + CAUTION),
     }
+    cautions["variance_decomposition"] = (
+        "Exact ANOVA-style decomposition of the declared, equally weighted M3 v2 grid (pricing x resale x overhead x "
+        "analogue window). Shares describe the grid design, not uncertainty in the world, and are not probabilities. "
+        "Indicators 'reached by 2036-12' keep never as its own category; nothing is imputed. Real 2026 EUR net of VAT; "
+        "values rounded to 6 significant digits. " + CAUTION)
+    cautions["frontier_sweep"] = (
+        "Deterministic unscrambled Sobol sweep (N = 1024, no seed) of ASSUMED continuous ranges, mainstream tier, flat "
+        "electricity anchor. Scenario discovery: every share is a " + frontier.LABEL + ". Boundary points are crossings "
+        "of chosen segments, not the complete boundary. Real 2026 EUR net of VAT.")
+    cautions["engine_manifest"] = ("Factual list of engine modules read from this repository. PLANNED and REJECTED entries "
+                                   "repeat only DECISIONS.md #44; unspecified fields are null.")
     for name in ("ensemble_settings", "ensemble_physical", "ensemble_paths", "ensemble_thresholds", "ensemble_summary"):
         cautions[name] = ENSEMBLE_CAUTION
     schema_map = datasets_schemas(config["model_version"])
@@ -547,6 +594,8 @@ def publish(args):
         classification = ("OBSERVED" if name == "historical_prices" else "MIXED" if name in
                           ("geographic_nodes", "evidence", "metadata") else "ASSUMED" if name in
                           ("scenarios", "tiers", "events", "causal_edges", "ensemble_settings") else "CONDITIONAL")
+        if name == "engine_manifest":
+            classification = "MIXED"
         payload = dict(schema_version=SCHEMA_VERSION, contract_version=CONTRACT_VERSION,
                        model_version=config["model_version"], dataset=name,
                        units=special_units.get(name, UNITS), provenance=sources.get(name, MODEL_SOURCES),

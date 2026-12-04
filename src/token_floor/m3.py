@@ -93,6 +93,26 @@ def inverse_demand_usd(quantity, scale, anchor_price, elasticity):
         return math.inf  # beyond the representable range: the price exceeds any unit cost
 
 
+def whole_node_spare(planned_load, capacity, node_share, baskets):
+    """Exact whole-node spare per subscriber (DECISIONS #46; replaces the one-node bound of #39).
+
+    An operator that scales to its subscribers provisions whole nodes at the planned load. With
+    node = planned_load x capacity x node_share (one node's planned-load baskets per subscriber), the nodes needed
+    are n = ceil(baskets / node) and the provisioned whole nodes carry n x node baskets, capped by the fleet's
+    planned-load capacity. Spare = (provisioned whole nodes - nodes needed, fractional) x node
+    = min(n x node, planned_load x capacity) - baskets, clipped at 0. It is < one node, so it never exceeds the
+    old bound min(max(0, planned_load x capacity - baskets), node), and it is 0 when baskets use the whole planned-load
+    capacity or when no node can be sold. n is rounded up with a 1e-12 relative tolerance so a demand that equals a
+    whole number of nodes does not provision an extra node through floating-point noise.
+    """
+    ceiling = planned_load * capacity
+    node = ceiling * node_share
+    if node <= 0 or baskets <= 0:
+        return 0.
+    nodes = math.ceil(baskets / node * (1 - 1e-12))
+    return max(0., min(nodes * node, ceiling) - baskets)
+
+
 def resale_discount(mode, discount, cost_eur, spare_total, scale, anchor_price, elasticity, eur_per_usd):
     """Effective discount on spare capacity resold to third parties.
 
@@ -376,16 +396,18 @@ def _consumer(phys, cfg, knobs, ref, window_id):
 
         def resale_cost(capacity, subscribers):
             """(shortfall per subscriber, effective discount). Spare = what the planned-load cost recovery assumes is
-            sold beyond subscribers' baskets; with a right-sized fleet (default) at most planned_load x one node's
-            capacity per subscriber. No credit when subscribers use more than planned_load x capacity (F5).
+            sold beyond subscribers' baskets; with a right-sized fleet (default) the exact whole-node spare
+            (whole_node_spare), always below one node's planned-load capacity per subscriber. No credit when subscribers use more than planned_load x capacity (F5).
             The loss per resold basket is capped at the avoidable cost c - marginal (F4)."""
             if not eligible:
                 return 0., 0.
             if cost is None:
                 return None, None
-            spare = max(0., p["planned_load"] * capacity - b)
             if knobs["fleet_sizing"] == "right_sized":
-                spare = min(spare, p["planned_load"] * capacity * node_share)
+                # Exact whole-node spare (M3.1, DECISIONS #46); capacity here is per subscriber at this subscriber count.
+                spare = whole_node_spare(p["planned_load"], capacity, node_share, b)
+            else:
+                spare = max(0., p["planned_load"] * capacity - b)
             d = resale_discount(knobs["resale"], knobs["resale_discount"], cost, spare * subscribers,
                                 p["market"]["demand_scale"], cfg["anchor_price"], cfg["elasticity"], fx)
             if d is None:

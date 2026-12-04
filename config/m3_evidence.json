@@ -1,5 +1,5 @@
 {
-  "model_version": "3.1.0",
+  "model_version": "3.2.0",
   "parameters": [
     {
       "id": "m2.installed_gpus",
@@ -2494,9 +2494,9 @@
       "source_url": null,
       "geography": "Hypothetical reference deployment",
       "coverage": "2026-01 to 2036-12",
-      "transformation": "right_sized (default): resold spare per subscriber <= planned_load x one node's capacity per subscriber (Owned and Rental); fleet_not_right_sized: the whole idle fleet must be resold (sensitivity variant only, excluded from headlines).",
+      "transformation": "right_sized (default): the operator provisions whole nodes at the planned load and resells the exact whole-node spare per subscriber = min(n x node, planned_load x capacity) - baskets, n = ceil(baskets / node), node = planned_load x one node's capacity per subscriber (Owned and Rental); fleet_not_right_sized: the whole idle fleet must be resold (sensitivity variant only, excluded from headlines).",
       "retrieved": null,
-      "uncertainty": "ASSUMED operator behaviour (DECISIONS #39).",
+      "uncertainty": "ASSUMED operator behaviour (DECISIONS #39, exact whole-node formula DECISIONS #46).",
       "sampling": "fixed"
     },
     {
@@ -2557,6 +2557,108 @@
       "retrieved": "2026-12-03",
       "uncertainty": "Issuer-specific.",
       "sampling": "fixed"
+    },
+    {
+      "id": "m3_1.sweep.overhead_eur",
+      "classification": "ASSUMED",
+      "unit": "real 2026 EUR/subscriber/30 days (mainstream tier)",
+      "value": [
+        0.5,
+        4.0
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
+    },
+    {
+      "id": "m3_1.sweep.resale_discount",
+      "classification": "ASSUMED",
+      "unit": "fraction of unit cost, fixed d",
+      "value": [
+        0.0,
+        0.5
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
+    },
+    {
+      "id": "m3_1.sweep.contestable_markup",
+      "classification": "ASSUMED",
+      "unit": "fraction, entrant cost-plus markup m",
+      "value": [
+        0.1,
+        1.0
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
+    },
+    {
+      "id": "m3_1.sweep.capital_rate_real",
+      "classification": "ASSUMED",
+      "unit": "real fraction/yr (Owned only)",
+      "value": [
+        0.03,
+        0.14
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
+    },
+    {
+      "id": "m3_1.sweep.energy_multiplier",
+      "classification": "ASSUMED",
+      "unit": "multiple of the scenario electricity anchor, 0.082 USD/kWh (Owned only)",
+      "value": [
+        0.5,
+        1.5
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
+    },
+    {
+      "id": "m3_1.sweep.workload_scale",
+      "classification": "ASSUMED",
+      "unit": "multiple of the tier's 100 human sessions and 5 agent jobs",
+      "value": [
+        0.5,
+        2.0
+      ],
+      "source": "src/token_floor/frontier.py",
+      "source_url": null,
+      "geography": "Hypothetical reference deployment",
+      "coverage": "2026-01 to 2036-12",
+      "transformation": "Swept range [low, high] by 1024 deterministic unscrambled Sobol points (uniform design measure; scenario discovery, not a distribution; DECISIONS #45).",
+      "retrieved": null,
+      "uncertainty": "ASSUMED range. Shares of the swept box are not probabilities.",
+      "sampling": "swept_sobol"
     },
     {
       "id": "m3.ensemble_grid",

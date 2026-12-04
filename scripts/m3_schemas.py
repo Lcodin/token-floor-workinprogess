@@ -1,4 +1,4 @@
-"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v2 (contract 2.0.0). Standard library only.
+"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v2 (contract 2.1.0). Standard library only.
 
 Every dataset shares one envelope; each declares the required keys and types of its rows. Missing values are
 `null`, never zero, so most numeric fields admit null explicitly.
@@ -48,7 +48,7 @@ def envelope(name, row):
                      "classification", "limitations", "rows"],
         "properties": {
             "schema_version": {"const": "2"},
-            "contract_version": {"const": "2.0.0"},
+            "contract_version": {"const": "2.1.0"},
             "model_version": STR,
             "dataset": {"const": name},
             "units": {"type": "object"},
@@ -169,6 +169,48 @@ ROWS = {
                              "by_pricing_regime": {"type": "object"},
                              "sustainable_fee_eur": {"type": "object", "additionalProperties": NUM},
                              "commercial_fee_eur": {"type": "object", "additionalProperties": NUM}}, extra=False),
+    "variance_decomposition": obj({
+        **DIM, "scope": {"enum": ["pooled", "sticky", "contestable"],
+                  "description": "pooled: regimes weighted 5:3 by declared variant count (#42 caveat); sticky and contestable are the within-regime grids"},
+        "outcome": STR,
+        "outcome_kind": {"enum": ["numeric", "indicator_reached_by_2036_12"]}, "unit": STR, "measure": STR_N,
+        "threshold_eur": NUM, "n_points": {"type": "integer", "minimum": 1}, "n_missing": {"type": "integer", "minimum": 0},
+        "factors": {"type": "array", "items": obj({"factor": STR, "levels": {"type": "array", "items": STR, "minItems": 1}}, extra=False),
+                    "minItems": 4, "maxItems": 4},
+        "label": STR, "status": {"enum": ["decomposed", "zero_variance", "undefined_missing_values"]},
+        "mean": NUM, "total_variance": NUM,
+        "terms": {"type": "array", "items": obj({"terms": {"type": "array", "items": STR, "minItems": 1, "maxItems": 2},
+                                                  "order": {"enum": [1, 2]}, "variance": NUM, "share": NUM}, extra=False)},
+        "higher_order": {"type": ["object", "null"]},
+        "level_means": {"type": "array", "items": obj({"factor": STR, "levels": {"type": "array", "items": obj({"level": STR, "mean": NUM}, extra=False)}}, extra=False)},
+        "pricing_main_effect_split": {"type": "object"},
+        "first_reached_by_level": {"type": ["array", "null"]}},
+        required=["scenario_id", "basis", "tier_id", "scope", "outcome", "outcome_kind", "unit", "measure", "threshold_eur",
+                  "n_points", "n_missing", "factors", "label", "status", "mean", "total_variance", "terms",
+                  "higher_order", "level_means", "first_reached_by_level"], extra=False),
+    "frontier_sweep": obj({
+        **DIM, "measure": {"enum": ["cost_feasible", "commercial_feasible"]}, "threshold_eur": {"type": "number"},
+        "deadline": {"type": "string", "pattern": r"^\d{4}-12$"}, "n_points": {"type": "integer", "minimum": 1},
+        "n_feasible": {"type": "integer", "minimum": 0}, "share_of_swept_space": {"type": "number", "minimum": 0, "maximum": 1},
+        "label": STR, "n_points_with_unknown_months": {"type": "integer", "minimum": 0},
+        "active_dimensions": {"type": "array", "items": STR, "minItems": 1},
+        "inert_dimensions": {"type": "array", "items": STR},
+        "feasible_minimal_box": {"type": ["object", "null"], "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}},
+        "pair_frontiers": {"type": "array", "items": obj({"x": STR, "y": STR, "bins": {"type": "array", "items": obj({
+            "x_low": {"type": "number"}, "x_high": {"type": "number"}, "n_points": {"type": "integer", "minimum": 0},
+            "n_feasible": {"type": "integer", "minimum": 0}, "y_min_feasible": NUM, "y_max_feasible": NUM}, extra=False)}},
+            extra=False)},
+        "boundary_points": {"type": "array", "items": obj({
+            "feasible_side": {"type": "object", "additionalProperties": {"type": "number"}},
+            "infeasible_side": {"type": "object", "additionalProperties": {"type": "number"}},
+            "normalized_gap": {"type": "number", "minimum": 0}}, extra=False)}}, extra=False),
+    "engine_manifest": obj({
+        "id": STR, "name": STR, "status": {"enum": ["IMPLEMENTED", "PARTIAL", "PLANNED", "REJECTED"]}, "summary": STR,
+        "inputs": {"type": ["array", "null"], "items": STR}, "outputs": {"type": ["array", "null"], "items": STR},
+        "equations": {"type": ["array", "null"], "items": STR}, "source_files": {"type": "array", "items": STR},
+        "commits": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}}, "commit_note": STR_N,
+        "data_files": {"type": "array", "items": STR}, "tests": {"type": "array", "items": STR}, "specified_in": STR,
+        "rejection_reason": STR_N, "limitations": {"type": "array", "items": STR}}, extra=False),
     "sampler_check": obj({**DIM, "year": YEAR, "metric": STR, "n": {"type": "integer", "minimum": 1}, "seed": INT,
                         "estimate": NUM, "exact_finite_mean": NUM, "library_size": {"type": "integer", "minimum": 1},
                         "absolute_error": NUM}),
@@ -213,7 +255,7 @@ ROWS = {
                      "datasets": {"type": "array", "items": STR},
                      "historical_predictive_validation": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]},
                      "sources_of_uncertainty": {"type": "array", "items": STR},
-                     "unweighted_scenarios": {"const": True}, "contract_version": {"const": "2.0.0"},
+                     "unweighted_scenarios": {"const": True}, "contract_version": {"const": "2.1.0"},
                      "price_level": STR, "default_setting": {"type": "object"},
                      "ensemble": {"type": "object", "required": ["enumeration", "sampling", "settings_per_case",
                                                                  "analogues", "grid_points_total", "share_semantics"],

@@ -1,4 +1,4 @@
-# TOKEN-FLOOR · Quantitative data contract (M3, contract 2.0.0, exports v2)
+# TOKEN-FLOOR · Quantitative data contract (M3 / M3.1, contract 2.1.0, exports v2)
 
 Static, versioned JSON produced by the quantitative engine for any consumer, including the production frontend.
 Schemas: `contracts/schemas/<dataset>.schema.json` (JSON Schema 2020-12). Every export validates against its schema
@@ -9,29 +9,30 @@ in `tests/test_m3_audit.py`, and a test rebuilds the whole release and compares 
 | Contract | Exports | Change |
 |---|---|---|
 | 1 | `exports/v1` (commit 776d3f2; removed from the working tree) | M3 v1. |
-| **2.0.0** (major) | `exports/v2` | Renamed `distributions` → `analogue_support` and `convergence` → `sampler_check`. Money is real 2026 EUR (HICP) with a nominal posted price added; defaults changed (nominal-sticky anchor, Oregon 2025 electricity anchor, real capital rates per scenario). Added `break_even_overhead` and five `ensemble_*` datasets; `not_full_service_draws`; third threshold measure; classification `CONDITIONAL`; `contract_version` on every envelope. |
+| **2.1.0** (minor, additive) | `exports/v2` | M3.1: new datasets `variance_decomposition`, `frontier_sweep`, `engine_manifest` (26 datasets); `metadata` gains `variance_decomposition` and `frontier_sweep` design records; `contract_version` is `2.1.0` and `model_version` `3.2.0` on every envelope. Numbers moved because of the exact whole-node spare (DECISIONS #46): `ensemble_paths` 384/1,152 rows, `ensemble_thresholds` 240/1,152, `ensemble_summary` 87/132 and `sensitivity` 8/336 (conditional on 100,000 subscribers, ASSUMED); `evidence` gains six `m3_1.sweep.*` rows with `sampling` = `swept_sobol`; existing fields and schemas are otherwise unchanged. |
+| 2.0.0 (major) | `exports/v2` | Renamed `distributions` → `analogue_support` and `convergence` → `sampler_check`. Money is real 2026 EUR (HICP) with a nominal posted price added; defaults changed (nominal-sticky anchor, Oregon 2025 electricity anchor, real capital rates per scenario). Added `break_even_overhead` and five `ensemble_*` datasets; `not_full_service_draws`; third threshold measure; classification `CONDITIONAL`; `contract_version` on every envelope. |
 
 ## Regeneration
 
 ```bash
 python scripts/build_m3_energy.py      # frozen EIA + CPI-U → data/processed/m3/energy_windows.json (checksum-verified)
-python scripts/build_m3_registry.py    # parameter evidence registry → config/m3_evidence.json (170 parameters)
-python scripts/export_m3.py --schema-out contracts/schemas    # exports/v2/*.json + schemas (about 90 s)
-python -m unittest discover -s tests   # 112 tests, 1 pre-existing skip
+python scripts/build_m3_registry.py    # parameter evidence registry → config/m3_evidence.json (176 parameters)
+python scripts/export_m3.py --schema-out contracts/schemas    # exports/v2/*.json + schemas (about 3 min)
+python -m unittest discover -s tests   # see HANDOFF.md for the latest count
 ```
 
 `export_m3.py` options: `--count` (default: exact enumeration of the 14 electricity windows; an integer draws whole
 windows with replacement), `--seed` (default 20261204; sampled mode and `sampler_check`), `--path-limit`,
 `--config` (a catalogue in the `config/m3.json` format, including `defaults` and `ensemble`), `--out`.
-`metadata.json` records the SHA-256 of every input. Total size of `exports/v2`: about 5.6 MB (5,570,191 bytes).
+`metadata.json` records the SHA-256 of every input. Total size of `exports/v2`: about 7.0 MB.
 
 ## Envelope (all datasets)
 
 ```jsonc
 {
   "schema_version": "2",
-  "contract_version": "2.0.0",
-  "model_version": "3.1.0",                  // config/m3.json
+  "contract_version": "2.1.0",
+  "model_version": "3.2.0",                  // config/m3.json
   "dataset": "trajectories",
   "units": { "sustainable_fee_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days", ... },
   "provenance": ["config/m3.json", "..."],
@@ -69,7 +70,7 @@ windows with replacement), `--seed` (default 20261204; sampled mode and `sampler
 | `window_id` | EIA start year 2001–2014 of the replayed electricity window (`null` = no replay) |
 | `setting_id` | `<scenario>.<basis>.<tier>.<pricing_id>.<resale_id>.oh<multiplier>`, e.g. `balanced.Owned.mainstream.contestable_m20.d0.oh1` (stable) |
 | `pricing_id` | `sticky_real`, `sticky_nominal_h2`, `sticky_nominal_h3`, `sticky_reset_h2`, `sticky_reset_h3`, `contestable_m20`, `contestable_m50`, `contestable_m100` |
-| `resale_id` | `d0`, `d10`, `d50` (discount on unit cost), `market` (min(cost, inverse M2 demand at the spare quantity)); resale applies to a right-sized fleet (spare ≤ 0.75 × one node's capacity per subscriber) |
+| `resale_id` | `d0`, `d10`, `d50` (discount on unit cost), `market` (min(cost, inverse M2 demand at the spare quantity)); resale applies to a right-sized fleet (exact whole-node spare, below 0.75 × one node's capacity per subscriber) |
 | node `id`, edge `id` | as in v1: sourced places `oregon`, `taiwan`, `netherlands`; stages `<event_id>.stage.<n>`; edges `<event_id>:<origin>><destination>` |
 
 ## Default-setting datasets
@@ -92,7 +93,7 @@ Default setting (`metadata.default_setting`): `nominal_sticky` anchor, HICP 2%, 
 | `scenarios`, `tiers`, `events` | config | ASSUMED settings (scenario `structural.capital_rate` is real; `financing` severity has `capital_rate_added`). |
 | `geographic_nodes`, `causal_edges` | graph | As in v1. |
 | `historical_prices` | 67 dated observations | M2.1 panel; USD and EUR never converted. |
-| `evidence` | 170 parameters | Registry with classification, unit, value, source, URL, geography, coverage, transformation, retrieval date, uncertainty and `sampling` (`fixed`, `enumerated` for ensemble grid values, or the electricity replay). |
+| `evidence` | 176 parameters | Registry with classification, unit, value, source, URL, geography, coverage, transformation, retrieval date, uncertainty and `sampling` (`fixed`, `enumerated` for ensemble grid values, or the electricity replay). |
 | `metadata` | 1 | Mode, seed, library size, input hashes, `contract_version`, `price_level`, `default_setting`, `ensemble` design (`enumeration: exhaustive`, `sampling: null`, counts, `share_semantics`), `historical_predictive_validation: "INCONCLUSIVE"`. |
 
 ## Scenario ensemble datasets
@@ -112,6 +113,14 @@ settings), each crossed with the 14 electricity analogues (16,128 setting-analog
 Reproducing a December flag from the arrays (elasticity 0, no subsidy): commercially feasible at fee F ⇔ posted ≤ F,
 posted ≥ sustainable (contestable rows: the entrant's own cost, always met) and capacity ≥ requested; cost-feasible ⇔ sustainable ≤ F and capacity ≥ requested. Rounded
 arrays can differ from these flags at an exact boundary; the threshold datasets use unrounded values.
+
+## M3.1 datasets (contract 2.1.0)
+
+| File | Rows | Content |
+|---|---|---|
+| `variance_decomposition` | 216 = 12 cases × 3 scopes (`pooled`, `sticky`, `contestable`) × 6 outcomes | Exact ANOVA decomposition of the declared, equally weighted grid (pricing × resale × overhead × analogue window; 1,344 points pooled). `outcome` is `sustainable_fee_2036_12`, `commercial_fee_2036_12` (real 2026 EUR) or `reached_by_2036_12.<measure>.<fee>` (indicator that the first-reached month exists; **never is its own category**, nothing imputed). Per row: `status` (`decomposed`, `zero_variance`, `undefined_missing_values`), `mean`, `total_variance`, `terms[]` (main effects and two-way interactions with `variance` and `share`), `higher_order` (three- and four-way), `level_means`, `pricing_main_effect_split` (pooled only), `first_reached_by_level` (indicators, pooled only: points, never count, min / lower median / max month per factor level). **Shares describe the grid design, not uncertainty in the world; not probabilities.** The `pooled` scope weights regimes 5:3 by declared variant count (#42 caveat; labelled in `label`); prefer `sticky` and `contestable`. |
+| `frontier_sweep` | 72 = 3 scenarios × 2 bases × 2 measures (`cost_feasible`, `commercial_feasible`) × EUR 5/10 × 3 deadlines (2030-12, 2033-12, 2036-12) | Unscrambled Sobol sweep, N = 1,024 (`metadata.frontier_sweep` holds the six ASSUMED ranges), mainstream tier. `share_of_swept_space` = `n_feasible` / `n_points` (**uniform design measure, not a probability**), `feasible_minimal_box`, `pair_frontiers` (8 bins per pair of active inputs), `boundary_points` (`feasible_side` / `infeasible_side` coordinates in real units, `normalized_gap` < 1e-3), `inert_dimensions`. "Feasible by" = first witnessed crossing at or before the deadline. |
+| `engine_manifest` | 11 modules | `status` IMPLEMENTED / PARTIAL / PLANNED / REJECTED, `inputs`, `outputs`, `equations` (plain text), `source_files`, `commits`, `data_files`, `tests`, `specified_in`, `rejection_reason`, `limitations`. PLANNED and REJECTED entries repeat DECISIONS #44 only; unspecified fields are null. For the frontend "Engine" page. |
 
 ## Commercial price mechanisms (ASSUMED)
 

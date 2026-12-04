@@ -1,5 +1,5 @@
 {
-  "model_version": "3.1.0",
+  "model_version": "3.2.0",
   "classification": "ASSUMED",
   "as_of": "2026-12-04",
   "source": "DECISIONS.md (M3 #20-#43), config/m2.json, config/m2_2_events.json",

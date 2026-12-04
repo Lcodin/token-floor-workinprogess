@@ -150,7 +150,7 @@ QuantBuilder implemented both in the worktree `.worktrees/quant-m3-codex` (branc
 | Overhead | grid ×0.5/1/2 (mainstream €1/2/4); Netflix USD 2.24/member-month ESTIMATED; Stripe 1.5% + €0.25 OBSERVED; `model_rd_eur` null |
 | Capital and energy | real rates 4% / 6% / 11%; financing +3 pp (upper bound); electricity anchor 0.082 USD/kWh (Oregon 2025, OBSERVED) |
 | Ensemble | 96 ASSUMED settings × 14 analogues per case, exhaustively enumerated (16,128 paths); shares of a declared grid, not probabilities (DECISIONS #36) |
-| Exports | `exports/v2` (23 datasets, about 5.2 MB), contract 2.0.0; `exports/v1` removed from the tree (kept at 776d3f2) |
+| Exports | `exports/v2` (23 datasets, about 5.2 MB at the v2 close; 26 datasets and contract 2.1.0 after M3.1), contract 2.0.0 at the v2 close; `exports/v1` removed from the tree (kept at 776d3f2) |
 | Docs | reports/M3_validation.md, QUANT_DATA_CONTRACT.md, DECISIONS #29-#38, DATA_GAPS, BRAIN §3-§4 |
 | Tests | `python -m unittest discover -s tests` → 112 tests, OK (1 pre-existing skip), about 170 s |
 
@@ -182,3 +182,20 @@ from 2026-01 with entrant overhead ≤ €2 and m ≤ 0.5; on rented hardware fr
 at m 0.2 and €1 overhead, with the H100 rent held flat in real terms; never with €4 overhead or in Rental Scarcity.
 Default-setting sustainable fees, posted sticky prices and break-even overheads are unchanged. Next: QuantReviewer
 second re-review, commit by the main session, then the owner's M3 gate before M4.
+
+## M3.1 built (4 Dec 2026)
+
+Owner-approved in DECISIONS #44; design #45-#47; **not committed**, awaiting QuantReviewer. Worktree
+`.worktrees/quant-m3-codex`, parent `99b7397`. M2 engine files unchanged. Report: `reports/M3_1_validation.md`.
+
+| Item | Now |
+|---|---|
+| Variance decomposition | `src/token_floor/{anova,grid_variance}.py` → `exports/v2/variance_decomposition.json` (216 rows; exact ANOVA; **read the `sticky` and `contestable` scopes first** (e.g. contestable posted price Dec 2036: overhead 0.69-0.81 Owned, markup rising with cost; sticky: anchor variant only); `pooled` weights regimes 5:3 by declared variant count, #42/#48; never kept as its own category; shares describe the grid design) |
+| Sobol frontier | `src/token_floor/{sobol,frontier}.py` → `exports/v2/frontier_sweep.json` (72 rows; N = 1,024 unscrambled, six ASSUMED ranges, DECISIONS #45; boundary points re-evaluated by tests) |
+| Whole-node spare | `m3.whole_node_spare`; d0/market unchanged, d10/d50 settings lower (384 of 1,152 ensemble settings; Rental mainstream EUR 5 dates up to 6 months earlier, conditional on the ASSUMED 100,000 subscribers: the spare is a sawtooth, #46) |
+| Engine manifest | `src/token_floor/engine_manifest.py` → `exports/v2/engine_manifest.json` (11 modules; M3.1 commit null until committed) |
+| Versions | model 3.2.0, contract 2.1.0, 26 datasets, registry 176 parameters |
+| Tests | `python -m unittest discover -s tests` → 142 tests, OK (1 pre-existing skip), about 12 min on a loaded machine (114 at the v2.1 close + 28 in `tests/test_m3_1.py`) |
+
+Regenerate: `python scripts/build_m3_registry.py && python scripts/export_m3.py --schema-out contracts/schemas`
+(about 3 min). Next: QuantReviewer, commit by the main session, then the owner decides on M4a.
