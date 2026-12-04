@@ -7,6 +7,7 @@ import { eventWindow } from "@/components/sections/MapSection";
 import type { Scenarios, ScenarioSeries } from "@/lib/contract";
 import { type Assumptions, findSeries, inferenceCost, reach, sustainable } from "@/lib/econ";
 import { monthIndexLabel, monthLabel, ymToDate } from "@/lib/format";
+import { canvasMono } from "@/lib/ensemble";
 import { useInView, usePageVisible, useReducedMotion, useSize } from "@/lib/motion";
 
 export const SCENARIO_GROUPS: Array<{ group: string; items: string[] }> = [
@@ -174,7 +175,7 @@ export function PathField({
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, width, height);
       // grid
-      g.font = "10px var(--font-geist-mono), monospace";
+      g.font = `10px ${canvasMono()}`;
       g.fillStyle = "#6f7f95";
       g.strokeStyle = "#1c2a3f";
       g.setLineDash([2, 4]);
@@ -287,7 +288,7 @@ export function PathField({
         g.save();
         g.translate(M.l + iw / 2, M.t + ih / 2);
         g.rotate(-0.18);
-        g.font = "600 30px var(--font-geist-mono), monospace";
+        g.font = `600 30px ${canvasMono()}`;
         g.textAlign = "center";
         g.fillStyle = "rgba(255,92,108,0.16)";
         g.fillText("SYNTHETIC — NOT MODEL OUTPUT", 0, 0);

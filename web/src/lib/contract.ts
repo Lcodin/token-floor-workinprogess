@@ -1,5 +1,5 @@
 /**
- * Frontend data contract v1 (mirrors FRONTEND_DATA_CONTRACT.md and web/scripts/export_frontend_data.py).
+ * Frontend data contract v2.0.0 (mirrors FRONTEND_DATA_CONTRACT.md and web/scripts/export_frontend_data.py).
  * Every number on the site comes from one of these files or is explicitly labelled ILLUSTRATIVE / SYNTHETIC.
  * Missing values are `null`, never zero.
  */
@@ -168,14 +168,21 @@ export interface Sensitivity {
   rows: SensitivityRow[];
 }
 
-/** M3 (contract 1.1.0): reshaped from the quantitative exports by web/scripts/m3_bridge.py. Annual December snapshots. */
-export type M3Metric = "sustainable" | "commercial" | "unit_cost" | "capacity";
+/* ================================================================================================ M3 (contract 2.0.0)
+ * Reshaped from the quantitative exports (exports/v2) by web/scripts/m3_bridge.py, the source of truth for these
+ * shapes. Money is real EUR at 2026 prices (euro-area HICP), net of VAT, unless a field says nominal. Years are
+ * December snapshots; thresholds keep monthly resolution. Shares are shares of a declared grid, never probabilities.
+ */
+export type M3Metric = "sustainable" | "commercial" | "commercial_nominal" | "unit_cost" | "capacity" | "capacity_share" | "resale_shortfall";
 export type M3Stat = "min" | "p05" | "p50" | "p95" | "max" | "mean";
+export type M3Measure = "cost_feasible" | "commercial_feasible" | "commercial_feasible_nominal";
+export type M3FeeKey = "5" | "10" | "20" | "100";
 
 export interface M3History {
   first_reached: string | null;
   last_infeasible: string | null;
   infeasible_spells: Array<[string, string]> | null;
+  feasible_every_month_from: string | null;
   unknown_months: string[];
   draws: number;
 }
@@ -185,6 +192,7 @@ export interface M3Case {
   basis: "Owned" | "Rental";
   tier_id: string;
   requested_baskets: number;
+  default_setting_id: string;
   windows: Array<number | null>; // EIA source start year of each replayed electricity analogue
   draws: number[];
   series: Record<M3Metric, Array<Array<number | null>>>; // [window][year]
@@ -192,7 +200,15 @@ export interface M3Case {
   stats: Record<M3Metric, Record<M3Stat, Array<number | null>>>; // [stat][year]
   cost_proximity: Record<"10" | "20" | "30", number[]>; // windows with posted fee within x% above cost, per year
   cost_proximity_unknown: number[];
-  thresholds: Array<{ measure: "cost_feasible" | "commercial_feasible"; fee_eur: number; histories: M3History[] }>;
+  /** analogues whose capacity is below the requested basket in that December; distinct from "unknown" */
+  not_full_service: number[];
+  thresholds: Array<{ measure: M3Measure; fee_eur: number; histories: M3History[] }>;
+  break_even_overhead: {
+    first_month: string;
+    min_eur: Record<M3FeeKey, Array<number | null>>; // per month
+    max_eur: Record<M3FeeKey, Array<number | null>>;
+    capacity_short_draws: number[];
+  } | null;
 }
 
 export interface M3Event {
@@ -205,37 +221,164 @@ export interface M3Event {
   persistence: number;
   severity: Record<string, number>;
   mechanism: string[];
-  /** key "Owned|mainstream": same-window paired deltas per year (adjusted − baseline), balanced scenario */
+  /** key "Owned|mainstream": same-window paired deltas per year (adjusted − baseline), impacts_scenario */
   impacts: Record<string, Record<"sustainable" | "commercial" | "capacity", Array<number | null>>>;
 }
 
-export interface M3Paths {
-  contract_version: string;
-  label: string;
-  provenance: "CONDITIONAL";
+export interface M3Source {
+  commit: string | null;
+  uncommitted_changes: boolean;
+  baseline_commit: string;
   model_version: string;
-  source: {
-    commit: string | null;
-    baseline_commit: string;
-    mode: "exact" | "sampled";
-    seed: number;
-    library_size: number;
-    draws_per_case: number;
-    deflator: string | null;
-    historical_predictive_validation: "PASS" | "FAIL" | "INCONCLUSIVE";
-    shared_inputs_verified: string[];
-    statistics_recomputed: number;
-  };
+  mode: "exact" | "sampled";
+  seed: number;
+  library_size: number;
+  deflator: string | null;
+  price_level: string;
+  historical_predictive_validation: "PASS" | "FAIL" | "INCONCLUSIVE";
+  shared_inputs_verified: string[];
+  statistics_recomputed: number;
+  ensemble_checks: number;
+}
+
+interface M3Common {
+  contract_version: string;
+  provenance: "CONDITIONAL";
+  source: M3Source;
   years: number[];
   snapshot: string;
   price_level: string;
+  label: string;
+}
+
+export interface M3Scenario {
+  id: string;
+  label: string;
+  annual_speed_gain: number;
+  pass_through: number;
+  scarcity_surcharge: number;
+  events: string[];
+  capital_rate: number | null; // ASSUMED cost of capital of the scenario's structural settings
+}
+
+export interface M3Tier {
+  id: string;
+  label: string;
+  anchor: number;
+  human_sessions: number;
+  agent_jobs: number;
+  overhead: number;
+  margin: number;
+  wtp_ceiling: number;
+  subscribers: number | null;
+}
+
+export type M3ThresholdPair = { first_reached: string | null; last_infeasible: string | null };
+
+export interface M3SensitivityRow {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  year: number;
+  parameter: string;
+  assumed_value: number | string;
+  control: string;
+  baseline: Record<string, number | null>;
+  adjusted: Record<string, number | null>;
+  baseline_thresholds: Record<string, Record<string, M3ThresholdPair>>;
+  adjusted_thresholds: Record<string, Record<string, M3ThresholdPair>>;
+}
+
+export interface M3SamplerRow {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  year: number;
+  metric: string;
+  n: number;
+  seed: number;
+  estimate: number;
+  exact_finite_mean: number;
+  library_size: number;
+  absolute_error: number;
+}
+
+/** m3_paths.json: the default setting, 14 enumerated electricity analogues per case. */
+export interface M3Paths extends M3Common {
   sampling_note: string;
+  default_setting: Record<string, string | number | null>;
   limitations: string[];
-  scenarios: Array<{ id: string; label: string; annual_speed_gain: number; pass_through: number; scarcity_surcharge: number; events: string[] }>;
-  tiers: Array<{ id: string; label: string; anchor: number; human_sessions: number; agent_jobs: number; overhead: number; margin: number; wtp_ceiling: number }>;
+  scenarios: M3Scenario[];
+  tiers: M3Tier[];
   events: M3Event[];
   impacts_scenario: string;
   cases: M3Case[];
-  convergence: Array<{ tier_id: string; n: number; estimate: number; exact_finite_mean: number; absolute_error: number }>;
-  sensitivity: Array<{ basis: "Owned" | "Rental"; tier_id: string; parameter: string; assumed_value: number; baseline: Record<string, number | null>; adjusted: Record<string, number | null> }>;
+  sampler_check: M3SamplerRow[];
+  sampler_check_label: string;
+  sensitivity: M3SensitivityRow[];
 }
+
+/** [first_reached, last_infeasible, number of analogues sharing this monthly history] */
+export type M3EnsembleHistory = [string | null, string | null, number];
+
+export interface M3Setting {
+  id: string;
+  pricing_id: string;
+  pricing_regime: string; // "sticky" | "contestable_low_tier"
+  anchor_indexation: string | null; // nominal_sticky | real_constant | step_reset; null for contestable pricing
+  hicp: number | null;
+  hicp_for_nominal: number | null;
+  contestable_markup: number | null;
+  resale_id: string;
+  resale: string; // "discount" | "market"
+  resale_discount: number | null;
+  overhead_multiplier: number;
+  overhead_eur: number;
+  /** groups of analogue start years with identical paths; group k aligns with sustainable[k] and commercial[k] */
+  windows: number[][];
+  sustainable: number[][]; // [group][year], real EUR
+  commercial: number[][]; // [group][year], real EUR
+  thresholds: Record<M3Measure, Record<M3FeeKey, M3EnsembleHistory[]>>;
+  spell_free: Record<M3Measure, Record<M3FeeKey, boolean>> | null;
+}
+
+export interface M3EnsembleSummary {
+  year: number;
+  grid_points: number;
+  share_cost_feasible: Record<M3FeeKey, number>;
+  share_commercial_feasible: Record<M3FeeKey, number>;
+  share_commercial_feasible_nominal: Record<M3FeeKey, number>;
+  by_pricing_regime: Record<string, { n: number; commercial_feasible: Record<M3FeeKey, number> }>;
+  sustainable_fee_eur: { min: number; p50: number; max: number };
+  commercial_fee_eur: { min: number; p50: number; max: number };
+}
+
+export interface M3EnsembleCase {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  default_setting_id: string;
+  physical: Record<string, { unit_cost: number[]; capacity: number[]; requested: number }>; // by analogue start year
+  settings: M3Setting[];
+  summary: M3EnsembleSummary[];
+}
+
+/** m3_ensemble.json: exhaustive, deterministic enumeration of every declared setting × analogue (~2.5 MB, lazy). */
+export interface M3Ensemble extends M3Common {
+  design: {
+    design: string;
+    enumeration: string;
+    sampling: string | null;
+    settings_per_case: number;
+    analogues: number;
+    cases: number;
+    grid_points_per_case: number;
+    grid_points_total: number;
+    dimensions: Record<string, Array<string | number>>;
+    share_semantics: string;
+  };
+  dimensions: string[];
+  nominal_rule: string;
+  cases: M3EnsembleCase[];
+}
+

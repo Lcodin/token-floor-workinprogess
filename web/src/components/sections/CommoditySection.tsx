@@ -22,7 +22,7 @@ export function CommoditySection() {
   return (
     <section id="commodity" className="relative mx-auto max-w-[1480px] scroll-mt-16 px-5 pt-32 md:px-8">
       <SectionHeader
-        index="06"
+        index="07"
         eyebrow="When does AI become a commodity?"
         title={
           <>
@@ -119,7 +119,7 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
         <Panel ticks title="Sustainability curve" className="lg:col-span-5" meta={<Badge kind="ASSUMED" />}>
           <Curve scen={scen} a={a} basis={basis} eff={eff} />
         </Panel>
-        <Panel ticks title="Feasibility matrix · first month cost-sustainable" className="lg:col-span-7" meta={<Badge kind="CONDITIONAL" />}>
+        <Panel ticks title="Feasibility matrix · first-reached month, cost-sustainable" className="lg:col-span-7" meta={<Badge kind="CONDITIONAL" />}>
           <div className="p-3">
             <Matrix
               replay={`${basis}${eff}`}

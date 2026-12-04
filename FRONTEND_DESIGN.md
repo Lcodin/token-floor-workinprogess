@@ -109,6 +109,8 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
 - Charts render complete.
 - The map draws one static frame with no loop.
 - CSS keyframes (`pulse-ring`, `scan`, `travel`, `blink`) are disabled globally.
+- Use the effect-based `useReducedMotion` from `lib/motion.ts` when the flag changes rendered elements: `motion`'s own
+  hook resolves synchronously on the client and caused a hydration mismatch in the hero strip.
 
 ## 5. Components
 
@@ -130,10 +132,50 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
   - `TrajectoryChart` keeps inference cost, sustainable price and the regime's commercial step price apart.
   - `ReachTable` handles non-monotone reach.
   - `PathField` is a canvas density renderer with additive blending, used for the 24 engine paths.
-- **M3 explorer** (`components/m3/M3Explorer.tsx`): scenario, basis, basket and metric controls; one faint line
+- **M3 explorer** (`components/m3/M3Explorer.tsx`, default setting): scenario, basis, basket and metric (Sustainable,
+  Posted, Posted nominal, Unit cost, Capacity) controls; the scenario's ASSUMED capital rate in the explainer; one faint line
   per historical electricity analogue, min–max range band and median; Dec 2036 dot strip; "what drives the
-  spread" (analogue spread vs scenario spread); non-monotone threshold table; event shocks with mechanism chain
+  spread" (analogue spread vs scenario spread); full-service and capacity-short counts (not-full-service is never
+  shown as unknown); non-monotone threshold table with three measures (cost-feasible, posted real, posted nominal); event shocks with mechanism chain
   and per-year paired-difference bars.
+- **M3 ensemble** (`components/m3/Ensemble.tsx`, helpers in `lib/ensemble.ts`): `EnsembleBlock` lazy-loads
+  `m3_ensemble.json` (~2.5 MB) only when the block is within 600 px of the viewport.
+  - `PathCloud` (canvas): the Monte Carlo-style sequence. Every distinct trajectory of the selection (grid points
+    equal to €0.001 merged, opacity ∝ √weight) appears progressively (fixed-stride draw order, not sampling) → the
+    min–max band across the declared grid emerges → the median over grid points draws on → bundles recolour by
+    overhead with "overhead €X" pills at the per-level Dec-2036 medians (only when overhead separates those medians
+    by ≥ €0.01; otherwise one colour and the caption says so; pills are de-collided). Bundle colours are one neutral
+    steel-blue ramp (`OVERHEAD_RAMP`), never a fee colour, amber, red or emerald. Below 640 px the pills give way to an
+    HTML key under the canvas (swatch + "overhead €1 · €2 · €4"), fading in with the bundle phase (at once under
+    reduced motion) → plan
+    crossings mark (one faint dot per trajectory at its first December ≤ plan). A real median crossing gets a ring,
+    a leader and a dark pill (void at 85%) above the band; a plan the median already meets gets no ring and the pill
+    "median already ≤ €X in Dec 2026" beside the fee label, never "from". Counters (grid points drawn, N distinct
+    trajectories, Dec 2036 min / median / max, share of the declared grid feasible in Dec 2036 and reached at least
+    once, earliest first reached) start at the matching phase. Replay button; the loop runs only while on screen and
+    the tab is visible; reduced motion, a replayed key or leaving mid-sequence draws the final state.
+  - Conventions: posted prices are drawn step-after ("December snapshots; a change is drawn at the snapshot where
+    it is first observed.") with no diagonals, in the cloud, the bands and `ScenarioCompare`; every ensemble and M3
+    chart labels December snapshot positions by year, so the first tick reads 2026 (`TimeChart` `xTicks`). Canvas
+    text uses `canvasMono()` (computed `--font-geist-mono`), never a CSS variable string.
+  - Separation strip "What separates the paths · Dec 2036" (`separation()` in lib): per dimension (overhead,
+    pricing rule, resale, analogue) the median over grid points at each level and the range of those medians,
+    sorted by range. The teaser names the top dimension and explains the €5 share from the design when every
+    overhead level is all-or-nothing ("67% = 2 of the 3 declared overhead levels clear €5").
+  - `EnsembleExplorer` (lab): scenario / basis / basket / metric, plus grid filters Pricing (All · Sticky anchor ·
+    Contestable entrant), Anchor indexation (sticky only), Resale, Overhead. Below: `GridHistogram` (Dec 2036,
+    bar height = share of the declared grid, rising bars, ▲ marks the default setting) and `ScenarioCompare` (three
+    scenarios' bands and medians on one chart with a takeaway sentence giving the gap between medians and each
+    within-scenario spread, never a ratio).
+  - Mobile lab (< 640 px): the grid filters sit in a disclosure "Filter the grid · n active", closed by default,
+    and the enumeration note moves below the canvas.
+  - `EnsembleTeaser` (home §05, §04 grammar): eyebrow "Monte Carlo-style ensemble · M3" (same on `/lab/`), badges
+    at the right of the SectionHeader, panel title "… · grid points · N distinct", controls inside the panel under
+    the title, canvas, then takeaway, then source ("= 16,128 grid points"). Owned / Rental × scenario, sustainable
+    fee, Mainstream; €5 / €10 / €20 shares.
+  - Copy rules: "deterministic enumeration, not random sampling"; "share of the declared grid", never probability
+    or likelihood; "range across the declared grid". Coinciding grid points are drawn once and counted per grid point, and
+    the UI says so. Totals are "grid points", never "paths".
 - **CausalSection**: SVG network of 13 nodes and 19 edges.
   - Edge kinds: identity (solid cyan), model (solid blue) and hypothetical (dotted violet, round caps; fades in
     rather than drawing on, because `pathLength` would overwrite the dash).
@@ -146,9 +188,9 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
 
 | Route | Content |
 |---|---|
-| `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–07 (table below). Below 640 px the hero stacks headline → map (300 px, own block) → CTAs → stats. |
-| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); three-column grid with basis, efficiency and regime controls, load / margin / overhead sliders, metrics, trajectory, 24-path engine field, event list and plan viability; then the M3 explorer as a full-width block with its own heading (chart ≈ 70%, stats ≈ 30%; synced to the preset; empty state if `m3_paths.json` is absent); tornado titled from its own state; "three prices" explainer. |
-| `/research/` | Provenance legend, methodology, sources table, event registry, validation (INCONCLUSIVE), limitations, open questions, reproducibility. |
+| `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–08 (table below). Below 640 px the hero stacks headline → map (300 px, own block) → CTAs → stats. |
+| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); three-column grid with basis, efficiency and regime controls, load / margin / overhead sliders, metrics, trajectory, 24-path engine field, event list and plan viability; then the M3 explorer as a full-width block with its own heading (chart ≈ 70%, stats ≈ 30%; synced to the preset; empty state if `m3_paths.json` is absent); then the M3 scenario ensemble (`#ensemble`, lazy, synced to the preset and lab basis); the tornado's horizon comes from `scenarios.months`; tornado titled from its own state; "three prices" explainer. |
+| `/research/` | Provenance legend, methodology, sources table, event registry, validation (INCONCLUSIVE), M3 ensemble methodology (grid dimensions ASSUMED, analogue windows OBSERVED, default setting, one-at-a-time sensitivity rows, sampler check labelled "not validation evidence", M3 limitations), limitations, open questions, reproducibility. |
 
 | # | Homepage section | Content |
 |---|---|---|
@@ -156,9 +198,12 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
 | 02 | History | Observed USD prices, validation |
 | 03 | Economics | Cost per basket, waterfall, P = max(C_sust, P_clear) |
 | 04 | Trajectories | Engine trajectories |
-| 05 | Causal | Causal explorer |
-| 06 | Commodity | Tiers €5–€100 (three arcs: share of named scenarios reached by Dec 2026 / 2030 / 2036), sustainability curve with cost-ceiling headroom table, feasibility matrix, life × rate heatmap |
-| 07 | Method | Link to methodology (`#method`, in the nav) |
+| 05 | Ensemble | M3 Monte Carlo-style ensemble teaser: path-cloud sequence, shares of the declared grid, link to `/lab/#ensemble` |
+| 06 | Causal | Causal explorer |
+| 07 | Commodity | Tiers €5–€100 (three arcs: share of named scenarios reached by Dec 2026 / 2030 / 2036), sustainability curve with cost-ceiling headroom table, feasibility matrix, life × rate heatmap |
+| 08 | Method | Link to methodology (`#method`, in the nav) |
+
+Section grammar: eyebrow → statement → visual → controls → takeaway → provenance badge and source line.
 
 Lab sliders are limited to parameters that enter the feasibility identity linearly (load, margin, overhead).
 Hardware, energy, life and demand need the engine; a disclosure in the lab explains why.
@@ -178,7 +223,8 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
   - Map base geometry is cached.
   - The fx loop runs only while the map is on screen and the tab is visible.
   - Canvas DPR is capped.
-  - The heaviest payload, `scenarios.json`, is about 300 KB and loads once.
+  - `scenarios.json` (~300 KB) loads once; `m3_paths.json` (~1 MB) loads on `/lab` and near the research M3
+    block; `m3_ensemble.json` (~2.5 MB) loads only when an ensemble block nears the viewport (`useDataset(key, enabled)`).
   - Charts are SVG with memoised scales.
 - **Responsive:** fluid `clamp()` type and map height. `.grid > * { min-width: 0 }` prevents mobile overflow.
   Verified at 390 px with no horizontal scroll.
@@ -189,7 +235,8 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
 
 ## 8. Outstanding
 
-- M3 is wired to engine `776d3f2`, which awaits review; re-run the exporter with `--m3` after any engine change.
+- M3 is wired to contract 2.0.0 (engine `99b7397`, model 3.1.0); re-run the exporter with `--m3 …/exports/v2` after
+  any engine change.
 - Verified geography and capacity data for map nodes (contract, pending §1).
 - Visual regression tests; Lighthouse pass; OG images and social cards before any public launch.
 - The brief referenced two visual-reference screenshots. They were not attached, so the art direction here is

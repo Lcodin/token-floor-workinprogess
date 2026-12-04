@@ -68,7 +68,8 @@ export function Tornado({ rows, unit, replay, domain }: { rows: TornadoRow[]; un
                       dy="0.32em"
                       textAnchor={stacked ? (v >= 0 ? "end" : "start") : v >= 0 ? "start" : "end"}
                       className="num fill-ink-2 text-[10px]"
-                      style={{ opacity: k }}
+                      // Stacked (narrow) layout: end labels sit away from their bar, so they take its colour.
+                      style={{ opacity: k, fill: stacked ? color : undefined }}
                     >
                       {lab}
                     </text>

@@ -6,16 +6,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { type LineSeries, TimeChart } from "@/components/charts/TimeChart";
 import { FEE_COLOR } from "@/components/trajectory";
 import { AnimatedNumber, Badge, Panel, Segmented } from "@/components/ui";
-import type { M3Case, M3Event, M3History, M3Paths } from "@/lib/contract";
+import type { M3Case, M3Event, M3History, M3Measure, M3Paths } from "@/lib/contract";
 import { monthLabel } from "@/lib/format";
 import { useInView, useReducedMotion } from "@/lib/motion";
 
-type Metric = "sustainable" | "commercial" | "unit_cost" | "capacity";
+type Metric = "sustainable" | "commercial" | "commercial_nominal" | "unit_cost" | "capacity";
 type Basis = "Owned" | "Rental";
 
 const METRIC: Record<Metric, { label: string; short: string; color: string; fmt: (v: number) => string }> = {
   sustainable: { label: "Sustainable subscription fee", short: "Sustainable", color: "#3ee6ff", fmt: (v) => `€${v.toFixed(2)}` },
-  commercial: { label: "Conditional posted price", short: "Posted", color: "#e8edf4", fmt: (v) => `€${v.toFixed(2)}` },
+  commercial: { label: "Conditional posted price (real 2026 EUR)", short: "Posted", color: "#e8edf4", fmt: (v) => `€${v.toFixed(2)}` },
+  commercial_nominal: { label: "Conditional posted price (nominal EUR)", short: "Posted nominal", color: "#c9b8ff", fmt: (v) => `€${v.toFixed(2)}` },
   unit_cost: { label: "Inference cost per basket", short: "Unit cost", color: "#34e0a1", fmt: (v) => `€${v.toFixed(3)}` },
   capacity: { label: "Capacity per subscriber", short: "Capacity", color: "#ffb547", fmt: (v) => `${v.toFixed(1)} bk` },
 };
@@ -68,6 +69,7 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
   const c = find(scenario);
   const last = m3.years.length - 1;
   const meta = METRIC[metric];
+  const scen = m3.scenarios.find((s) => s.id === scenario);
   const x = useMemo(() => m3.years.map((y) => new Date(Date.UTC(y, 11, 1))), [m3.years]);
 
   const series: LineSeries[] = useMemo(
@@ -107,7 +109,7 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
       ticks
       title={
         <span className="flex items-center gap-2">
-          <Layers3 size={12} /> Constrained Monte Carlo · M3
+          <Layers3 size={12} /> M3 · default setting · {c.windows.length} analogues
         </span>
       }
       meta={
@@ -125,9 +127,15 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
       </div>
 
       <div className="border-b border-line bg-cyan/[0.03] px-4 py-2 text-[11px] leading-relaxed text-ink-2">
-        <span className="text-cyan">{n} historical electricity analogues</span>, each replayed once under the{" "}
-        <span className="text-ink">{m3.scenarios.find((s) => s.id === scenario)?.label}</span> assumptions. The band is their range, not a probability
-        interval. {m3.price_level}.
+        <span className="text-cyan">{n} historical electricity analogues</span>, each replayed once under the <span className="text-ink">{scen?.label}</span> assumptions at the
+        default setting
+        {typeof scen?.capital_rate === "number" ? (
+          <>
+            {" "}
+            (cost of capital <span className="num text-amber">{(scen.capital_rate * 100).toFixed(0)}%</span>, ASSUMED)
+          </>
+        ) : null}
+        . The band is their range, not a probability interval. {m3.price_level}.
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
@@ -135,6 +143,7 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
           <TimeChart
             ariaLabel={`${meta.label}, ${n} analogues, 2026 to 2036`}
             x={x}
+            xTicks={x}
             series={series}
             bands={[{ id: "range", label: "Range across analogues", lower: c.stats[metric].min, upper: c.stats[metric].max, color: meta.color, opacity: 0.16 }]}
             thresholds={thresholds}
@@ -170,7 +179,7 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
             </div>
           </div>
 
-          <AnalogueStrip values={final} windows={c.windows} fmt={stripFmt} color={meta.color} fees={metric === "sustainable" || metric === "commercial" ? TIER_FEES[tier] ?? [] : []} replay={`${scenario}${basis}${tier}${metric}`} />
+          <AnalogueStrip values={final} windows={c.windows} fmt={stripFmt} color={meta.color} fees={metric === "sustainable" || metric === "commercial" || metric === "commercial_nominal" ? TIER_FEES[tier] ?? [] : []} replay={`${scenario}${basis}${tier}${metric}`} />
 
           <div className="rounded-sm border border-line bg-void/40 p-3 text-[11.5px] leading-relaxed text-ink-2">
             <div className="eyebrow mb-1 text-[9px]!">What drives the spread</div>
@@ -188,14 +197,25 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
           </div>
 
           <div className="space-y-1 text-[11px]">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-mute">Full basket served, Dec 2036</span>
               <span className="num text-ink-2">
                 {fullService}/{n}
               </span>
             </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-mute">Capacity short (not full service), Dec 2036</span>
+              <span className={`num ${c.not_full_service[last] ? "text-red" : "text-ink-2"}`}>
+                {c.not_full_service[last] ?? "—"}/{n}
+              </span>
+            </div>
+            {c.not_full_service.some((k) => k > 0) && (
+              <div className="text-[10.5px] leading-snug text-mute">
+                Capacity short in the December snapshots of {m3.years.filter((_, i) => c.not_full_service[i] > 0).join(", ")}. Those months count as not full service, not as unknown.
+              </div>
+            )}
             {(["10", "20", "30"] as const).map((b) => (
-              <div key={b} className="flex justify-between">
+              <div key={b} className="flex justify-between gap-3">
                 <span className="text-mute">Posted within {b}% of the sustainable fee (full service), Dec 2036</span>
                 <span className="num text-ink-2">
                   {c.cost_proximity[b][last]}/{n}
@@ -211,8 +231,10 @@ export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M
       <EventImpacts m3={m3} basis={basis} tier={tier} />
 
       <div className="border-t border-line px-4 py-3 text-[10.5px] leading-relaxed text-faint">
-        {m3.sampling_note} Source: quantitative engine {m3.source.commit ?? "—"} (baseline {m3.source.baseline_commit}), mode {m3.source.mode}; {m3.source.statistics_recomputed.toLocaleString("en-US")} statistics recomputed from the
-        paths and {m3.source.shared_inputs_verified.length} shared M2 inputs verified byte-identical at export. Historical predictive validation: {m3.source.historical_predictive_validation}.
+        {m3.sampling_note} Source: quantitative engine {m3.source.commit ?? "—"}
+        {m3.source.uncommitted_changes ? " (with uncommitted changes)" : ""}, model {m3.source.model_version}, data contract {m3.contract_version}, baseline {m3.source.baseline_commit}, mode {m3.source.mode};{" "}
+        {m3.source.statistics_recomputed.toLocaleString("en-US")} statistics and {m3.source.ensemble_checks.toLocaleString("en-US")} ensemble checks recomputed at export; {m3.source.shared_inputs_verified.length} shared M2
+        inputs verified byte-identical. Historical predictive validation: {m3.source.historical_predictive_validation}.
       </div>
     </Panel>
   );
@@ -295,38 +317,52 @@ function describe(hs: M3History[], n: number) {
   });
 }
 
+const MEASURES: Array<{ id: M3Measure; label: string }> = [
+  { id: "cost_feasible", label: "Cost-feasible (full basket, sustainable fee ≤ plan)" },
+  { id: "commercial_feasible", label: "Posted ≤ plan · real 2026 EUR · full basket" },
+  { id: "commercial_feasible_nominal", label: "Posted ≤ plan · nominal EUR · full basket" },
+];
+
 function ThresholdTable({ c, n }: { c: M3Case; n: number }) {
   const get = (measure: string, fee: number) => c.thresholds.find((t) => t.measure === measure && t.fee_eur === fee);
   return (
     <div className="overflow-x-auto border-t border-line px-4 py-3">
-      <div className="eyebrow mb-2 text-[9px]!">First month a plan works · monthly, non-monotone</div>
-      <table className="w-full min-w-[560px] text-[12px]">
+      <div className="eyebrow mb-2 text-[9px]!">First month a plan works · monthly, non-monotone · three measures</div>
+      <table className="w-full min-w-[760px] text-[12px]">
         <thead>
           <tr className="text-left font-mono text-[9.5px] uppercase tracking-[0.12em] text-mute">
             <th className="py-1.5 pr-3 font-normal">Plan</th>
-            <th className="py-1.5 pr-3 font-normal">Cost-feasible (capacity and sustainable fee ≤ plan)</th>
-            <th className="py-1.5 font-normal">Posted price ≤ plan, full basket served</th>
+            {MEASURES.map((m) => (
+              <th key={m.id} className="py-1.5 pr-3 font-normal">
+                {m.label}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {ALL_FEES.map((f) => {
-            const cost = get("cost_feasible", f);
-            const comm = get("commercial_feasible", f);
-            return (
-              <tr key={f} className="border-t border-line/70 align-top">
-                <td className="py-2 pr-3">
-                  <span className="num" style={{ color: FEE_COLOR[f] }}>
-                    €{f}
-                  </span>
-                </td>
-                <td className="py-2 pr-3">{cost ? describe(cost.histories, n) : "—"}</td>
-                <td className="py-2">{comm ? describe(comm.histories, n) : "—"}</td>
-              </tr>
-            );
-          })}
+          {ALL_FEES.map((f) => (
+            <tr key={f} className="border-t border-line/70 align-top">
+              <td className="py-2 pr-3">
+                <span className="num" style={{ color: FEE_COLOR[f] }}>
+                  €{f}
+                </span>
+              </td>
+              {MEASURES.map((m) => {
+                const t = get(m.id, f);
+                return (
+                  <td key={m.id} className="py-2 pr-3">
+                    {t ? describe(t.histories, n) : "—"}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
-      <p className="mt-1 text-[10.5px] text-mute">Where analogues disagree, the count of analogues per month is shown in amber. A plan can work and then fail again; spells are listed.</p>
+      <p className="mt-1 text-[10.5px] text-mute">
+        Where analogues disagree, the number of analogues sharing each history is shown in amber. A plan can work and then fail again; spells are listed. Months where the basket is not fully served never count as
+        feasible; months the engine marks unknown are listed separately. The nominal measure applies the ASSUMED HICP path to the real posted price.
+      </p>
     </div>
   );
 }

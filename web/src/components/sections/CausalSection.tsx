@@ -35,7 +35,7 @@ export function CausalSection() {
   return (
     <section id="causal" className="relative mx-auto max-w-[1480px] scroll-mt-16 px-5 pt-32 md:px-8">
       <SectionHeader
-        index="05"
+        index="06"
         eyebrow="Causal explorer"
         title={
           <>

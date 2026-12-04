@@ -8,6 +8,7 @@ import { LAYERS, type LayerId } from "@/content/geo";
 import { ready, useDataset } from "@/lib/data";
 import { defaults, EFF_ZERO, findSeries, sustainable } from "@/lib/econ";
 import { Badge, Stat } from "@/components/ui";
+import { useReducedMotion as useSiteReducedMotion } from "@/lib/motion";
 
 const CHAIN = [
   { k: "Political event", c: "export_loss · gpu_tariff" },
@@ -144,7 +145,8 @@ export function Hero() {
 }
 
 function TransmissionStrip() {
-  const reduced = useReducedMotion();
+  // Effect-based hook: false during hydration, so server and client markup match under reduced motion.
+  const reduced = useSiteReducedMotion();
   return (
     <div className="relative flex items-stretch gap-0">
       {CHAIN.map((c, i) => (

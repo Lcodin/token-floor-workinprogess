@@ -28,6 +28,8 @@ export interface Band {
   upper: Array<number | null>;
   color: string;
   opacity?: number;
+  /** Hold each value until the next point (e.g. December snapshots of a step-reset price). */
+  step?: boolean;
 }
 
 export interface ScatterPoint {
@@ -73,6 +75,8 @@ interface Props {
   yTicks?: number[];
   yFormat?: (v: number) => string;
   xDomain?: [Date, Date];
+  /** Explicit x tick positions, labelled by their UTC year (e.g. December snapshots: first tick under the first point). */
+  xTicks?: Date[];
   height?: number;
   replay?: unknown;
   duration?: number;
@@ -131,6 +135,7 @@ export function TimeChart({
   yTicks,
   yFormat = (v) => v.toFixed(0),
   xDomain,
+  xTicks,
   height = 320,
   replay = 0,
   duration = DUR.chart,
@@ -169,7 +174,7 @@ export function TimeChart({
   }, [series, bands, points, thresholds, yDomain, yLog, ih]);
 
   const ticks = yTicks ?? (ys.ticks as (n: number) => number[])(5);
-  const xticks = xs.ticks(width < 520 ? 4 : 8);
+  const xticks = xTicks ? xTicks.filter((_, i) => width >= 520 || i % 2 === 0) : xs.ticks(width < 520 ? 4 : 8);
   const clipW = iw * ease.inOutQuart(p);
   const headX = clipW;
 
@@ -219,7 +224,7 @@ export function TimeChart({
       .y1((v) => ys(v as number))
       .curve(step ? curveStepAfter : curveMonotoneX)(vals) ?? "";
 
-  const bandPath = (lo: Array<number | null>, up: Array<number | null>) => {
+  const bandPath = (lo: Array<number | null>, up: Array<number | null>, step?: boolean) => {
     const mid = lo.map((l, i) => (l === null || up[i] === null ? null : ((l as number) + (up[i] as number)) / 2));
     const L = lo.map((l, i) => (l === null || mid[i] === null ? null : (mid[i] as number) - ((mid[i] as number) - l) * pBand));
     const U = up.map((u, i) => (u === null || mid[i] === null ? null : (mid[i] as number) + (u - (mid[i] as number)) * pBand));
@@ -229,7 +234,7 @@ export function TimeChart({
         .x((_, i) => xs(x[i]))
         .y0((_, i) => ys(L[i] as number))
         .y1((_, i) => ys(U[i] as number))
-        .curve(curveMonotoneX)(L as number[]) ?? ""
+        .curve(step ? curveStepAfter : curveMonotoneX)(L as number[]) ?? ""
     );
   };
 
@@ -337,7 +342,7 @@ export function TimeChart({
 
             <g clipPath={`url(#c${clipId})`}>
               {bands.map((b, i) => (
-                <path key={b.id} d={bandPath(bv[i * 2] ?? b.lower, bv[i * 2 + 1] ?? b.upper)} fill={b.color} opacity={(b.opacity ?? 0.14) * pBand} />
+                <path key={b.id} d={bandPath(bv[i * 2] ?? b.lower, bv[i * 2 + 1] ?? b.upper, b.step)} fill={b.color} opacity={(b.opacity ?? 0.14) * pBand} />
               ))}
               {series.map((s, i) =>
                 s.area ? <path key={`a${s.id}`} d={sArea(sv[i] ?? s.values, s.step)} fill={`url(#g${clipId}${s.id})`} style={{ opacity: pBand }} /> : null,

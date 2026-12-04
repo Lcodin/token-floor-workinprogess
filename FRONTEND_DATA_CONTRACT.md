@@ -1,15 +1,15 @@
-# TOKEN-FLOOR · Frontend data contract (v1.1.0)
+# TOKEN-FLOOR · Frontend data contract (v2.0.0)
 
 The interface between the quantitative engine and the public website in `web/`. The frontend never imports
 `src/token_floor` and never runs a simulation. It reads static JSON produced by one read-only exporter.
 
 ```
-data/processed/{m2,m2_1,m2_2,m2_3} + config/m2_2_events.json      exports/v1 (M3, QUANT_DATA_CONTRACT.md)
-        │  python web/scripts/export_frontend_data.py [--m3 …/exports/v1]   (stdlib only, read-only)
+data/processed/{m2,m2_1,m2_2,m2_3} + config/m2_2_events.json      exports/v2 (M3, QUANT_DATA_CONTRACT.md 2.0.0)
+        │  python web/scripts/export_frontend_data.py [--m3 …/exports/v2]   (stdlib only, read-only)
         │                                          └─ web/scripts/m3_bridge.py
         ▼
-web/public/data/{meta,history,scenarios,life,market,sensitivity,m3_paths}.json
-        │  fetch() at runtime, cached per session (web/src/lib/data.ts)
+web/public/data/{meta,history,scenarios,life,market,sensitivity,m3_paths,m3_ensemble}.json
+        │  fetch() at runtime, cached per session (web/src/lib/data.ts); m3_ensemble only when its block nears the viewport
         ▼
 React components (types in web/src/lib/contract.ts)
 ```
@@ -22,16 +22,18 @@ React components (types in web/src/lib/contract.ts)
 - **Every file declares provenance** (`OBSERVED` or `CONDITIONAL`) and carries the engine's own label text.
 - **No probabilities.** Scenario envelopes are ranges across named what-ifs, never probability bands.
 - **Versioning.** Bump `contract_version` (semver) whenever a field is renamed or removed; additive fields are a
-  minor bump. `contract.ts` must change in the same commit.
+  minor bump. `contract.ts` must change in the same commit. The M3 files (`m3_paths`, `m3_ensemble`) are checked
+  by major only: `web/src/lib/data.ts` accepts any `2.x` (e.g. the planned additive `2.1.0`) and refuses another
+  major with an explicit "missing" state, never silent zeros.
 
 ## Regeneration
 
 ```bash
 python web/scripts/export_frontend_data.py      # from the repo root, or `npm run data` inside web/
-python web/scripts/export_frontend_data.py --m3 ../token-floor/.worktrees/quant-m3-codex/exports/v1   # refresh M3
+python web/scripts/export_frontend_data.py --m3 ../token-floor/.worktrees/quant-m3-codex/exports/v2   # refresh M3
 ```
 
-Without `--m3` (and with no `exports/v1` in this tree) the committed `m3_paths.json` is kept unchanged.
+Without `--m3` (and with no `exports/v2` in this tree) the committed `m3_paths.json` and `m3_ensemble.json` are kept unchanged.
 
 Run it after any change to `data/processed/**` or `config/m2_2_events.json`. The output is committed so the site
 builds without Python.
@@ -94,48 +96,112 @@ initial/final/min/max required EUR per subscriber-month, initial capacity, and `
 `rows[]` from `data/processed/m2_2/sensitivity.csv`: `basis`, `parameter`, `value`, `provenance`, `fee_eur`,
 `first_reached`, `feasible_every_month_from`. Drives the lab tornado.
 
-### `m3_paths.json` (M3 constrained Monte Carlo, CONDITIONAL), contract 1.1.0
-Produced by `web/scripts/m3_bridge.py` from the quantitative exports `exports/v1` (QUANT_DATA_CONTRACT.md). The
-bridge never imports the engine. Before writing, it aborts if any of these fails:
-1. every statistic in `trajectories.json` (n, min, p05, p50, p95, max, mean per case, year and metric) is
-   recomputed from `paths.json` with draw multiplicities (7,392 checks at engine `776d3f2`);
-2. the M2 inputs M3 was built on (SHA-256 in `metadata.json`) are byte-identical to this repo's files, so the
-   M2.2 and M3 panels describe the same engine (9 files);
-3. scenario, tier and event identifiers resolve across datasets.
+### M3 files (contract 2.0.0, CONDITIONAL)
+Both files are produced by `web/scripts/m3_bridge.py` (the source of truth for their shape) from the quantitative
+exports `exports/v2` (QUANT_DATA_CONTRACT.md 2.0.0, model 3.1.0). The bridge never imports the engine. Before
+writing, it aborts if any of these fails:
+1. every statistic in `trajectories.json` (n, min, p05, p50, p95, max, mean per case, year and metric) recomputes
+   from `paths.json` with draw multiplicities (10,164 checks at engine `99b7397`);
+2. every ensemble grid share (three threshold measures × four plans, overall and by pricing regime) and every fee
+   min / median / max in `ensemble_summary` recomputes from `ensemble_paths` + `ensemble_physical` (3,432 checks);
+3. the ensemble's default setting reproduces the default-setting panel paths;
+4. the M2 inputs M3 was built on (SHA-256 in `metadata.json`) are byte-identical to this repo's files (9 files);
+5. identifiers resolve and the grid is complete (settings × analogues = grid points).
 
-Schema (TypeScript `M3Paths` in `web/src/lib/contract.ts`):
+**Price level.** Money is real EUR at 2026 prices (euro-area HICP deflator), net of VAT. Fields named `…nominal…`
+apply the ASSUMED HICP path: `nominal = real × (1 + hicp_for_nominal)^((12 × (year − 2026) + 11) / 12)`.
+Years are December snapshots; threshold histories keep monthly resolution.
+
+#### `m3_paths.json`: the default setting (TypeScript `M3Paths`)
 
 ```jsonc
 {
-  "contract_version": "1.1.0", "label": "…", "provenance": "CONDITIONAL", "model_version": "…",
-  "source": { "commit", "baseline_commit", "mode": "exact", "seed", "library_size", "draws_per_case",
-              "deflator", "historical_predictive_validation": "INCONCLUSIVE",
-              "shared_inputs_verified": [], "statistics_recomputed": 7392 },
-  "years": [2026, …, 2036],            // December snapshots; thresholds keep monthly resolution
-  "snapshot", "price_level", "sampling_note", "limitations": [],
-  "scenarios": [{ "id", "label", "annual_speed_gain", "pass_through", "scarcity_surcharge", "events" }],
-  "tiers": [{ "id", "label", "anchor", "human_sessions", "agent_jobs", "overhead", "margin", "wtp_ceiling" }],
-  "events": [{ "id", "label", "start_month", "ramp_months", "duration_months", "recovery_months", "persistence",
-               "severity": {}, "mechanism": [],
-               "impacts": { "Owned|mainstream": { "sustainable": [], "commercial": [], "capacity": [] } } }],
-  "impacts_scenario": "balanced",      // impacts = mean over analogues of (with event − without), per year
-  "cases": [{
-    "scenario_id", "basis": "Owned" | "Rental", "tier_id", "requested_baskets",
-    "windows": [2001, …], "draws": [1, …],                  // one historical electricity analogue per row
-    "series": { "sustainable" | "commercial" | "unit_cost" | "capacity": [[/* per year */]] },  // [window][year]
+  "contract_version": "2.0.0", "provenance": "CONDITIONAL", "label", "sampling_note", "snapshot", "price_level",
+  "source": { "commit", "uncommitted_changes", "baseline_commit", "model_version": "3.1.0", "mode": "exact", "seed",
+              "library_size": 14, "deflator", "price_level", "historical_predictive_validation": "INCONCLUSIVE",
+              "shared_inputs_verified": [], "statistics_recomputed", "ensemble_checks" },
+  "years": [2026, …, 2036],
+  "default_setting": { "pricing_regime": "sticky", "anchor_indexation": "nominal_sticky", "hicp": 0.02,
+                       "resale": "discount", "resale_discount": 0, … },
+  "limitations": [],
+  "scenarios": [{ "id", "label", "annual_speed_gain", "pass_through", "scarcity_surcharge", "events", "capital_rate" }],
+  "tiers": [{ "id", "label", "anchor", "human_sessions", "agent_jobs", "overhead", "margin", "wtp_ceiling", "subscribers" }],
+  "events": [{ …, "impacts": { "Owned|mainstream": { "sustainable", "commercial", "capacity": [/* per year */] } } }],
+  "impacts_scenario": "balanced",
+  "cases": [{                                                  // 3 scenarios × 2 bases × 2 tiers = 12
+    "scenario_id", "basis", "tier_id", "requested_baskets", "default_setting_id",
+    "windows": [2001, …, 2014], "draws": [1, …],              // one historical electricity analogue per row
+    "series": { "sustainable" | "commercial" | "commercial_nominal" | "unit_cost" | "capacity" | "capacity_share"
+                | "resale_shortfall": [[/* per year */]] },  // [window][year]
     "full_service": [[true, …]],
     "stats": { "<metric>": { "min", "p05", "p50", "p95", "max", "mean": [/* per year */] } },
-    "cost_proximity": { "10" | "20" | "30": [/* windows with posted fee within x% of cost, per year */] },
-    "cost_proximity_unknown": [],                             // capacity-short years, not counted
-    "thresholds": [{ "measure": "cost_feasible" | "commercial_feasible", "fee_eur",
-                     "histories": [{ "first_reached", "last_infeasible", "infeasible_spells", "unknown_months", "draws" }] }]
+    "cost_proximity": { "10" | "20" | "30": [] }, "cost_proximity_unknown": [],
+    "not_full_service": [],                                   // analogues short of capacity; NOT the same as unknown
+    "thresholds": [{ "measure": "cost_feasible" | "commercial_feasible" | "commercial_feasible_nominal", "fee_eur",
+                     "histories": [{ "first_reached", "last_infeasible", "infeasible_spells",
+                                     "feasible_every_month_from", "unknown_months", "draws" }] }],
+    "break_even_overhead": { "first_month", "min_eur": { "5" | "10" | "20" | "100": [/* per month */] }, "max_eur",
+                             "capacity_short_draws": [] }
   }],
-  "convergence": [], "sensitivity": []
+  "sampler_check": [{ "scenario_id", "basis", "tier_id", "year", "metric", "n", "seed", "estimate",
+                      "exact_finite_mean", "library_size", "absolute_error" }],
+  "sampler_check_label": "Sampler sanity check, not validation evidence",
+  "sensitivity": [{ "scenario_id", "basis", "tier_id", "year", "parameter", "assumed_value", "control",
+                    "baseline", "adjusted",                   // unit_cost / sustainable / commercial (+ nominal) EUR
+                    "baseline_thresholds", "adjusted_thresholds" }]   // measure → fee → { first_reached, last_infeasible }
 }
 ```
 
-Reading rules the lab follows: the band is the min–max **range across analogues**, never a probability interval;
-thresholds are non-monotone (first reached, spells, "not by Dec 2036"); scenarios are unweighted.
+#### `m3_ensemble.json`: the exhaustive scenario ensemble (TypeScript `M3Ensemble`, ~2.5 MB, loaded lazily)
+
+```jsonc
+{
+  "contract_version": "2.0.0", "provenance": "CONDITIONAL", "label", "source", "years", "snapshot", "price_level",
+  "design": { "design", "enumeration": "exhaustive", "sampling": null, "settings_per_case": 96, "analogues": 14,
+              "cases": 12, "grid_points_per_case": 1344, "grid_points_total": 16128,
+              "dimensions": { "pricing": [8 ids], "resale": ["d0", "d10", "d50", "market"],
+                              "overhead_multiplier": [0.5, 1, 2] },
+              "share_semantics": "share of the declared grid; depends on grid design; not a probability" },
+  "dimensions": ["pricing_id", "pricing_regime", "anchor_indexation", "hicp", "hicp_for_nominal",
+                 "contestable_markup", "resale_id", "resale", "resale_discount", "overhead_multiplier", "overhead_eur"],
+  "nominal_rule": "nominal = real x (1 + hicp_for_nominal)^((12*(year-2026)+11)/12)",
+  "cases": [{
+    "scenario_id", "basis", "tier_id", "default_setting_id",
+    "physical": { "2001": { "unit_cost": [], "capacity": [], "requested" }, … },   // per analogue start year
+    "settings": [{                                            // 96 per case
+      "id", <the dimensions above>,
+      "windows": [[2001], [2002], …],                         // groups of analogues with identical paths
+                                                              // (Rental: one group of 14, since quotes include power)
+      "sustainable": [[/* per year */]], "commercial": [[]],  // [group][year], real EUR
+      "thresholds": { "<measure>": { "5" | "10" | "20" | "100": [[first_reached, last_infeasible, analogues]] } },
+      "spell_free": { "<measure>": { "<fee>": true } }
+    }],
+    "summary": [{ "year", "grid_points", "share_cost_feasible", "share_commercial_feasible",
+                  "share_commercial_feasible_nominal", "by_pricing_regime": { "sticky" | "contestable_low_tier":
+                  { "n", "commercial_feasible": {} } }, "sustainable_fee_eur": { "min", "p50", "max" },
+                  "commercial_fee_eur": { "min", "p50", "max" } }]
+  }]
+}
+```
+
+Pricing dimension: five sticky-anchor rules (real constant; nominal at HICP 2% / 3%; step reset at HICP 2% / 3%)
+and three contestable-entrant rules (cost + 20% / 50% / 100%). The contestable entrant is a cost-plus rule for an
+ASSUMED entrant, not market evidence; anchor indexation and HICP are not crossed with it.
+
+Reading rules the site follows:
+- the band is the min–max **range across the declared grid** (or across analogues in the panel), never a
+  probability interval; the median is the median over grid points, each setting × analogue counted once;
+- distinct trajectories: grid points whose December values agree to €0.001 are one trajectory, drawn once with
+  opacity ∝ √(number of grid points); the weights sum to the case's grid points (e.g. Balanced · Owned · Mainstream:
+  126 distinct sustainable / 139 posted of 1,344; Rental 9; Scarcity · Rental 3). The UI prints "N distinct
+  trajectories" and a note, built from the data, naming the dimensions that never move the selected metric;
+- a "grid point" is setting × analogue (16,128 in total); it is never called a "path";
+- "share of the declared grid" is a count over grid points; it changes if the grid changes and is never called a
+  probability or likelihood. The browser's "feasible in Dec 2036" share (first reached, and last infeasible month
+  before the final month) reproduces `summary[-1].share_*` exactly for all 12 cases unfiltered;
+- thresholds are non-monotone (first reached, spells, "not by Dec 2036"); months short of capacity are "not full
+  service", distinct from "unknown";
+- the default setting is marked wherever the ensemble is shown, because it reproduces `m3_paths.json`.
 
 ## Pending interfaces: what Codex needs to provide
 

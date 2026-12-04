@@ -4,6 +4,7 @@ import { BookOpen } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AnimatedNumber, Badge, Loading, Panel, ProvenanceLegend, Reveal, Segmented } from "@/components/ui";
 import { PROVIDER_COLOR } from "@/components/sections/HistorySection";
+import { M3Method } from "./M3Method";
 import { ready, useDataset } from "@/lib/data";
 
 const LOGIC = [
@@ -31,7 +32,7 @@ const OPEN = [
   "No within-series list-price change is observed, so persistence and trend baselines cannot be discriminated.",
   "Numerical allowances exist only on a few help-page snapshots; realised usage is unknown.",
   "Coverage is thin for Perplexity, xAI and Microsoft.",
-  "Costs, margins and elasticities are unidentified, so M3 replays only one observed input (owned-fleet electricity, 14 historical analogues). Its ranges are not probabilities, and its predictive validation is INCONCLUSIVE.",
+  "Costs, margins and elasticities are unidentified, so M3 replays only one observed input (owned-fleet electricity, 14 historical analogues) and enumerates a declared grid of ASSUMED settings. Its ranges and grid shares are not probabilities, and its predictive validation is INCONCLUSIVE.",
   "Map reference locations need dated primary sources before any capacity figure can be attached.",
 ];
 
@@ -208,15 +209,19 @@ export function Research() {
         </div>
       </Block>
 
-      <Block n="05" title="Model limitations">
+      <Block n="05" title="M3 scenario ensemble · methodology" right={<div className="flex gap-1.5"><Badge kind="CONDITIONAL" /><Badge kind="ASSUMED" /></div>}>
+        <M3Method />
+      </Block>
+
+      <Block n="06" title="Model limitations">
         <List items={LIMITS} color="#ffb547" />
       </Block>
 
-      <Block n="06" title="Unresolved research questions">
+      <Block n="07" title="Unresolved research questions">
         <List items={OPEN} color="#3ee6ff" />
       </Block>
 
-      <Block n="07" title="Reproducibility">
+      <Block n="08" title="Reproducibility">
         <Panel className="p-5">
           <pre className="num overflow-x-auto text-[12px] leading-relaxed text-ink-2">{`# backend (Python 3.11+, no network needed for the frozen analysis)
 python scripts/run_m2_2.py          # deterministic event simulator -> data/processed/m2_2
@@ -243,7 +248,7 @@ function Block({ n, title, right, children }: { n: string; title: string; right?
   return (
     <section className="mb-14">
       <Reveal>
-        <div className="mb-5 flex items-end justify-between gap-4 border-b border-line pb-3">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
           <h2 className="flex items-baseline gap-4 font-display text-3xl">
             <span className="num text-sm text-cyan">{n}</span>
             {title}

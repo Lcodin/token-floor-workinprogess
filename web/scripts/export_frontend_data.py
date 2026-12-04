@@ -11,11 +11,12 @@ from exported per-month unit costs. Before writing, this script recomputes every
 data/processed/m2_2/summary.json from paths.csv and aborts on any mismatch, so the browser identity is proven
 equal to the engine's at the default assumptions.
 
-Usage (from the repository root or web/):  python web/scripts/export_frontend_data.py [--m3 PATH/TO/exports/v1]
+Usage (from the repository root or web/):  python web/scripts/export_frontend_data.py [--m3 PATH/TO/exports/v2]
 
-M3: with --m3 (default: <repo>/exports/v1 when present) the M3 quantitative exports are reshaped into
-m3_paths.json by m3_bridge.py, which recomputes every statistic and verifies shared M2 inputs before writing.
-Without exports an existing m3_paths.json is kept unchanged.
+M3: with --m3 (default: <repo>/exports/v2 when present) the M3 quantitative exports (contract 2.0.0) are
+reshaped into m3_paths.json (default-setting panel) and m3_ensemble.json (exhaustive scenario ensemble) by
+m3_bridge.py, which recomputes statistics and grid shares and verifies shared M2 inputs before writing.
+Without exports the existing M3 files are kept unchanged.
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-CONTRACT_VERSION = "1.1.0"
+CONTRACT_VERSION = "2.0.0"
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 CONFIG = ROOT / "config"
@@ -216,16 +217,17 @@ def main() -> None:
     import m3_bridge
 
     parser = argparse.ArgumentParser(description="Export the frontend data contract.")
-    parser.add_argument("--m3", type=Path, default=ROOT / "exports" / "v1",
+    parser.add_argument("--m3", type=Path, default=ROOT / "exports" / "v2",
                         help="Folder with the M3 exports (QUANT_DATA_CONTRACT.md); skipped when absent")
     args = parser.parse_args()
     print(f"Exporting frontend data contract v{CONTRACT_VERSION} from {ROOT}")
     m3 = None
     if (args.m3 / "metadata.json").exists():
-        m3 = m3_bridge.build(args.m3, ROOT)
-        print(f"  M3: {m3['source']['statistics_recomputed']} statistics recomputed from paths; shared M2 inputs "
-              f"verified: {len(m3['source']['shared_inputs_verified'])}")
+        m3, ensemble = m3_bridge.build(args.m3, ROOT)
+        print(f"  M3: {m3['source']['statistics_recomputed']} statistics and {m3['source']['ensemble_checks']} ensemble "
+              f"checks recomputed; shared M2 inputs verified: {len(m3['source']['shared_inputs_verified'])}")
         write_json("m3_paths.json", m3)
+        write_json("m3_ensemble.json", ensemble)
     elif (OUT / "m3_paths.json").exists():
         # Keep the committed, already-verified M3 export rather than deleting it (it is not rebuilt from data/processed).
         m3 = json.loads((OUT / "m3_paths.json").read_text(encoding="utf-8"))
@@ -243,11 +245,15 @@ def main() -> None:
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "source_commit": git_commit(),
         "milestones": {"M2.1": "complete", "M2.2": "complete", "M2.3": "complete",
-                       "M3": (f"built at {m3['source']['commit']}, awaiting review" if m3 else "not available")},
+                       "M3": (("M3 v2 at " + str(m3['source']['commit'])
+                               + (" + uncommitted changes" if m3['source'].get('uncommitted_changes') else ""))
+                              if m3 else "not available")},
         "files": {"history.json": "M2.1 + M2.3 validation", "scenarios.json": "M2.2 deterministic paths",
                   "life.json": "M2.3 life x capital-rate sweep", "market.json": "M2 comparative statics",
                   "sensitivity.json": "M2.2 one-at-a-time sensitivity",
-                  "m3_paths.json": "M3 conditional Monte Carlo (exports/v1)" if m3 else None},
+                  "m3_paths.json": "M3 default-setting analogue panel (exports/v2)" if m3 else None,
+                  "m3_ensemble.json": ("M3 exhaustive scenario ensemble (exports/v2)"
+                                       if m3 and (OUT / "m3_ensemble.json").exists() else None)},
     })
 
 

@@ -31,7 +31,7 @@ export function Footer() {
           <div>Data contract v{m?.contract_version ?? "—"}</div>
           <div>Backend commit {m?.source_commit ?? "—"}</div>
           <div>Exported {m ? new Date(m.generated_at).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "—"}</div>
-          <div>M3 Monte Carlo: {m?.milestones?.M3 ?? "—"}</div>
+          <div>M3 ensemble: {m?.milestones?.M3 ?? "—"}</div>
           <div className="pt-2 text-faint">Map geometry: Natural Earth via world-atlas</div>
         </div>
       </div>

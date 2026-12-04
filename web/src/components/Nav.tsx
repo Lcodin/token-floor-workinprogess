@@ -10,6 +10,7 @@ const HOME_SECTIONS = [
   { id: "history", label: "History" },
   { id: "economics", label: "Economics" },
   { id: "trajectories", label: "Trajectories" },
+  { id: "ensemble", label: "Ensemble" },
   { id: "causal", label: "Causal" },
   { id: "commodity", label: "Commodity" },
   { id: "method", label: "Method" },
