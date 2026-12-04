@@ -98,6 +98,12 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   MINOR findings and gives a verdict. It also runs market scans.
 - **Economist** (`.claude/agents/economist.md`) covers interest rates and macro channels. It writes opinionated
   memos to QuantReviewer, who turns them into findings.
+- **FrontendDirector** (`.claude/agents/frontend-director.md`) audits the rendered site (`web/`) against
+  `prompts/05_FRONTEND_BRIEF.md` for clarity, brief fidelity, wow, structure, symmetry and honesty. It never
+  edits code; it issues prioritized DIRECTIVES.
+- **FrontendBuilder** (`.claude/agents/frontend-builder.md`) implements those DIRECTIVES in `web/` only and
+  returns a BUILD NOTE. Frontend cycle: Director audit → Builder → Director re-check → commit. The main session
+  forwards the DIRECTIVES and BUILD NOTE verbatim.
 - **Cycle:** build → review → fix → second review → commit. The main session dispatches parallel workers;
   subagents cannot spawn subagents.
 - **Codex** reads AGENTS.md, which points here. **Claude Code** reads CLAUDE.md, which imports this file. Do not
