@@ -216,3 +216,9 @@ Owner-approved in DECISIONS #44; design #49-#53; **not committed**, awaiting Qua
 
 Next: QuantReviewer, commit by the main session, then the owner decides on M5 (ABM) and whether to collect cloud
 revenue / capacity data to identify the investment response.
+
+## Update · M5 pre-registration frozen (5 Dec 2026)
+- Tag `m5-prereg-v1` → commit 2ab9bc2f4eb846a8c155132c4c1d2f606e91b0b0 (branch quant-m3-codex).
+- Manifest sha256 (config/m5_prereg_manifest.json): aacf2be110d4bb63c6bd9f3b28e0887ddd6f9765655274bee056276a6b8ccce9.
+- Full suite at the freeze: 214 tests OK (2 skipped before tagging; the tag-blob comparison now runs).
+- Next: M5 phase 2 (build the ABM against the frozen criteria, then score with scripts/score_m5.py).
