@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------------------------
+   TOKEN-FLOOR design tokens. See FRONTEND_DESIGN.md. One palette, semantic names only.
+   --------------------------------------------------------------------------------------------- */
+@theme {
+  --color-void: #060910;
+  --color-deep: #0b111c;
+  --color-panel: #101927;
+  --color-panel-2: #142033;
+  --color-line: #1c2a3f;
+  --color-line-2: #26374f;
+
+  --color-ink: #e8edf4;
+  --color-ink-2: #aab6c6;
+  --color-mute: #6f7f95;
+  --color-faint: #45546a;
+
+  --color-cyan: #3ee6ff;
+  --color-cyan-dim: #1fa9c4;
+  --color-blue: #2f6bff;
+  --color-blue-deep: #16307a;
+  --color-emerald: #34e0a1;
+  --color-amber: #ffb547;
+  --color-red: #ff5c6c;
+  --color-violet: #9c8cff;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --glow-cyan: 0 0 24px rgb(62 230 255 / 0.28);
+}
+
+html {
+  background: var(--color-void);
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(62 230 255 / 0.3);
+  color: #fff;
+}
+
+/* Grid items may shrink below their content; wide charts scroll inside their own panel. */
+.grid > * {
+  min-width: 0;
+}
+
+/* Tabular figures everywhere numbers matter; prevents layout shift on animated values. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.01em;
+}
+
+/* Fine coordinate grid used as the page atmosphere. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(62 230 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(62 230 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgb(170 182 198 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(170 182 198 / 0.045) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Panels: hairline border, faint inner highlight, restrained glass. Small radius by design. */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgb(20 32 51 / 0.72), rgb(16 25 39 / 0.72));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 20px 60px -30px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(10px);
+}
+
+/* Pointer-following illumination; position set by usePointerGlow via CSS vars. */
+.glow-follow {
+  --mx: 50%;
+  --my: 50%;
+}
+.glow-follow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(62 230 255 / 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out-expo);
+}
+.glow-follow:hover::before {
+  opacity: 1;
+}
+
+/* Corner ticks: the platform's signature framing device (instrument reticle). */
+.ticks {
+  position: relative;
+}
+.ticks::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--color-cyan), var(--color-cyan)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--color-cyan), var(--color-cyan)) bottom right / 1px 10px no-repeat;
+  opacity: 0.55;
+}
+
+.hatch-demo {
+  background-image: repeating-linear-gradient(135deg, rgb(255 92 108 / 0.09) 0 6px, transparent 6px 14px);
+}
+.hatch-illustrative {
+  background-image: repeating-linear-gradient(135deg, rgb(111 127 149 / 0.12) 0 4px, transparent 4px 10px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* Range input styling */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--color-cyan) var(--fill, 50%), var(--color-line-2) var(--fill, 50%));
+}
+input[type="range"].slider::-moz-range-track {
+  height: 2px;
+  background: var(--color-line-2);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 2px;
+  background: var(--color-cyan);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: var(--color-void);
+  border: 1.5px solid var(--color-cyan);
+  box-shadow: 0 0 0 4px rgb(62 230 255 / 0.1), var(--glow-cyan);
+  transition: transform 160ms var(--ease-out-expo);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color-void);
+  border: 1.5px solid var(--color-cyan);
+}
+input[type="range"].slider:active::-webkit-slider-thumb {
+  transform: scale(1.3);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.live-dot { animation: blink 1.6s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
