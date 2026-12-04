@@ -97,8 +97,11 @@ reached, last infeasible month and spells, never as "feasible from".
 - **Trajectory** (`components/trajectory.tsx`):
   - `TrajectoryChart` keeps inference cost, sustainable price and the regime's commercial step price apart.
   - `ReachTable` handles non-monotone reach.
-  - `PathField` is a canvas density renderer with additive blending, used for both the 24 engine paths and the
-    synthetic M3 preview.
+  - `PathField` is a canvas density renderer with additive blending, used for the 24 engine paths.
+- **M3 explorer** (`components/m3/M3Explorer.tsx`): scenario, basis, basket and metric controls; one faint line
+  per historical electricity analogue, min–max range band and median; Dec 2036 dot strip; "what drives the
+  spread" (analogue spread vs scenario spread); non-monotone threshold table; event shocks with mechanism chain
+  and per-year paired-difference bars.
 - **CausalSection**: SVG network of 13 nodes and 19 edges.
   - Edge kinds: identity (solid), model (dashed) and hypothetical (dotted violet).
   - Selecting a node lights its upstream and downstream paths, with CSS `offset-path` pulses.
@@ -109,7 +112,7 @@ reached, last infeasible month and spells, never as "feasible from".
 | Route | Content |
 |---|---|
 | `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–07 (table below). |
-| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); basis, efficiency and regime controls; load, margin and overhead sliders; metrics; trajectory; 24-path engine field; M3 panel (empty state + SYNTHETIC preview); tornado; "three prices" explainer. |
+| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); basis, efficiency and regime controls; load, margin and overhead sliders; metrics; trajectory; 24-path engine field; M3 explorer (synced to the preset; empty state if `m3_paths.json` is absent); tornado; "three prices" explainer. |
 | `/research/` | Provenance legend, methodology, sources table, event registry, validation (INCONCLUSIVE), limitations, open questions, reproducibility. |
 
 | # | Homepage section | Content |
@@ -150,8 +153,8 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
 
 ## 8. Outstanding
 
-- M3 distribution: waiting for `m3_paths.json` (contract §1).
-- Verified geography and capacity data for map nodes (contract §2).
+- M3 is wired to engine `776d3f2`, which awaits review; re-run the exporter with `--m3` after any engine change.
+- Verified geography and capacity data for map nodes (contract, pending §1).
 - Visual regression tests; Lighthouse pass; OG images and social cards before any public launch.
 - The brief referenced two visual-reference screenshots. They were not attached, so the art direction here is
   original.

@@ -1,12 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { FlaskConical, Layers3, Sparkles } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { Histogram, Tornado, type TornadoRow } from "@/components/charts/Small";
+import { Tornado, type TornadoRow } from "@/components/charts/Small";
 import { AnimatedNumber, Badge, Disclosure, EmptyState, Loading, Panel, ReplayButton, Segmented, Slider, Switch } from "@/components/ui";
-import { envelopeFor, FEE_COLOR, PathField, ReachTable, SCENARIO_GROUPS, TrajectoryChart } from "@/components/trajectory";
-import type { Scenarios, Sensitivity } from "@/lib/contract";
+import { M3Explorer } from "@/components/m3/M3Explorer";
+import { envelopeFor, PathField, ReachTable, SCENARIO_GROUPS, TrajectoryChart } from "@/components/trajectory";
+import type { M3Paths, Scenarios, Sensitivity } from "@/lib/contract";
 import { ready, useDataset } from "@/lib/data";
 import { type Assumptions, defaults, EFF_30, EFF_ZERO, findSeries, inferenceCost, reach, sustainable } from "@/lib/econ";
 import { monthsBetween } from "@/lib/format";
@@ -30,10 +30,10 @@ export function Lab() {
   const sens = ready(useDataset("sensitivity"));
   const m3 = useDataset("m3_paths");
   if (!scen || !sens) return <Loading />;
-  return <LabBody scen={scen} sens={sens} m3Available={m3.status === "ready"} />;
+  return <LabBody scen={scen} sens={sens} m3={m3.status === "ready" ? m3.data : null} />;
 }
 
-function LabBody({ scen, sens, m3Available }: { scen: Scenarios; sens: Sensitivity; m3Available: boolean }) {
+function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M3Paths | null }) {
   const def = defaults(scen);
   const [st, setSt] = useState<LabState>(PRESETS[1].state);
   const [preset, setPreset] = useState<string>("balanced");
@@ -70,13 +70,13 @@ function LabBody({ scen, sens, m3Available }: { scen: Scenarios; sens: Sensitivi
             Stress-test the price of a <em className="text-cyan">subscription</em>.
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-2">
-            Every path below is an engine output from the deterministic M2.2 simulator. Your sliders change only the documented feasibility identity applied to those outputs. Probability distributions arrive with M3.
+            Every path below is an engine output from the deterministic M2.2 simulator. Your sliders change only the documented feasibility identity applied to those outputs. Below them, the M3 constrained Monte Carlo replays 14 historical electricity analogues through each scenario: ranges, never probabilities.
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           <Badge kind="CONDITIONAL" />
           <Badge kind="ASSUMED" />
-          <Badge kind="SYNTHETIC" />
+          <Badge kind="INCONCLUSIVE" />
         </div>
       </div>
 
@@ -135,8 +135,8 @@ function LabBody({ scen, sens, m3Available }: { scen: Scenarios; sens: Sensitivi
               <Slider label="Non-inference overhead" value={a.overhead} min={0} max={6} step={0.1} onChange={(v) => setAs({ overhead: v })} format={(v) => `€${v.toFixed(2)}`} hint="Payments, support, storage, R&D allocation per subscriber-month." />
             </div>
             <Disclosure title={<span className="text-[12px]">Why no sliders for hardware, energy, demand, life?</span>}>
-              Those inputs change the engine&apos;s own simulation, which only the Python backend may run. The browser selects among precomputed engine scenarios instead (event list), and the GPU-life and cost-of-capital sweep is shown from the M2.3 outputs in the Commodity section. Continuous
-              versions require M3 outputs (FRONTEND_DATA_CONTRACT.md §M3).
+              Those inputs change the engine&apos;s own simulation, which only the Python backend may run. The browser selects among precomputed engine scenarios instead (event list), and the GPU-life and cost-of-capital sweep is shown from the M2.3 outputs in the Commodity section. The M3 panel
+              replays observed electricity history only; every other input stays a named scenario assumption.
             </Disclosure>
           </div>
         </Panel>
@@ -161,7 +161,17 @@ function LabBody({ scen, sens, m3Available }: { scen: Scenarios; sens: Sensitivi
           </Panel>
 
           <FieldPanel scen={scen} basis={st.basis} eff={st.eff} selected={st.scenario} a={a} replay={replay} />
-          <M3Panel scen={scen} series={s.eur_per_basket.map((c) => sustainable(c, a))} available={m3Available} />
+          {m3 ? (
+            <M3Explorer m3={m3} scenarioId={preset === "custom" ? undefined : preset} />
+          ) : (
+            <Panel title="Constrained Monte Carlo · M3">
+              <div className="p-4">
+                <EmptyState title="M3 outputs not exported">
+                  m3_paths.json is absent. Run python web/scripts/export_frontend_data.py --m3 PATH/TO/exports/v1 to add the conditional Monte Carlo panel.
+                </EmptyState>
+              </div>
+            </Panel>
+          )}
         </div>
 
         {/* right */}
@@ -276,141 +286,6 @@ function FieldPanel({ scen, basis, eff, selected, a, replay }: { scen: Scenarios
           Each faint line is the sustainable fee under one named scenario, computed from engine unit costs. Overlap brightens. Highlighted: the selected scenario. This is a set of deterministic what-ifs, not a sample from a distribution.
         </p>
       </div>
-    </Panel>
-  );
-}
-
-/* ------------------------------------------------------------------ M3 panel (pending) + synthetic preview */
-function mulberry32(a: number) {
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function M3Panel({ scen, series, available }: { scen: Scenarios; series: Array<number | null>; available: boolean }) {
-  const [demo, setDemo] = useState(false);
-  const [seed, setSeed] = useState(7);
-  const counter = useRef<HTMLSpanElement>(null);
-  const N = 1500;
-  const synth = useMemo(() => {
-    if (!demo) return null;
-    // Purely visual: multiplicative random walk around the selected engine path. NOT a model.
-    const rnd = mulberry32(seed);
-    const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
-    const T = series.length;
-    const paths: number[][] = [];
-    for (let p = 0; p < N; p++) {
-      let z = 0;
-      const row: number[] = [];
-      for (let t = 0; t < T; t++) {
-        z += gauss() * 0.035;
-        const base = series[t] ?? series[0] ?? 0;
-        row.push(base * Math.exp(z - 0.5 * 0.035 * 0.035 * t));
-      }
-      paths.push(row);
-    }
-    const q = (k: number) => Array.from({ length: T }, (_, t) => {
-      const col = paths.map((r) => r[t]).sort((x, y) => x - y);
-      return col[Math.floor(k * (col.length - 1))];
-    });
-    const last = paths.map((r) => r[T - 1]);
-    const lo = Math.min(...last);
-    const hi = Math.max(...last);
-    const B = 36;
-    const bins = Array.from({ length: B }, (_, i) => ({ x0: lo + ((hi - lo) * i) / B, x1: lo + ((hi - lo) * (i + 1)) / B, count: 0 }));
-    for (const v of last) bins[Math.min(B - 1, Math.floor(((v - lo) / (hi - lo || 1)) * B))].count++;
-    const share = (f: number) => last.filter((v) => v <= f).length / N;
-    return { paths, quantiles: { p10: q(0.1), p50: q(0.5), p90: q(0.9) }, bins, share };
-  }, [demo, seed, series]);
-
-  return (
-    <Panel
-      title={
-        <span className="flex items-center gap-2">
-          <Layers3 size={12} /> Monte Carlo distribution · M3
-        </span>
-      }
-      meta={
-        <div className="flex items-center gap-3">
-          {demo && <ReplayButton onClick={() => setSeed((s) => s + 1)} label="Resample" />}
-          <Switch checked={demo} onChange={setDemo} label="Synthetic preview" />
-        </div>
-      }
-    >
-      <AnimatePresence mode="wait">
-        {!demo ? (
-          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="p-4">
-            <EmptyState title={available ? "M3 outputs detected" : "Awaiting M3 constrained Monte Carlo"}>
-              {available
-                ? "m3_paths.json is present. Rendering of validated M3 outputs is wired to the contract in FRONTEND_DATA_CONTRACT.md."
-                : "The backend has not produced sampled paths. AGENTS.md requires a defensible source for every sampling distribution and scenario-conditional quantiles only. Toggle the synthetic preview to see how the visualisation will behave; it is not data."}
-            </EmptyState>
-          </motion.div>
-        ) : (
-          synth && (
-            <motion.div key="demo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hatch-demo">
-              <div className="flex items-center gap-2 border-b border-red/30 bg-red/[0.06] px-4 py-2 text-[11px] text-red">
-                <Sparkles size={12} /> SYNTHETIC PREVIEW — random noise around the selected engine path, generated in your browser (seed {seed}). Not a model, not a probability.
-              </div>
-              <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_280px]">
-                <div className="p-3">
-                  <PathField
-                    months={scen.months}
-                    paths={synth.paths}
-                    quantiles={synth.quantiles}
-                    thresholds={[5, 10, 20]}
-                    yMax={Math.max(14, ...synth.quantiles.p90) * 1.15}
-                    synthetic
-                    color="255,140,150"
-                    replay={seed}
-                    height={300}
-                    onProgress={(k) => {
-                      if (counter.current) counter.current.textContent = k.toLocaleString("en-US");
-                    }}
-                  />
-                </div>
-                <div className="space-y-4 border-t border-line p-4 lg:border-l lg:border-t-0">
-                  <div>
-                    <div className="eyebrow text-[9px]!">Paths drawn</div>
-                    <div className="num text-2xl text-ink">
-                      <span ref={counter}>0</span>
-                      <span className="text-sm text-mute"> / {N.toLocaleString("en-US")}</span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {(["p10", "p50", "p90"] as const).map((k) => (
-                      <div key={k}>
-                        <div className="eyebrow text-[9px]!">{k.toUpperCase()} 2036</div>
-                        <div className="text-[15px] text-ink">
-                          <AnimatedNumber value={synth.quantiles[k][synth.quantiles[k].length - 1]} format={(x) => `€${x.toFixed(2)}`} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div>
-                    <div className="eyebrow mb-1 text-[9px]!">Final-month histogram</div>
-                    <Histogram bins={synth.bins} format={(x) => `€${x.toFixed(0)}`} color="#ff8c96" replay={seed} height={120} markers={[5, 10].map((f) => ({ value: f, label: `€${f}`, color: FEE_COLOR[f] }))} />
-                  </div>
-                  <div className="space-y-1">
-                    {[5, 10, 20].map((f) => (
-                      <div key={f} className="flex items-center justify-between text-[11px]">
-                        <span style={{ color: FEE_COLOR[f] }}>≤ €{f} in Dec 2036</span>
-                        <span className="num text-ink-2">
-                          <AnimatedNumber value={synth.share(f) * 100} format={(x) => `${x.toFixed(0)}% of demo paths`} />
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )
-        )}
-      </AnimatePresence>
     </Panel>
   );
 }

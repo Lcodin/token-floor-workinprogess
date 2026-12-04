@@ -168,24 +168,74 @@ export interface Sensitivity {
   rows: SensitivityRow[];
 }
 
-/**
- * M3 contract (NOT YET PRODUCED by the backend). The lab renders this when /data/m3_paths.json exists.
- * Until then the lab offers an explicitly watermarked SYNTHETIC preview generated in the browser.
- */
+/** M3 (contract 1.1.0): reshaped from the quantitative exports by web/scripts/m3_bridge.py. Annual December snapshots. */
+export type M3Metric = "sustainable" | "commercial" | "unit_cost" | "capacity";
+export type M3Stat = "min" | "p05" | "p50" | "p95" | "max" | "mean";
+
+export interface M3History {
+  first_reached: string | null;
+  last_infeasible: string | null;
+  infeasible_spells: Array<[string, string]> | null;
+  unknown_months: string[];
+  draws: number;
+}
+
+export interface M3Case {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  requested_baskets: number;
+  windows: Array<number | null>; // EIA source start year of each replayed electricity analogue
+  draws: number[];
+  series: Record<M3Metric, Array<Array<number | null>>>; // [window][year]
+  full_service: Array<Array<boolean | null>>;
+  stats: Record<M3Metric, Record<M3Stat, Array<number | null>>>; // [stat][year]
+  cost_proximity: Record<"10" | "20" | "30", number[]>; // windows with posted fee within x% above cost, per year
+  cost_proximity_unknown: number[];
+  thresholds: Array<{ measure: "cost_feasible" | "commercial_feasible"; fee_eur: number; histories: M3History[] }>;
+}
+
+export interface M3Event {
+  id: string;
+  label: string;
+  start_month: number;
+  ramp_months: number;
+  duration_months: number | null;
+  recovery_months: number;
+  persistence: number;
+  severity: Record<string, number>;
+  mechanism: string[];
+  /** key "Owned|mainstream": same-window paired deltas per year (adjusted − baseline), balanced scenario */
+  impacts: Record<string, Record<"sustainable" | "commercial" | "capacity", Array<number | null>>>;
+}
+
 export interface M3Paths {
   contract_version: string;
   label: string;
   provenance: "CONDITIONAL";
-  months: string[];
-  sampling_note: string; // defensible source of every sampling distribution (AGENTS.md M3)
-  scenarios: Array<{
-    scenario: string;
-    basis: "Owned" | "Rental";
-    n_paths: number;
+  model_version: string;
+  source: {
+    commit: string | null;
+    baseline_commit: string;
+    mode: "exact" | "sampled";
     seed: number;
-    /** Quantized path sample for rendering, at most ~2000 paths, Float32-able. EUR / subscriber-month. */
-    sample_paths: number[][];
-    quantiles: Record<"p10" | "p50" | "p90", number[]>;
-    threshold_share: Record<string, number[]>; // conditional share of paths feasible per month
-  }>;
+    library_size: number;
+    draws_per_case: number;
+    deflator: string | null;
+    historical_predictive_validation: "PASS" | "FAIL" | "INCONCLUSIVE";
+    shared_inputs_verified: string[];
+    statistics_recomputed: number;
+  };
+  years: number[];
+  snapshot: string;
+  price_level: string;
+  sampling_note: string;
+  limitations: string[];
+  scenarios: Array<{ id: string; label: string; annual_speed_gain: number; pass_through: number; scarcity_surcharge: number; events: string[] }>;
+  tiers: Array<{ id: string; label: string; anchor: number; human_sessions: number; agent_jobs: number; overhead: number; margin: number; wtp_ceiling: number }>;
+  events: M3Event[];
+  impacts_scenario: string;
+  cases: M3Case[];
+  convergence: Array<{ tier_id: string; n: number; estimate: number; exact_finite_mean: number; absolute_error: number }>;
+  sensitivity: Array<{ basis: "Owned" | "Rental"; tier_id: string; parameter: string; assumed_value: number; baseline: Record<string, number | null>; adjusted: Record<string, number | null> }>;
 }

@@ -17,6 +17,8 @@ export interface LineSeries {
   step?: boolean;
   opacity?: number;
   format?: (v: number) => string;
+  /** Drawn, but omitted from the crosshair and tooltip (e.g. one of many sample paths). */
+  quiet?: boolean;
 }
 
 export interface Band {
@@ -338,7 +340,7 @@ export function TimeChart({
                 <line x1={xs(x[hi])} x2={xs(x[hi])} y1={0} y2={ih} stroke="#e8edf4" strokeOpacity={0.25} />
                 {series.map((s, i) => {
                   const v = (sv[i] ?? s.values)[hi];
-                  return v === null || v === undefined ? null : <circle key={s.id} cx={xs(x[hi])} cy={ys(v)} r={3.5} fill="#060910" stroke={s.color} strokeWidth={1.5} />;
+                  return s.quiet || v === null || v === undefined ? null : <circle key={s.id} cx={xs(x[hi])} cy={ys(v)} r={3.5} fill="#060910" stroke={s.color} strokeWidth={1.5} />;
                 })}
               </g>
             )}
@@ -356,6 +358,7 @@ export function TimeChart({
           </div>
           {series.map((s, i) => {
             const v = (sv[i] ?? s.values)[hi];
+            if (s.quiet) return null;
             return (
               <div key={s.id} className="flex items-center justify-between gap-4 text-[11px]">
                 <span className="flex items-center gap-1.5 text-ink-2">

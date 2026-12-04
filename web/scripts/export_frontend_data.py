@@ -11,7 +11,11 @@ from exported per-month unit costs. Before writing, this script recomputes every
 data/processed/m2_2/summary.json from paths.csv and aborts on any mismatch, so the browser identity is proven
 equal to the engine's at the default assumptions.
 
-Usage (from the repository root or web/):  python web/scripts/export_frontend_data.py
+Usage (from the repository root or web/):  python web/scripts/export_frontend_data.py [--m3 PATH/TO/exports/v1]
+
+M3: with --m3 (default: <repo>/exports/v1 when present) the M3 quantitative exports are reshaped into
+m3_paths.json by m3_bridge.py, which recomputes every statistic and verifies shared M2 inputs before writing.
+Without exports an existing m3_paths.json is kept unchanged.
 """
 from __future__ import annotations
 
@@ -23,7 +27,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 CONFIG = ROOT / "config"
@@ -207,7 +211,27 @@ def export_sensitivity() -> dict:
 
 
 def main() -> None:
+    import argparse
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import m3_bridge
+
+    parser = argparse.ArgumentParser(description="Export the frontend data contract.")
+    parser.add_argument("--m3", type=Path, default=ROOT / "exports" / "v1",
+                        help="Folder with the M3 exports (QUANT_DATA_CONTRACT.md); skipped when absent")
+    args = parser.parse_args()
     print(f"Exporting frontend data contract v{CONTRACT_VERSION} from {ROOT}")
+    m3 = None
+    if (args.m3 / "metadata.json").exists():
+        m3 = m3_bridge.build(args.m3, ROOT)
+        print(f"  M3: {m3['source']['statistics_recomputed']} statistics recomputed from paths; shared M2 inputs "
+              f"verified: {len(m3['source']['shared_inputs_verified'])}")
+        write_json("m3_paths.json", m3)
+    elif (OUT / "m3_paths.json").exists():
+        # Keep the committed, already-verified M3 export rather than deleting it (it is not rebuilt from data/processed).
+        m3 = json.loads((OUT / "m3_paths.json").read_text(encoding="utf-8"))
+        print(f"  M3: no exports at {args.m3}; keeping existing m3_paths.json (engine {m3['source']['commit']})")
+    else:
+        print(f"  M3: no exports at {args.m3}; m3_paths.json not produced")
     history, scenarios, life, market = export_history(), export_scenarios(), export_life(), export_market()
     write_json("sensitivity.json", export_sensitivity())
     write_json("history.json", history)
@@ -218,11 +242,12 @@ def main() -> None:
         "contract_version": CONTRACT_VERSION,
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "source_commit": git_commit(),
-        "milestones": {"M2.1": "complete", "M2.2": "complete", "M2.3": "complete", "M3": "not available"},
+        "milestones": {"M2.1": "complete", "M2.2": "complete", "M2.3": "complete",
+                       "M3": (f"built at {m3['source']['commit']}, awaiting review" if m3 else "not available")},
         "files": {"history.json": "M2.1 + M2.3 validation", "scenarios.json": "M2.2 deterministic paths",
                   "life.json": "M2.3 life x capital-rate sweep", "market.json": "M2 comparative statics",
                   "sensitivity.json": "M2.2 one-at-a-time sensitivity",
-                  "m3_paths.json": None},
+                  "m3_paths.json": "M3 conditional Monte Carlo (exports/v1)" if m3 else None},
     })
 
 

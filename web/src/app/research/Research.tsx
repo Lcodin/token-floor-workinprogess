@@ -31,7 +31,7 @@ const OPEN = [
   "No within-series list-price change is observed, so persistence and trend baselines cannot be discriminated.",
   "Numerical allowances exist only on a few help-page snapshots; realised usage is unknown.",
   "Coverage is thin for Perplexity, xAI and Microsoft.",
-  "Costs, margins and elasticities are unidentified; M3 requires a defensible source for any sampling distribution.",
+  "Costs, margins and elasticities are unidentified, so M3 replays only one observed input (owned-fleet electricity, 14 historical analogues). Its ranges are not probabilities, and its predictive validation is INCONCLUSIVE.",
   "Map reference locations need dated primary sources before any capacity figure can be attached.",
 ];
 
@@ -62,7 +62,7 @@ export function Research() {
 
       <Panel className="mb-10 p-5">
         <div className="eyebrow mb-3">Evidence classes used across the interface</div>
-        <ProvenanceLegend kinds={["OBSERVED", "ESTIMATED", "ASSUMED", "CONDITIONAL", "ILLUSTRATIVE", "UNVERIFIED", "SYNTHETIC", "INCONCLUSIVE"]} />
+        <ProvenanceLegend kinds={["OBSERVED", "ESTIMATED", "ASSUMED", "CONDITIONAL", "ILLUSTRATIVE", "UNVERIFIED", "INCONCLUSIVE"]} />
       </Panel>
 
       <Block n="01" title="Methodology">
