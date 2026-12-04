@@ -16,7 +16,8 @@ Usage (from the repository root or web/):  python web/scripts/export_frontend_da
 M3: with --m3 (default: <repo>/exports/v2 when present) the M3 quantitative exports (contract 2.0.0) are
 reshaped into m3_paths.json (default-setting panel) and m3_ensemble.json (exhaustive scenario ensemble) by
 m3_bridge.py, which recomputes statistics and grid shares and verifies shared M2 inputs before writing.
-Without exports the existing M3 files are kept unchanged.
+Without exports the existing M3 files are kept unchanged. When the exports carry the contract 2.1 datasets
+(engine_manifest, variance_decomposition, frontier_sweep), m3_bridge.build_engine also writes engine.json.
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-CONTRACT_VERSION = "2.0.0"
+CONTRACT_VERSION = "2.1.0"
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 CONFIG = ROOT / "config"
@@ -234,6 +235,15 @@ def main() -> None:
         print(f"  M3: no exports at {args.m3}; keeping existing m3_paths.json (engine {m3['source']['commit']})")
     else:
         print(f"  M3: no exports at {args.m3}; m3_paths.json not produced")
+    engine = None
+    if all((args.m3 / f"{d}.json").exists() for d in m3_bridge.ENGINE_DATASETS):
+        engine = m3_bridge.build_engine(args.m3)
+        print(f"  engine: {engine['source']['integrity_checks']} integrity checks passed; "
+              f"{len(engine['manifest']['modules'])} modules, {len(engine['manifest']['edges'])} data-flow edges")
+        write_json("engine.json", engine)
+    elif (OUT / "engine.json").exists():
+        print(f"  engine: no contract 2.1 datasets at {args.m3}; keeping existing engine.json")
+        engine = True
     history, scenarios, life, market = export_history(), export_scenarios(), export_life(), export_market()
     write_json("sensitivity.json", export_sensitivity())
     write_json("history.json", history)
@@ -253,7 +263,9 @@ def main() -> None:
                   "sensitivity.json": "M2.2 one-at-a-time sensitivity",
                   "m3_paths.json": "M3 default-setting analogue panel (exports/v2)" if m3 else None,
                   "m3_ensemble.json": ("M3 exhaustive scenario ensemble (exports/v2)"
-                                       if m3 and (OUT / "m3_ensemble.json").exists() else None)},
+                                       if m3 and (OUT / "m3_ensemble.json").exists() else None),
+                  "engine.json": ("Engine manifest, grid variance decomposition and Sobol frontier sweep (exports/v2, "
+                                  "contract 2.1)" if engine else None)},
     })
 
 

@@ -77,7 +77,8 @@ One word per concept, everywhere:
 | M3 usage basket | **Mainstream (N baskets) \| Premium (N baskets)** | N comes from `requested_baskets` in the data. |
 | Efficiency | **0%/yr \| 30%/yr** | Exactly this text everywhere (no "progress" suffix). Values are the engine's efficiency case ids. |
 
-Every radiogroup (`Segmented`) has a unique `aria-label` on its page, prefixed by its owner: "Lab cost basis",
+Every radiogroup (`Segmented`) has a unique `aria-label` on its page, prefixed by its owner (on `/engine/`: "Drivers …"
+and "Frontier …"): "Lab cost basis",
 "M3 cost basis", "Sensitivity cost basis", "Map cost basis", "Economics cost basis", "Trajectories cost basis",
 "Commodity cost basis"; efficiency toggles are "Trajectories efficiency", "Commodity efficiency",
 "Life-sweep efficiency" on `/` and "Lab efficiency" on `/lab`. The life-sweep toggle shares the Commodity section's
@@ -176,6 +177,47 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
   - Copy rules: "deterministic enumeration, not random sampling"; "share of the declared grid", never probability
     or likelihood; "range across the declared grid". Coinciding grid points are drawn once and counted per grid point, and
     the UI says so. Totals are "grid points", never "paths".
+- **Engine page** (`app/engine/EnginePage.tsx`, components in `components/engine/`), data `engine.json` only. Title
+  row: lede with the five counts beside it (≥ 1024 px), so the map panel starts above the fold at 1440×900.
+  - `ModuleMap`: HTML node buttons over an SVG edge layer. Layers come from the data: implemented modules at their
+    longest data-flow distance, planned modules continue the roadmap order, rejected modules in a compact lane under
+    the planned columns (label to their left; on phones a row with the label above). Status styling: IMPLEMENTED
+    solid cyan; PARTIAL dashed cyan; PLANNED dashed amber; REJECTED faint, dotted, struck through, reason in the
+    `title`, the `aria-label` and the detail panel. Node titles use a short label except rejected modules, which show
+    the manifest name in both box and panel. Edges are exactly `manifest.edges` (drawn on with `pathLength`);
+    particles (CSS `offset-path`, the `travel` keyframe) run only on edges between implemented modules, only while the
+    map is on screen, never under reduced motion. Edges that would cross a node are routed along the boxes' lower edge
+    (desktop) or the right margin (mobile). **No roadmap line is drawn inside the map**: the roadmap is the
+    `RoadmapStrip` above it (M3 → M3.1 → M4a → M5 ABM · destination; 2 × 2 grid on phones). Below 760 px the layout
+    turns vertical and the "N eq." count is dropped so status lines never wrap.
+  - Module detail: summary, rejection reason, numbered equations (`Equation`: plain text with `^(…)` superscripts and
+    ` * ` as ×; no maths library; phones show the first two with "Show all N equations"), inputs with "← module"
+    chips from edge evidence, outputs with "feeds →" chips, source files, commits or commit note, data files, tests,
+    specified-in, limitations. Planned / rejected modules with nothing specified collapse to one line ("No code,
+    inputs, outputs or equations yet (planned)" / "Never built … (rejected)") plus the commit note. Below 760 px the
+    provenance fields sit in a "Provenance" disclosure and limitations in a fold.
+  - `VarianceBars`: scenario / basis / basket / scope (Sticky anchor · Contestable entrant · Pooled (mixes regimes
+    5:3), pooled explained inline in plain words with the engine label in mute). One 100% stacked bar per outcome:
+    ASSUMED factors in one cool family (overhead cyan, pricing-type factor violet, resale #5b8cff), the OBSERVED
+    electricity history neutral grey-blue #8a9bb4, two-way hatched grey, higher-order #45546a. **No amber fill**:
+    amber is the ASSUMED badge colour. Bars grow on entering view (instant under reduced motion). Indicator outcomes
+    read "€5 reached by Dec 2036 (cost-feasible at least once)" / "(posted ≤ plan at least once)", never
+    "feasible by" (BRAIN §3.11). Overhead levels print as euros ("€1 / €2 / €4 overhead" for Mainstream) from
+    `overhead_levels` × tier `overhead_eur`. Zero-variance rows print "No variance: …" in a dashed box.
+  - Percentages on the page use one formatter, `share()` in `components/engine/common.tsx`: 1 decimal at or above 1%,
+    2 below, "< 0.01%" for tiny positives, "> 99.9%" rather than rounding a below-100% share up.
+  - `FrontierExplorer`: scenario / basis / measure / plan / deadline. Left: "Share of the swept space that reached
+    the plan by <deadline>" (AnimatedNumber), "Not a probability" chip and verbatim label, deadline bars, scenario ×
+    basis table (folded on phones). Right: frontier table for a chosen pair: 8 equal x slices, column tint and an
+    "n/N" count per slice (every other count below 520 px), a thin whisker with end caps for the y range of points
+    that reached the plan (opacity ∝ the slice share; with ≤ 2 points only the end ticks), captioned "range of
+    feasible y in the slice, not a feasible region"; boundary points as ringed dots with hover coordinates. Below
+    520 px the y title sits above the plot. No 2-D cells are drawn (the export has none); a point-level replay
+    waits for a per-point sweep export and is never simulated in the browser. Minimal box per dimension with swept
+    range; takeaway "… has reached €5 at least once … by Dec 2030 …".
+  - `MobileFold` (common.tsx): reading notes (how links are derived, how the decomposition works, how to read the
+    frontier table, sweep design) are inline from 640 px and in closed disclosures on phones. Section header badges
+    are hidden on phones (the panels carry the same badges). Target: /engine/ ≤ 7,500 px tall at 390 px (7,473).
 - **CausalSection**: SVG network of 13 nodes and 19 edges.
   - Edge kinds: identity (solid cyan), model (solid blue) and hypothetical (dotted violet, round caps; fades in
     rather than drawing on, because `pathLength` would overwrite the dash).
@@ -190,6 +232,7 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
 |---|---|
 | `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–08 (table below). Below 640 px the hero stacks headline → map (300 px, own block) → CTAs → stats. |
 | `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); three-column grid with basis, efficiency and regime controls, load / margin / overhead sliders, metrics, trajectory, 24-path engine field, event list and plan viability; then the M3 explorer as a full-width block with its own heading (chart ≈ 70%, stats ≈ 30%; synced to the preset; empty state if `m3_paths.json` is absent); then the M3 scenario ensemble (`#ensemble`, lazy, synced to the preset and lab basis); the tornado's horizon comes from `scenarios.months`; tornado titled from its own state; "three prices" explainer. |
+| `/engine/` | "The engine": counts (modules, implemented, planned, rejected, links), then 01 module map + module detail, 02 "What drives the spread" variance bars, 03 frontier explorer. Each section follows the section grammar and ends with a source line naming the quant dataset, engine commit, model and quant contract. Linked from the nav ("Engine", between Lab and Research), the homepage method section and the Research page. |
 | `/research/` | Provenance legend, methodology, sources table, event registry, validation (INCONCLUSIVE), M3 ensemble methodology (grid dimensions ASSUMED, analogue windows OBSERVED, default setting, one-at-a-time sensitivity rows, sampler check labelled "not validation evidence", M3 limitations), limitations, open questions, reproducibility. |
 
 | # | Homepage section | Content |
@@ -216,16 +259,20 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
   to any static host, including Vercel. Not deployed.
 - **Plain `<a>` instead of `next/link`.** Next 16 static-export prefetch requests `__next.<route>.__PAGE__.txt`,
   which the export writes as `__next.<route>/__PAGE__.txt`. That causes 404s under simple static servers. Full
-  page loads cost nothing for three routes. Revisit if hosted on Vercel.
+  page loads cost nothing for four routes. Revisit if hosted on Vercel.
 - **Data loading** (`lib/data.ts`): cached `fetch` per file. `meta.files[x] === null` short-circuits to a
   `missing` state, so absent milestones render empty states without network errors.
 - **Performance:**
   - Map base geometry is cached.
   - The fx loop runs only while the map is on screen and the tab is visible.
   - Canvas DPR is capped.
+  - `engine.json` (~340 KB) loads only on `/engine/`.
   - `scenarios.json` (~300 KB) loads once; `m3_paths.json` (~1 MB) loads on `/lab` and near the research M3
     block; `m3_ensemble.json` (~2.5 MB) loads only when an ensemble block nears the viewport (`useDataset(key, enabled)`).
   - Charts are SVG with memoised scales.
+- **Nav:** 11 links (8 home sections, Lab, Engine, Research). The inline list shows from 1200 px (`px-2.5`, `px-3`
+  from `2xl`); below 1200 px the menu button lists every page (checked at 1024 / 1100 / 1180). The "Conditional
+  scenarios · not forecasts" tagline shows from 1400 px (single line). The footer's Explore list links "The engine".
 - **Responsive:** fluid `clamp()` type and map height. `.grid > * { min-width: 0 }` prevents mobile overflow.
   Verified at 390 px with no horizontal scroll.
 - **Favicon:** `src/app/icon.svg` (the logo mark); Next emits the `<link rel="icon">`.
@@ -235,8 +282,8 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
 
 ## 8. Outstanding
 
-- M3 is wired to contract 2.0.0 (engine `99b7397`, model 3.1.0); re-run the exporter with `--m3 …/exports/v2` after
-  any engine change.
+- M3 and `engine.json` are wired to quant contract 2.1.0 (engine `9800c4a`, model 3.2.0); re-run the exporter with
+  `--m3 …/exports/v2` after any engine change. Two M3.1 modules carry no commit hash yet (manifest `commit_note`).
 - Verified geography and capacity data for map nodes (contract, pending §1).
 - Visual regression tests; Lighthouse pass; OG images and social cards before any public launch.
 - The brief referenced two visual-reference screenshots. They were not attached, so the art direction here is

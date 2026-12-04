@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { History, Life, Market, Meta, M3Ensemble, M3Paths, Scenarios, Sensitivity } from "./contract";
+import type { Engine, History, Life, Market, Meta, M3Ensemble, M3Paths, Scenarios, Sensitivity } from "./contract";
 
 interface Datasets {
   meta: Meta;
@@ -13,6 +13,8 @@ interface Datasets {
   m3_paths: M3Paths;
   /** ~2.5 MB: fetched only when a component enables it (e.g. once its section nears the viewport). */
   m3_ensemble: M3Ensemble;
+  /** /engine/ only (~340 KB): manifest, grid variance decomposition, Sobol frontier sweep (quant contract 2.1). */
+  engine: Engine;
 }
 
 type Key = keyof Datasets;
@@ -38,7 +40,7 @@ export function load<K extends Key>(key: K): Promise<Datasets[K]> {
           })
           .then((d) => {
             // M3 types follow contract major 2: any 2.x (additive minor bumps such as 2.1.0) is accepted.
-            if (key.startsWith("m3_") && !isMajor(d?.contract_version, M3_CONTRACT_MAJOR)) {
+            if ((key.startsWith("m3_") || key === "engine") && !isMajor(d?.contract_version, M3_CONTRACT_MAJOR)) {
               throw new Error(`${key}.json is contract ${d?.contract_version ?? "unknown"}; this site reads ${M3_CONTRACT_MAJOR}.x`);
             }
             return d;

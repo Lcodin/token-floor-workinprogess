@@ -24,6 +24,7 @@ export function Footer() {
           <a href="/#map" className="block text-ink-2 hover:text-cyan">Global intelligence map</a>
           <a href="/lab/" className="block text-ink-2 hover:text-cyan">Scenario laboratory</a>
           <a href="/#causal" className="block text-ink-2 hover:text-cyan">Causal explorer</a>
+          <a href="/engine/" className="block text-ink-2 hover:text-cyan">The engine</a>
           <a href="/research/" className="block text-ink-2 hover:text-cyan">Methodology & data</a>
         </div>
         <div className="space-y-1.5 font-mono text-[11px] text-mute">

@@ -1,9 +1,14 @@
-"""Reshape the M3 quantitative exports (exports/v2, QUANT_DATA_CONTRACT.md 2.0.0) into two frontend files.
+"""Reshape the M3 quantitative exports (exports/v2, QUANT_DATA_CONTRACT.md 2.x) into three frontend files.
 
   web/public/data/m3_paths.json     default-setting panel: 14 enumerated electricity analogues per case,
                                     statistics, thresholds, event impacts, sensitivity, sampler check
   web/public/data/m3_ensemble.json  exhaustive scenario ensemble: every declared setting x analogue path
                                     (December snapshots), grid shares and per-setting thresholds
+  web/public/data/engine.json       contract 2.1 (build_engine): engine manifest with data-flow edges derived only
+                                    from the manifest, exact grid variance decomposition, Sobol frontier sweep.
+                                    Aborts unless module statuses are in the allowed set, decomposition terms sum to
+                                    1 (and variances to the total), frontier shares equal n_feasible / n_points and
+                                    pair bins partition the swept range and the sweep counts.
 
 The bridge is read-only and never imports the engine. Every number is copied from exports/v2. Before writing,
 it aborts if any check fails:
@@ -350,3 +355,265 @@ def build(folder: Path, root: Path) -> tuple[dict, dict]:
         "cases": e_cases,
     }
     return panel, ensemble
+
+
+# ============================================================================================ engine.json (contract 2.1)
+ENGINE_DATASETS = ("engine_manifest", "variance_decomposition", "frontier_sweep")
+MODULE_STATUSES = {"IMPLEMENTED", "PARTIAL", "PLANNED", "REJECTED"}
+DECOMP_STATUSES = {"decomposed", "zero_variance", "undefined_missing_values"}
+SHARE_TOL = 1e-4          # exported shares carry 6 significant digits
+FRONTIER_LABEL = "share of the swept space, uniform design measure; not a probability"
+# Phrases the manifest itself uses in `inputs` to name another module. An edge is drawn only when an input string
+# contains one of these phrases (or names a file listed in another module's source_files / data_files / outputs);
+# the exact input string is kept on the edge as its evidence. Nothing else creates an edge.
+MODULE_REFERENCES = {
+    "M2 engine": "m2_engine",
+    "M2.2 simulator": "m2_2_simulator",
+    "M2.2 events": "m2_2_simulator",
+    "M3 engine": "m3_ensemble",
+}
+# Roadmap stages, in the owner-approved order of DECISIONS #44 (quoted by the manifest's `specified_in`). This is an
+# ordering of milestones, not a data flow; the UI draws it in a different style and never animates it.
+ROADMAP = [
+    {"stage": "M3", "modules": ["m3_ensemble"]},
+    {"stage": "M3.1", "modules": ["m3_1_decomposition", "m3_1_sobol"]},
+    {"stage": "M4a", "modules": ["m4a_system_dynamics", "threshold_regimes"]},
+    {"stage": "M5 ABM", "modules": ["m5_abm"]},
+]
+
+
+def _sig(v, digits=6):
+    return None if v is None else float(f"{v:.{digits}g}")
+
+
+def _paths_in(text: str) -> list[str]:
+    """File-like tokens of a manifest string ('config/m3.json (defaults)' -> ['config/m3.json'])."""
+    out = []
+    for tok in text.replace("(", " ").replace(")", " ").replace(",", " ").split():
+        if "/" in tok:
+            out.append(tok.rstrip("."))
+    return out
+
+
+def _edges(modules: list[dict]) -> tuple[list[dict], list[str]]:
+    by_id = {m["id"]: m for m in modules}
+    for target in MODULE_REFERENCES.values():
+        if target not in by_id:
+            raise SystemExit(f"Aborting: module reference target {target} is not in engine_manifest")
+    produced = defaultdict(set)  # file path -> producing module ids
+    for m in modules:
+        for field in ("source_files", "data_files", "outputs"):
+            for item in m.get(field) or []:
+                for p in _paths_in(item):
+                    produced[p].add(m["id"])
+    edges, unresolved = {}, []
+    for m in modules:
+        for text in m.get("inputs") or []:
+            sources = {(MODULE_REFERENCES[k], "named module") for k in MODULE_REFERENCES if k in text}
+            for p in _paths_in(text):
+                sources |= {(src, "file") for src in produced.get(p, ()) if src != m["id"]}
+            sources = {s for s in sources if s[0] != m["id"]}
+            if not sources and ("M2" in text or "M3" in text):
+                unresolved.append(f"{m['id']}: {text}")
+            for src, rule in sources:
+                e = edges.setdefault((src, m["id"]), {"from": src, "to": m["id"], "evidence": [], "rules": []})
+                if text not in e["evidence"]:
+                    e["evidence"].append(text)
+                if rule not in e["rules"]:
+                    e["rules"].append(rule)
+    return sorted(edges.values(), key=lambda e: (e["from"], e["to"])), unresolved
+
+
+def build_engine(folder: Path) -> dict:
+    manifest = _read(folder, "engine_manifest")
+    decomp = _read(folder, "variance_decomposition")
+    frontier = _read(folder, "frontier_sweep")
+    meta = _read(folder, "metadata")["rows"][0]
+    checks = 0
+
+    # ---- labels for the controls: scenario labels and each tier's requested baskets (one value per tier)
+    scenarios = [{"id": s["id"], "label": s["label"]} for s in _read(folder, "scenarios")["rows"]]
+    baskets: dict[str, set] = defaultdict(set)
+    for p in _read(folder, "paths")["rows"]:
+        baskets[p["tier_id"]].add(p["annual"][0]["requested_baskets"])
+    tiers = []
+    for t in _read(folder, "tiers")["rows"]:
+        vals = baskets.get(t["id"], set())
+        if len(vals) != 1:
+            raise SystemExit(f"Aborting: tier {t['id']} has requested baskets {sorted(vals)}")
+        tiers.append({"id": t["id"], "label": t["label"], "requested_baskets": next(iter(vals)),
+                      "overhead_eur": t.get("overhead")})
+
+    # ---- manifest: statuses from the allowed set, unique ids, rejection reasons where rejected
+    modules = manifest["rows"]
+    ids = [m["id"] for m in modules]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("Aborting: duplicate module id in engine_manifest")
+    for m in modules:
+        if m["status"] not in MODULE_STATUSES:
+            raise SystemExit(f"Aborting: module {m['id']} has status {m['status']!r}, not in {sorted(MODULE_STATUSES)}")
+        if m["status"] == "REJECTED" and not m.get("rejection_reason"):
+            raise SystemExit(f"Aborting: rejected module {m['id']} has no rejection_reason")
+        checks += 1
+    edges, unresolved = _edges(modules)
+    for e in edges:
+        if by_status(modules, e["from"]) == "REJECTED" or by_status(modules, e["to"]) == "REJECTED":
+            raise SystemExit(f"Aborting: data-flow edge touches a rejected module: {e}")
+    for stage in ROADMAP:
+        for mid in stage["modules"]:
+            if mid not in ids:
+                raise SystemExit(f"Aborting: roadmap module {mid} not in engine_manifest")
+
+    # ---- decomposition: statuses, exact share sums, variance sums
+    design = meta.get("variance_decomposition") or {}
+    factor_sets: dict[str, list] = {}
+    d_rows = []
+    for r in decomp["rows"]:
+        if r["status"] not in DECOMP_STATUSES:
+            raise SystemExit(f"Aborting: decomposition status {r['status']!r}")
+        terms = r["terms"]
+        if r["status"] == "decomposed":
+            share_sum = sum(t["share"] for t in terms) + r["higher_order"]["share"]
+            if abs(share_sum - 1) > SHARE_TOL:
+                raise SystemExit(f"Aborting: {_key(r)} {r['scope']} {r['outcome']} shares sum to {share_sum}")
+            var_sum = sum(t["variance"] for t in terms) + r["higher_order"]["variance"]
+            if not _close(var_sum, r["total_variance"], rel=1e-4):
+                raise SystemExit(f"Aborting: {_key(r)} {r['scope']} {r['outcome']} variances sum to {var_sum}")
+            if any(t["share"] < -1e-12 for t in terms):
+                raise SystemExit(f"Aborting: negative share in {_key(r)} {r['outcome']}")
+        elif r["status"] == "zero_variance":
+            if r["total_variance"] != 0 or any(t["share"] is not None for t in terms):
+                raise SystemExit(f"Aborting: zero_variance row with shares in {_key(r)} {r['outcome']}")
+        if r["scope"] == "pooled" and "#42" not in r["label"]:
+            raise SystemExit("Aborting: pooled decomposition row lacks the #42 caveat label")
+        checks += 1
+        fkey = r["scope"]
+        fs = [[f["factor"], f["levels"]] for f in r["factors"]]
+        if factor_sets.setdefault(fkey, fs) != fs:
+            raise SystemExit(f"Aborting: factor levels differ within scope {fkey}")
+        names = [f[0] for f in fs]
+        # level means of the declared ASSUMED factors (the 14 analogue windows are summarised by their share only)
+        lm = {f["factor"]: [_sig(l["mean"], 5) for l in f["levels"]] for f in (r.get("level_means") or [])
+              if f["factor"] != "window"}
+        d_rows.append({
+            "scenario_id": r["scenario_id"], "basis": r["basis"], "tier_id": r["tier_id"], "scope": r["scope"],
+            "outcome": r["outcome"], "kind": r["outcome_kind"], "unit": r["unit"], "measure": r["measure"],
+            "fee_eur": r["threshold_eur"], "n_points": r["n_points"], "n_missing": r["n_missing"],
+            "status": r["status"], "mean": r["mean"], "total_variance": r["total_variance"],
+            "main": [next((t["share"] for t in terms if t["terms"] == [n]), None) for n in names],
+            "pairs": [[names.index(t["terms"][0]), names.index(t["terms"][1]), t["share"]]
+                      for t in terms if t["order"] == 2],
+            "higher_order": r["higher_order"]["share"],
+            "level_means": [lm.get(n) for n in names] if lm else None,
+        })
+    # overhead level ids ("oh0.5") -> declared multipliers of the tier overhead (metadata.ensemble.dimensions)
+    multipliers = (meta.get("ensemble") or {}).get("dimensions", {}).get("overhead_multiplier", [])
+    overhead_levels = {}
+    for scope_factors in factor_sets.values():
+        for name, levels in scope_factors:
+            if name != "overhead":
+                continue
+            for lv in levels:
+                mult = float(lv[2:]) if lv.startswith("oh") else None
+                if mult is None or not any(_close(mult, float(m)) for m in multipliers):
+                    raise SystemExit(f"Aborting: overhead level {lv!r} is not a declared multiplier {multipliers}")
+                overhead_levels[lv] = mult
+    labels = {}
+    for r in decomp["rows"]:
+        labels.setdefault(r["scope"], r["label"])
+
+    # ---- frontier: shares recompute, bins partition the swept range, boundary gaps, label
+    fmeta = meta.get("frontier_sweep") or {}
+    dims = {d["id"]: d for d in fmeta.get("dimensions", [])}
+    if not dims:
+        raise SystemExit("Aborting: metadata.frontier_sweep.dimensions missing")
+    n_bins = fmeta.get("bins_per_pair", 8)
+    f_rows = []
+    for r in frontier["rows"]:
+        tag = (r["scenario_id"], r["basis"], r["measure"], r["threshold_eur"], r["deadline"])
+        if r["label"] != FRONTIER_LABEL:
+            raise SystemExit(f"Aborting: frontier row {tag} label {r['label']!r}")
+        if not _close(r["share_of_swept_space"], r["n_feasible"] / r["n_points"], rel=1e-12):
+            raise SystemExit(f"Aborting: frontier share {tag} != n_feasible / n_points")
+        if set(r["active_dimensions"]) | set(r["inert_dimensions"]) != set(dims):
+            raise SystemExit(f"Aborting: frontier dimensions {tag} do not cover the swept dimensions")
+        pairs = []
+        for p in r["pair_frontiers"]:
+            lo, hi = dims[p["x"]]["low"], dims[p["x"]]["high"]
+            ylo, yhi = dims[p["y"]]["low"], dims[p["y"]]["high"]
+            if len(p["bins"]) != n_bins:
+                raise SystemExit(f"Aborting: {tag} {p['x']}x{p['y']} has {len(p['bins'])} bins")
+            if sum(b["n_points"] for b in p["bins"]) != r["n_points"] or \
+                    sum(b["n_feasible"] for b in p["bins"]) != r["n_feasible"]:
+                raise SystemExit(f"Aborting: {tag} {p['x']}x{p['y']} bin counts do not sum to the sweep")
+            for i, b in enumerate(p["bins"]):
+                if not (_close(b["x_low"], lo + i * (hi - lo) / n_bins) and _close(b["x_high"], lo + (i + 1) * (hi - lo) / n_bins)):
+                    raise SystemExit(f"Aborting: {tag} {p['x']} bin {i} edges are not the uniform partition")
+                if (b["n_feasible"] == 0) != (b["y_min_feasible"] is None):
+                    raise SystemExit(f"Aborting: {tag} {p['x']}x{p['y']} bin {i} feasible extent inconsistent")
+                if b["y_min_feasible"] is not None and not (ylo - 1e-9 <= b["y_min_feasible"] <= b["y_max_feasible"] <= yhi + 1e-9):
+                    raise SystemExit(f"Aborting: {tag} {p['x']}x{p['y']} bin {i} extent outside the swept range")
+            # bin i spans the i-th of n_bins equal slices of x's swept range (checked above): [n_points, n_feasible,
+            # y_min_feasible, y_max_feasible]
+            pairs.append({"x": p["x"], "y": p["y"],
+                          "bins": [[b["n_points"], b["n_feasible"], _sig(b["y_min_feasible"], 5), _sig(b["y_max_feasible"], 5)]
+                                   for b in p["bins"]]})
+        for bp in r["boundary_points"]:
+            if not bp["normalized_gap"] < 1e-3:
+                raise SystemExit(f"Aborting: boundary point gap {bp['normalized_gap']} in {tag}")
+        box = r["feasible_minimal_box"]
+        if box is not None:
+            for k, (a, b) in box.items():
+                if not (dims[k]["low"] - 1e-9 <= a <= b <= dims[k]["high"] + 1e-9):
+                    raise SystemExit(f"Aborting: minimal box {k} outside the swept range in {tag}")
+        checks += 1
+        f_rows.append({
+            "scenario_id": r["scenario_id"], "basis": r["basis"], "tier_id": r["tier_id"], "measure": r["measure"],
+            "fee_eur": r["threshold_eur"], "deadline": r["deadline"], "n_points": r["n_points"],
+            "n_feasible": r["n_feasible"], "share": r["share_of_swept_space"],
+            "unknown_months": r["n_points_with_unknown_months"],
+            "active": r["active_dimensions"], "inert": r["inert_dimensions"],
+            "box": None if box is None else {k: [_sig(a), _sig(b)] for k, (a, b) in box.items()},
+            "pairs": pairs,
+            "boundary": [{"f": {k: _sig(v) for k, v in bp["feasible_side"].items()},
+                          "i": {k: _sig(v) for k, v in bp["infeasible_side"].items()},
+                          "gap": _sig(bp["normalized_gap"], 3)} for bp in r["boundary_points"]],
+        })
+
+    commit = _git_commit(folder)
+    return {
+        "contract_version": manifest["contract_version"], "provenance": "MIXED",
+        "source": {"commit": commit, "uncommitted_changes": _git_dirty(folder),
+                   "model_version": manifest["model_version"], "integrity_checks": checks,
+                   "datasets": [f"{d}.json" for d in ENGINE_DATASETS]},
+        "scenarios": scenarios, "tiers": tiers,
+        "manifest": {
+            "classification": manifest["classification"], "limitations": manifest["limitations"],
+            "modules": modules, "edges": edges, "unresolved_references": unresolved,
+            "edge_rule": ("An edge A -> B is drawn only when one of B's manifest inputs names module A (phrases: "
+                          + ", ".join(f"'{k}'" for k in MODULE_REFERENCES)
+                          + ") or names a file listed in A's source_files, data_files or outputs. The input text is "
+                            "kept as the edge's evidence."),
+            "roadmap": ROADMAP,
+            "roadmap_source": "DECISIONS.md #44 (owner-approved order); each milestone needs explicit authorization",
+        },
+        "decomposition": {
+            "classification": decomp["classification"], "limitations": decomp["limitations"],
+            "semantics": design.get("semantics"), "labels": labels, "factors": factor_sets,
+            "overhead_levels": overhead_levels,
+            "outcomes": design.get("outcomes"), "rows": d_rows,
+        },
+        "frontier": {
+            "classification": frontier["classification"], "limitations": frontier["limitations"],
+            "label": FRONTIER_LABEL,
+            "design": {k: fmeta.get(k) for k in ("sequence", "n_points", "tier_id", "thresholds_eur", "deadlines",
+                                                 "measures", "bins_per_pair", "boundary_points_per_set",
+                                                 "bisection_steps", "dimensions", "pricing_regime", "electricity",
+                                                 "share_semantics")},
+            "rows": f_rows,
+        },
+    }
+
+
+def by_status(modules: list[dict], mid: str) -> str | None:
+    return next((m["status"] for m in modules if m["id"] == mid), None)

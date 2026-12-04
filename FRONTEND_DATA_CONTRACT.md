@@ -1,4 +1,4 @@
-# TOKEN-FLOOR · Frontend data contract (v2.0.0)
+# TOKEN-FLOOR · Frontend data contract (v2.1.0)
 
 The interface between the quantitative engine and the public website in `web/`. The frontend never imports
 `src/token_floor` and never runs a simulation. It reads static JSON produced by one read-only exporter.
@@ -8,7 +8,7 @@ data/processed/{m2,m2_1,m2_2,m2_3} + config/m2_2_events.json      exports/v2 (M3
         │  python web/scripts/export_frontend_data.py [--m3 …/exports/v2]   (stdlib only, read-only)
         │                                          └─ web/scripts/m3_bridge.py
         ▼
-web/public/data/{meta,history,scenarios,life,market,sensitivity,m3_paths,m3_ensemble}.json
+web/public/data/{meta,history,scenarios,life,market,sensitivity,m3_paths,m3_ensemble,engine}.json
         │  fetch() at runtime, cached per session (web/src/lib/data.ts); m3_ensemble only when its block nears the viewport
         ▼
 React components (types in web/src/lib/contract.ts)
@@ -61,6 +61,8 @@ Before writing anything, the exporter recomputes every `first_reached` month fro
 | `source_commit` | `git rev-parse --short HEAD` of the engine repo at export time, or `null`. |
 | `milestones` | Status strings shown in the footer, e.g. `"M3": "built at 776d3f2, awaiting review"`. |
 | `files` | Map of file name → description. **A `null` value means "not produced"**: the frontend does not fetch it and renders an empty state instead of a 404. |
+
+Current keys: `history.json`, `scenarios.json`, `life.json`, `market.json`, `sensitivity.json`, `m3_paths.json`, `m3_ensemble.json`, `engine.json` (2.1.0).
 
 ### `history.json` (M2.1 panel + M2.3 validation, OBSERVED)
 - `prices[]`: one row per dated list price. Fields: `id` (`plan|region|date`), `provider`, `product`, `tier`,
@@ -202,6 +204,76 @@ Reading rules the site follows:
 - thresholds are non-monotone (first reached, spells, "not by Dec 2036"); months short of capacity are "not full
   service", distinct from "unknown";
 - the default setting is marked wherever the ensemble is shown, because it reproduces `m3_paths.json`.
+
+### `engine.json`: engine manifest, grid variance decomposition, frontier sweep (TypeScript `Engine`, ~340 KB, `/engine/` only)
+
+Added in frontend contract 2.1.0 (additive). Produced by `m3_bridge.build_engine` from the quant contract 2.1 datasets
+`engine_manifest`, `variance_decomposition` and `frontier_sweep` (exports/v2, engine `9800c4a`, model 3.2.0). Written
+only when all three exist; otherwise an existing `engine.json` is kept and `meta.files["engine.json"]` stays set.
+`data.ts` accepts `contract_version` 2.x. The bridge aborts before writing unless (299 checks at `9800c4a`):
+1. every module status is in {IMPLEMENTED, PARTIAL, PLANNED, REJECTED}, ids are unique, every REJECTED module has a
+   `rejection_reason`, and no data-flow edge touches a rejected module; every roadmap module exists;
+2. every `decomposed` row's main + two-way + higher-order shares sum to 1 (± 1e-4) and its variances to
+   `total_variance`; `zero_variance` rows have total 0 and null shares; pooled rows carry the "#42" caveat label;
+   factor levels are identical within a scope;
+3. every frontier share equals `n_feasible / n_points`; active ∪ inert dimensions = the six swept dimensions; each
+   pair has `bins_per_pair` bins on the uniform partition of x's range whose counts sum to the sweep; feasible
+   y-extents lie inside the swept range (null exactly when a bin has no feasible point); boundary gaps < 1e-3;
+   minimal boxes lie inside the swept ranges;
+4. each tier has a single requested-basket count (for the "Mainstream (2 baskets)" control labels); every overhead
+   level id parses to a multiplier declared in `metadata.ensemble.dimensions.overhead_multiplier`.
+
+```jsonc
+{
+  "contract_version": "2.1.0", "provenance": "MIXED",
+  "source": { "commit", "uncommitted_changes", "model_version", "integrity_checks", "datasets": [] },
+  "scenarios": [{ "id", "label" }], "tiers": [{ "id", "label", "requested_baskets", "overhead_eur" }],
+  "manifest": {
+    "classification", "limitations",
+    "modules": [/* engine_manifest rows verbatim: id, name, status, summary, inputs, outputs, equations,
+                  source_files, commits, commit_note, data_files, tests, specified_in, rejection_reason, limitations */],
+    "edges": [{ "from", "to", "evidence": ["<the input strings that justify it>"], "rules": ["named module" | "file"] }],
+    "unresolved_references": [],          // inputs that mention M2/M3 but resolve to no module: no edge is drawn
+    "edge_rule",                          // text shown on the page
+    "roadmap": [{ "stage": "M3" | "M3.1" | "M4a" | "M5 ABM", "modules": [] }], "roadmap_source"
+  },
+  "decomposition": {
+    "classification", "limitations", "semantics",
+    "labels": { "pooled" | "sticky" | "contestable": "<verbatim label>" },
+    "factors": { "<scope>": [["<factor>", ["<level>", …]], …] },   // sticky: anchor_path_variant; contestable: contestable_markup
+    "overhead_levels": { "oh0.5": 0.5, "oh1": 1, "oh2": 2 },       // level id → declared multiplier of the tier overhead (checked against metadata.ensemble)
+    "outcomes": [],
+    "rows": [{                            // 216 = 12 cases × 3 scopes × 6 outcomes
+      "scenario_id", "basis", "tier_id", "scope", "outcome", "kind", "unit", "measure", "fee_eur", "n_points",
+      "n_missing", "status", "mean", "total_variance",
+      "main": [/* share per factor, aligned with factors[scope]; null when undefined */],
+      "pairs": [[a, b, share]],           // two-way terms by factor index
+      "higher_order",                     // three- and four-way share
+      "level_means": [[/* per level */] | null]   // window omitted (null): 14 analogues shown by share only
+    }]
+  },
+  "frontier": {
+    "classification", "limitations", "label": "share of the swept space, uniform design measure; not a probability",
+    "design": { "sequence", "n_points": 1024, "tier_id", "thresholds_eur", "deadlines", "measures", "bins_per_pair",
+                "boundary_points_per_set", "bisection_steps", "dimensions": [{ "id", "low", "high", "unit",
+                "classification" }], "pricing_regime", "electricity", "share_semantics" },
+    "rows": [{                            // 72 = 3 scenarios × 2 bases × 2 measures × €5/€10 × 3 deadlines
+      "scenario_id", "basis", "tier_id", "measure", "fee_eur", "deadline", "n_points", "n_feasible", "share",
+      "unknown_months", "active": [], "inert": [], "box": { "<dim>": [lo, hi] } | null,
+      "pairs": [{ "x", "y", "bins": [[n_points, n_feasible, y_min_feasible, y_max_feasible]] }],  // bin i = i-th equal slice of x
+      "boundary": [{ "f": { "<dim>": v }, "i": { "<dim>": v }, "gap" }]                         // feasible / infeasible side
+    }]
+  }
+}
+```
+
+Reading rules: an edge exists only when a module's manifest `inputs` name another module ("M2 engine", "M2.2
+simulator", "M2.2 events", "M3 engine") or one of its files; the roadmap is milestone order, never data flow.
+Decomposition shares are a "share of the variance of the declared grid; describes the grid design, not uncertainty
+in the world", never probabilities; lead with sticky and contestable, label pooled with the #42 caveat. Frontier
+shares are a "share of the swept space, uniform design measure; not a probability". The pair table holds only 1-D
+bins of x with the feasible y-extent; no 2-D cell counts exist in the export and none are drawn. Values are
+rounded to 6 significant digits (5 for level means and y-extents).
 
 ## Pending interfaces: what Codex needs to provide
 

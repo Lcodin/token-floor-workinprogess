@@ -382,3 +382,142 @@ export interface M3Ensemble extends M3Common {
   cases: M3EnsembleCase[];
 }
 
+
+/* ============================================================================================ engine.json (2.1) */
+export type ModuleStatus = "IMPLEMENTED" | "PARTIAL" | "PLANNED" | "REJECTED";
+
+/** One row of the quant engine_manifest, copied verbatim. Unspecified fields are null (PLANNED / REJECTED). */
+export interface EngineModule {
+  id: string;
+  name: string;
+  status: ModuleStatus;
+  summary: string;
+  inputs: string[] | null;
+  outputs: string[] | null;
+  equations: string[] | null;
+  source_files: string[];
+  commits: string[];
+  commit_note: string | null;
+  data_files: string[];
+  tests: string[];
+  specified_in: string | null;
+  rejection_reason: string | null;
+  limitations: string[];
+}
+
+/** A data-flow edge derived by the bridge from the manifest only; `evidence` holds the input strings that justify it. */
+export interface EngineEdge {
+  from: string;
+  to: string;
+  evidence: string[];
+  rules: Array<"named module" | "file">;
+}
+
+export type DecompScope = "sticky" | "contestable" | "pooled";
+
+export interface DecompRow {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  scope: DecompScope;
+  outcome: string;
+  kind: string; // "numeric" | "indicator_reached_by_2036_12"
+  unit: string;
+  measure: string | null;
+  fee_eur: number | null;
+  n_points: number;
+  n_missing: number;
+  status: "decomposed" | "zero_variance" | "undefined_missing_values";
+  mean: number | null;
+  total_variance: number | null;
+  /** main-effect share per factor, aligned with decomposition.factors[scope]; null when undefined (zero variance) */
+  main: Array<number | null>;
+  /** two-way interactions: [factor index a, factor index b, share] */
+  pairs: Array<[number, number, number | null]>;
+  higher_order: number | null;
+  /** mean of the outcome at each level of each factor (window omitted: null) */
+  level_means: Array<number[] | null> | null;
+}
+
+export interface FrontierDimension {
+  id: string;
+  low: number;
+  high: number;
+  unit: string;
+  classification: string;
+}
+
+export interface FrontierPair {
+  x: string;
+  y: string;
+  /** one entry per equal slice of x's swept range: [n_points, n_feasible, y_min_feasible, y_max_feasible] */
+  bins: Array<[number, number, number | null, number | null]>;
+}
+
+export interface FrontierRow {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  measure: "cost_feasible" | "commercial_feasible";
+  fee_eur: number;
+  deadline: string;
+  n_points: number;
+  n_feasible: number;
+  share: number;
+  unknown_months: number;
+  active: string[];
+  inert: string[];
+  box: Record<string, [number, number]> | null;
+  pairs: FrontierPair[];
+  boundary: Array<{ f: Record<string, number>; i: Record<string, number>; gap: number }>;
+}
+
+export interface Engine {
+  contract_version: string;
+  provenance: "MIXED";
+  source: { commit: string | null; uncommitted_changes: boolean; model_version: string; integrity_checks: number; datasets: string[] };
+  scenarios: Array<{ id: string; label: string }>;
+  tiers: Array<{ id: string; label: string; requested_baskets: number; overhead_eur: number | null }>;
+  manifest: {
+    classification: string;
+    limitations: string[];
+    modules: EngineModule[];
+    edges: EngineEdge[];
+    unresolved_references: string[];
+    edge_rule: string;
+    roadmap: Array<{ stage: string; modules: string[] }>;
+    roadmap_source: string;
+  };
+  decomposition: {
+    classification: string;
+    limitations: string[];
+    semantics: string | null;
+    labels: Record<DecompScope, string>;
+    factors: Record<DecompScope, Array<[string, string[]]>>;
+    /** overhead level id ("oh0.5") → declared multiplier of the tier's overhead */
+    overhead_levels: Record<string, number>;
+    outcomes: string[] | null;
+    rows: DecompRow[];
+  };
+  frontier: {
+    classification: string;
+    limitations: string[];
+    label: string;
+    design: {
+      sequence: string;
+      n_points: number;
+      tier_id: string;
+      thresholds_eur: number[];
+      deadlines: string[];
+      measures: string[];
+      bins_per_pair: number;
+      boundary_points_per_set: number;
+      bisection_steps: number;
+      dimensions: FrontierDimension[];
+      pricing_regime: string;
+      electricity: string;
+      share_semantics: string;
+    };
+    rows: FrontierRow[];
+  };
+}

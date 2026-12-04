@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AnimatedNumber, Badge, Loading, Panel, ProvenanceLegend, Reveal, Segmented } from "@/components/ui";
 import { PROVIDER_COLOR } from "@/components/sections/HistorySection";
@@ -65,6 +65,16 @@ export function Research() {
         <div className="eyebrow mb-3">Evidence classes used across the interface</div>
         <ProvenanceLegend kinds={["OBSERVED", "ESTIMATED", "ASSUMED", "CONDITIONAL", "ILLUSTRATIVE", "UNVERIFIED", "INCONCLUSIVE"]} />
       </Panel>
+
+      <a href="/engine/" className="group panel mb-10 flex flex-wrap items-center justify-between gap-3 p-5 transition-colors hover:border-cyan/60">
+        <div>
+          <div className="eyebrow mb-1">The engine</div>
+          <div className="text-[14px] text-ink">Every model module, how its outputs feed the others, and the equations it implements, with the grid variance decomposition and the Sobol frontier sweep.</div>
+        </div>
+        <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+          Open /engine <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
 
       <Block n="01" title="Methodology">
         <div className="grid gap-3 md:grid-cols-2">

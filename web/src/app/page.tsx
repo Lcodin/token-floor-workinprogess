@@ -36,6 +36,9 @@ export default function Home() {
             <a href="/research/" className="group flex items-center justify-between rounded-sm border border-line-2 px-4 py-3 text-[13px] text-ink transition-colors hover:border-cyan/60 hover:text-cyan">
               Methodology, data & validation <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </a>
+            <a href="/engine/" className="group flex items-center justify-between rounded-sm border border-line-2 px-4 py-3 text-[13px] text-ink transition-colors hover:border-cyan/60 hover:text-cyan">
+              The engine: models, data flow & maths <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+            </a>
             <a href="/lab/" className="group flex items-center justify-between rounded-sm border border-line-2 px-4 py-3 text-[13px] text-ink transition-colors hover:border-cyan/60 hover:text-cyan">
               Scenario laboratory <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </a>

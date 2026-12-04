@@ -47,6 +47,7 @@ export function Nav() {
   const items = [
     ...HOME_SECTIONS.map((s) => ({ href: `/#${s.id}`, label: s.label, key: s.id, on: home && active === s.id })),
     { href: "/lab/", label: "Lab", key: "lab", on: path.startsWith("/lab") },
+    { href: "/engine/", label: "Engine", key: "engine", on: path.startsWith("/engine") },
     { href: "/research/", label: "Research", key: "research", on: path.startsWith("/research") },
   ];
 
@@ -57,26 +58,26 @@ export function Nav() {
           <Logo />
           <span className="font-mono text-[12px] tracking-[0.28em] text-ink">TOKEN·FLOOR</span>
         </a>
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 min-[1200px]:flex">
           {items.map((it) => (
             <li key={it.key} className="relative">
-              <a href={it.href} className={`relative block px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${it.on ? "text-ink" : "text-mute hover:text-ink-2"}`}>
+              <a href={it.href} className={`relative block px-2.5 py-1.5 font-mono 2xl:px-3 text-[11px] uppercase tracking-[0.14em] transition-colors ${it.on ? "text-ink" : "text-mute hover:text-ink-2"}`}>
                 {it.label}
                 {it.on && <motion.span layoutId="nav-ind" className="absolute inset-x-2 -bottom-[11px] h-px bg-cyan shadow-[0_0_10px_rgb(62_230_255/0.9)]" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
               </a>
             </li>
           ))}
         </ul>
-        <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute lg:flex">
+        <div className="hidden items-center gap-2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-mute min-[1400px]:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-amber" />
           Conditional scenarios · not forecasts
         </div>
-        <button className="p-1 text-ink-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button className="p-1 text-ink-2 min-[1200px]:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
       {open && (
-        <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="border-t border-line bg-void/95 px-5 py-3 backdrop-blur-xl lg:hidden">
+        <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="border-t border-line bg-void/95 px-5 py-3 backdrop-blur-xl min-[1200px]:hidden">
           {items.map((it) => (
             <li key={it.key}>
               <a onClick={() => setOpen(false)} href={it.href} className="block py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-2">
