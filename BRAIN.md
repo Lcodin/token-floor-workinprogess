@@ -98,7 +98,14 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   OBSERVED SEC capex panel (5 firms x 31 quarters), System Dynamics investment loop (third-order delay, fixed-life
   retirement, M2 cost engine) and deterministic threshold regimes with hysteresis. Official pattern check calibrated to filings
   <= 2025-03-31: hold-out FAIL (reviewer PASS WITH FIXES applied, #54); behavioural parameters stay ASSUMED. Also `frontier_points.json` (Sobol replay).
-- **Next (owner-approved roadmap toward Agent-Based Modeling):** M5 oligopoly pricing game (ABM), gated by pattern-oriented validation; probabilistic DBN rejected. M4 public platform. Each milestone needs explicit authorization.
+- **M5 phase 1 (design and pre-registration, DECISIONS #55-#64):** [design](reports/M5_design.md),
+  [frozen criteria](reports/M5_preregistration.md), `config/m5_criteria.json` (sha256 of the markdown; `tests/test_m5_prereg.py`).
+  Oligopoly pricing ABM: providers on M3/M4a cost and capacity state, quantile consumers (human-paced vs agentic), alternating-move
+  local best response, no equilibrium claimed. Gate: reproduce unforced P1 (flat ~USD 20), P2 (low tier and a tier at 2x+ the flagship emerge), P3
+  (impulse twin-run: scarcity rationed by allowances and gating); level criteria are conditional checks; beat cost-plus (all gate criteria) and static best response (P1a) by 0.25; FAIL is reported, criteria never change; H-B (post-freeze) reported, not in the gate. Allowance tightening over time is NOT established in the panel (G-M5-2), so P3 can reach only PASS-SIM-ONLY today.
+  No simulation code yet.
+- **Next:** M5 phase 2 (build, dev grid only, no pattern metric) then phase 3 (single scoring run) after the freeze commit and tag m5-prereg-v1 (evidence collection authorised after the freeze);
+  M4 public platform. Each milestone needs explicit authorization. Probabilistic DBN rejected.
 - **Live status, latest tests and commits:** HANDOFF.md.
 
 ## 5. Map

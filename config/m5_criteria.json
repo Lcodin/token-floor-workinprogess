@@ -1,0 +1,1179 @@
+{
+  "schema_version": "2.2.0",
+  "prereg_version": "M5-prereg v1",
+  "drafted_on": "2026-12-04",
+  "registered_on": "date of the commit tagged m5-prereg-v1",
+  "worktree_head_at_registration": "dcd4e4d",
+  "git_tag": "m5-prereg-v1",
+  "markdown_file": "reports/M5_preregistration.md",
+  "markdown_sha256": "aa1f389da935d1f6a7c13ee2e72a25faa2ec7e861c613d6ba01106a0d353eccd",
+  "hash_rule": "sha256 of the file bytes after replacing CRLF by LF; no BOM",
+  "status": "FROZEN: no model code existed at registration (self-attested)",
+  "scoring_precondition": {
+    "command": "git diff --quiet m5-prereg-v1 -- <frozen_files>",
+    "frozen_files": [
+      "reports/M5_preregistration.md",
+      "config/m5_criteria.json",
+      "config/m5_prereg_manifest.json",
+      "tests/test_m5_prereg.py",
+      "data/processed/m2_1/prices.csv",
+      "data/processed/m2_1/access.csv",
+      "data/processed/m2_1/observations.csv",
+      "data/processed/m2_1/metrics.json",
+      "config/m2.json",
+      "config/m2_scenarios.json",
+      "config/m2_parameters.json",
+      "config/m2_2_events.json",
+      "config/m3.json",
+      "config/m4a.json",
+      "scripts/build_consumer.py",
+      "data/processed/m1_1/reference_costs.csv",
+      "data/processed/m1_2/gpt_oss_tail.csv",
+      "data/processed/m4a/capex_quarterly.csv",
+      "src/token_floor/audit.py",
+      "src/token_floor/capex.py",
+      "src/token_floor/consumer_history.py",
+      "src/token_floor/events.py",
+      "src/token_floor/households.py",
+      "src/token_floor/market.py",
+      "src/token_floor/production.py",
+      "src/token_floor/sd.py",
+      "src/token_floor/sd_runs.py",
+      "src/token_floor/sd_validation.py",
+      "src/token_floor/simulator.py",
+      "src/token_floor/structural.py"
+    ],
+    "also": "manifest hashes and the like_for_like source hash must match",
+    "tag_anchor": {
+      "recorded_in": [
+        "DECISIONS.md",
+        "HANDOFF.md"
+      ],
+      "check": "git rev-parse m5-prereg-v1^{commit} equals the recorded SHA",
+      "record": "tagged commit SHA and manifest sha256"
+    }
+  },
+  "windows": {
+    "burn_in": "variable, frozen 2024-02 environment",
+    "history": [
+      "2024-02",
+      "2026-12"
+    ],
+    "design_visible": [
+      "2024-02",
+      "2025-12"
+    ],
+    "scoring_2026": [
+      "2026-01",
+      "2026-12"
+    ],
+    "forward_unscored": [
+      "2027-01",
+      "2036-12"
+    ]
+  },
+  "major_firm_min_paid_share": 0.1,
+  "tier_min_share_of_firm_paid": 0.02,
+  "tier_min_persistence_months": 6,
+  "run_set": {
+    "scoring_grid": {
+      "m_w_usd": [
+        16,
+        24,
+        36
+      ],
+      "sigma_w": [
+        0.5,
+        0.9
+      ],
+      "g_per_year": {
+        "scarcity": 0.0,
+        "balanced": 0.15,
+        "abundance": 0.3
+      },
+      "n_firms": [
+        3,
+        5
+      ],
+      "alpha_agentic": [
+        0.05,
+        0.2
+      ],
+      "rho_0": [
+        0.7,
+        1.0
+      ]
+    },
+    "n_configs": 144,
+    "development_grid": {
+      "m_w_usd": [
+        10,
+        60
+      ],
+      "sigma_w": [
+        0.7
+      ],
+      "g_per_year": [
+        0.1,
+        0.25
+      ],
+      "n_firms": [
+        4
+      ],
+      "alpha_agentic": [
+        0.1
+      ],
+      "rho_0": [
+        0.85
+      ]
+    },
+    "fixed_assumed": {
+      "price_grid_ratio": 1.05,
+      "price_index_min": 0,
+      "price_index_max": 141,
+      "allowance_grid_ratio": 1.25,
+      "allowance_index_min": -14,
+      "allowance_index_max": 22,
+      "x_human_baskets": 1.0,
+      "agentic_usage_ratio": 4,
+      "gamma": 0.5,
+      "lambda_satiation": 3,
+      "kappa_max": 1.5,
+      "consumer_types": 240,
+      "agentic_value_multiplier": 5,
+      "n_0": 1000000,
+      "overhead_usd": 2,
+      "rental_variable_usd_per_basket": 0.08,
+      "frontier_cost_multiplier": 4,
+      "free_allowance_exponent": -10,
+      "tier_menu_cost_fraction": 0.1,
+      "max_paid_tiers": 5,
+      "min_paid_tiers": 1,
+      "margin_n1": 0.2,
+      "seed_utilisation": 0.75,
+      "seed_allowance_baskets": 1.0,
+      "price_step_deviations": 3,
+      "allowance_step_deviations": 2,
+      "add_tier_price_step": 6,
+      "add_tier_price_index_max": 138,
+      "add_tier_allowance_indices": [
+        -14,
+        -10,
+        -6,
+        -2,
+        2,
+        6,
+        10,
+        14,
+        18,
+        22
+      ],
+      "add_tier_candidates": 480,
+      "adoption_relative_tolerance": 1e-12,
+      "burn_in_stable_months_factor": 2,
+      "burn_in_cap_months": 240,
+      "n2_iteration_cap": 50,
+      "price_adjustment_menu_cost": 0,
+      "inflation": 0,
+      "discount_rate": 0,
+      "rival_observation_lag_months": 1,
+      "move_effect_lag_months": 1,
+      "provenance": "ASSUMED",
+      "basis": "Rental",
+      "demand_path": "M4a steady",
+      "sd_efficiency_equals_g": true,
+      "pre_2026_regime": "held at 2026-01 value; kappa_t and c_t both from CostTables at negative months",
+      "capacity_reference_seed_index": 40,
+      "theta_bisection": {
+        "lo": 0.001,
+        "hi": 1,
+        "iterations": 40,
+        "rule": "f(theta)=theta-min(1,C/L(theta)); L(1)<=C gives 1; f(lo)>=0 gives lo; else 40 steps, f(mid)>=0 -> hi=mid else lo=mid; theta=hi"
+      },
+      "cost_charge": "on-demand c_t(u*) = V + F R / u* per delivered basket x min(L,C); C an availability cap",
+      "usage_ratio_source": "M3 premium tier (mainstream would give 1)",
+      "baskets_per_job_source": "config/m2_2_events.json",
+      "seed_prices": {
+        "0.0": {
+          "unit_cost": 3.5077,
+          "price": 6.8846,
+          "index": 40
+        },
+        "0.15": {
+          "unit_cost": 4.5606,
+          "price": 8.2007,
+          "index": 43
+        },
+        "0.30": {
+          "unit_cost": 5.7475,
+          "price": 9.6843,
+          "index": 47
+        }
+      }
+    }
+  },
+  "patterns": {
+    "P1": {
+      "label": "flat flagship sticker price near USD 20",
+      "evidence": {
+        "rows_before_2026": [
+          {
+            "file": "prices.csv",
+            "line": 2,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2024-01-10",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 3,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-01-02",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 5,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-09-06",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 7,
+            "id": "Anthropic/Claude/Pro|US|2023-09-07",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 10,
+            "id": "Anthropic/Claude/Pro|USD reference|2025-06-03",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 12,
+            "id": "Anthropic/Claude/Pro|USD reference|2025-10-01",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 19,
+            "id": "Microsoft/Copilot/Pro|US|2024-01-15",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 20,
+            "id": "Google/Gemini/Google One AI Premium|USD reference|2024-02-08",
+            "amount": 19.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 23,
+            "id": "Google/Gemini/Google AI Pro|USD reference|2025-05-20",
+            "amount": 19.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 30,
+            "id": "Google/Gemini/Google One AI Premium|USD reference|2025-01-01",
+            "amount": 19.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 43,
+            "id": "OpenAI/ChatGPT/Plus|US|2023-02-01",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "rows_2026": [
+          {
+            "file": "prices.csv",
+            "line": 14,
+            "id": "Anthropic/Claude/Pro|USD reference|2026-06-01",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 16,
+            "id": "Anthropic/Claude/Pro|USD reference|2026-12-01",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 25,
+            "id": "Google/Gemini/Google AI Pro|USD reference|2026-01-05",
+            "amount": 19.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 28,
+            "id": "OpenAI/ChatGPT/Plus|US|2026-01-16",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 36,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2026-04-09",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 42,
+            "id": "Perplexity/Perplexity/Pro|USD reference|2026-12-03",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 44,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2026-12-03",
+            "amount": 20.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "context_not_scored": [
+          {
+            "file": "prices.csv",
+            "line": 21,
+            "id": "Google/Gemini/Google AI Pro|ES|2025-10-07",
+            "amount": 21.99,
+            "currency": "EUR",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 22,
+            "id": "Google/Gemini/Google AI Ultra|ES|2025-10-07",
+            "amount": 274.99,
+            "currency": "EUR",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 49,
+            "id": "Microsoft/Microsoft 365/Premium|ES|2026-12-03",
+            "amount": 22.0,
+            "currency": "EUR",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 33,
+            "id": "xAI/The X Subscription/Premium|USD reference|2026-10-12",
+            "amount": 30.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "summary": "18 USD list rows, 5 providers, 19.99 or 20, 2023-02-01..2026-12-03; no within-series nominal change in this panel"
+      }
+    },
+    "P2": {
+      "label": "low tier near USD 5-8 and high tiers near USD 100-200+ emerge",
+      "evidence": {
+        "low_tier_rows_2026": [
+          {
+            "file": "prices.csv",
+            "line": 27,
+            "id": "OpenAI/ChatGPT/Go|US|2026-01-16",
+            "amount": 8.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 32,
+            "id": "xAI/The X Subscription/Plus|USD reference|2026-10-12",
+            "amount": 8.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "intermediate_context": [
+          {
+            "file": "prices.csv",
+            "line": 33,
+            "id": "xAI/The X Subscription/Premium|USD reference|2026-10-12",
+            "amount": 30.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "high_rows_before_2026": [
+          {
+            "file": "prices.csv",
+            "line": 4,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 6,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 8,
+            "id": "Anthropic/Claude/Max 5x|USD reference|2025-04-09",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 9,
+            "id": "Anthropic/Claude/Max 20x|USD reference|2025-04-09",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 24,
+            "id": "Google/Gemini/Google AI Ultra|USD reference|2025-05-20",
+            "amount": 249.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 31,
+            "id": "Google/Gemini/Google AI Ultra|US|2025-05-20",
+            "amount": 249.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 45,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2024-12-05",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "high_rows_2026": [
+          {
+            "file": "prices.csv",
+            "line": 17,
+            "id": "Anthropic/Claude/Max|USD reference|2026-12-01",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 18,
+            "id": "Anthropic/Claude/Ultra|USD reference|2026-12-01",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 26,
+            "id": "Google/Gemini/Google AI Ultra|USD reference|2026-01-05",
+            "amount": 249.99,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 29,
+            "id": "OpenAI/ChatGPT/Pro 200|US|2026-01-16",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 34,
+            "id": "xAI/The X Subscription/Super|USD reference|2026-10-12",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 35,
+            "id": "xAI/The X Subscription/Ultra|USD reference|2026-10-12",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 37,
+            "id": "OpenAI/ChatGPT/Pro 100|USD reference|2026-04-09",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 38,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2026-04-09",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 39,
+            "id": "OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 40,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 41,
+            "id": "OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29",
+            "amount": 500.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 46,
+            "id": "OpenAI/ChatGPT/Pro 100|USD reference|2026-12-03",
+            "amount": 100.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 47,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2026-12-03",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          },
+          {
+            "file": "prices.csv",
+            "line": 48,
+            "id": "OpenAI/ChatGPT/Pro 500|USD reference|2026-12-03",
+            "amount": 500.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "ladder_usd": [
+          8,
+          19.99,
+          20,
+          30,
+          100,
+          200,
+          249.99,
+          500
+        ]
+      }
+    },
+    "P3": {
+      "label": "scarcity rationed by allowances and gating rather than price increases",
+      "evidence": {
+        "access_rows": [
+          {
+            "file": "access.csv",
+            "line": 2,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2024-12-07",
+            "capability": "o1 messages",
+            "allowance": "numerical",
+            "amount": "50",
+            "unit": "messages",
+            "reset": "week",
+            "bound": "provisional"
+          },
+          {
+            "file": "access.csv",
+            "line": 4,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-02-01",
+            "capability": "o1 messages",
+            "allowance": "numerical",
+            "amount": "50",
+            "unit": "messages",
+            "reset": "week",
+            "bound": "provisional"
+          },
+          {
+            "file": "access.csv",
+            "line": 6,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-09-01",
+            "capability": "o3 messages",
+            "allowance": "numerical",
+            "amount": "100",
+            "unit": "messages",
+            "reset": "week",
+            "bound": "exact"
+          },
+          {
+            "file": "access.csv",
+            "line": 10,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-01-02",
+            "capability": "o1",
+            "allowance": "undisclosed",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 12,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-01-02",
+            "capability": "o1",
+            "allowance": "documented unlimited",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 15,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-09-06",
+            "capability": "GPT-5",
+            "allowance": "undisclosed",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 16,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-09-06",
+            "capability": "GPT-5",
+            "allowance": "documented unlimited",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 17,
+            "id": "Anthropic/Claude/Pro|US|2023-09-07",
+            "capability": "Claude 2",
+            "allowance": "relative",
+            "amount": "5",
+            "unit": "multiple of free usage",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 19,
+            "id": "Anthropic/Claude/Max 20x|USD reference|2025-04-09",
+            "capability": "Claude usage",
+            "allowance": "relative",
+            "amount": "20",
+            "unit": "multiple of Pro usage",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 28,
+            "id": "Anthropic/Claude/Ultra|USD reference|2026-12-01",
+            "capability": "Claude usage",
+            "allowance": "relative",
+            "amount": "10",
+            "unit": "multiple of Pro usage",
+            "reset": "week",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 29,
+            "id": "Anthropic/Claude/Pro|USD reference|2023-10-11",
+            "capability": "Claude Pro messages (short conversations)",
+            "allowance": "numerical",
+            "amount": "100",
+            "unit": "messages",
+            "reset": "8 hours",
+            "bound": "lower"
+          },
+          {
+            "file": "access.csv",
+            "line": 31,
+            "id": "Anthropic/Claude/Pro|USD reference|2025-01-16",
+            "capability": "Claude Pro messages (short conversations)",
+            "allowance": "numerical",
+            "amount": "45",
+            "unit": "messages",
+            "reset": "5 hours",
+            "bound": "approx"
+          },
+          {
+            "file": "access.csv",
+            "line": 32,
+            "id": "Anthropic/Claude/Pro|USD reference|2025-07-07",
+            "capability": "Claude Pro messages (short conversations)",
+            "allowance": "numerical",
+            "amount": "45",
+            "unit": "messages",
+            "reset": "5 hours",
+            "bound": "approx"
+          },
+          {
+            "file": "access.csv",
+            "line": 33,
+            "id": "Microsoft/Copilot/Pro|US|2024-01-15",
+            "capability": "GPT-4 Turbo",
+            "allowance": "missing",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 38,
+            "id": "Google/Gemini/Google AI Pro|USD reference|2026-02-10",
+            "capability": "Gemini Thinking prompts",
+            "allowance": "numerical",
+            "amount": "300",
+            "unit": "prompts",
+            "reset": "day",
+            "bound": "upper"
+          },
+          {
+            "file": "access.csv",
+            "line": 40,
+            "id": "Google/Gemini/Google AI Pro|USD reference|2026-05-04",
+            "capability": "Gemini Thinking prompts",
+            "allowance": "numerical",
+            "amount": "300",
+            "unit": "prompts",
+            "reset": "day",
+            "bound": "upper"
+          },
+          {
+            "file": "access.csv",
+            "line": 50,
+            "id": "xAI/The X Subscription/Plus|USD reference|2026-10-12",
+            "capability": "Shared Grok and Cursor pool",
+            "allowance": "undisclosed",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 51,
+            "id": "xAI/The X Subscription/Premium|USD reference|2026-10-12",
+            "capability": "Shared Grok and Cursor pool",
+            "allowance": "relative",
+            "amount": "4",
+            "unit": "multiple of Plus pool",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 52,
+            "id": "xAI/The X Subscription/Super|USD reference|2026-10-12",
+            "capability": "Shared Grok and Cursor pool",
+            "allowance": "relative",
+            "amount": "15",
+            "unit": "multiple of Plus pool",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 53,
+            "id": "xAI/The X Subscription/Ultra|USD reference|2026-10-12",
+            "capability": "Shared Grok and Cursor pool",
+            "allowance": "relative",
+            "amount": "50",
+            "unit": "multiple of Plus pool",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 57,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2026-09-09",
+            "capability": "GPT-Live-1",
+            "allowance": "numerical",
+            "amount": "3",
+            "unit": "hours",
+            "reset": "day",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 58,
+            "id": "OpenAI/ChatGPT/Pro 100|USD reference|2026-09-09",
+            "capability": "GPT-Live-1",
+            "allowance": "numerical",
+            "amount": "15",
+            "unit": "hours",
+            "reset": "day",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 59,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2026-09-09",
+            "capability": "GPT-Live-1",
+            "allowance": "documented unlimited",
+            "amount": "",
+            "unit": "hours",
+            "reset": "day",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 60,
+            "id": "OpenAI/ChatGPT/Pro 500|USD reference|2026-09-29",
+            "capability": "Astra Ultrafast",
+            "allowance": "undisclosed",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 65,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2026-12-03",
+            "capability": "Chat messages",
+            "allowance": "dynamic",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 72,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-02-02",
+            "capability": "Deep research (original)",
+            "allowance": "numerical",
+            "amount": "100",
+            "unit": "queries",
+            "reset": "month",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 73,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-02-25",
+            "capability": "Deep research (original)",
+            "allowance": "missing",
+            "amount": "",
+            "unit": "",
+            "reset": "",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 74,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2025-04-24",
+            "capability": "Deep research (including lightweight)",
+            "allowance": "numerical",
+            "amount": "25",
+            "unit": "queries",
+            "reset": "month",
+            "bound": ""
+          },
+          {
+            "file": "access.csv",
+            "line": 75,
+            "id": "OpenAI/ChatGPT/Pro 200|USD reference|2025-04-24",
+            "capability": "Deep research (including lightweight)",
+            "allowance": "numerical",
+            "amount": "250",
+            "unit": "queries",
+            "reset": "month",
+            "bound": ""
+          }
+        ],
+        "observation_rows": [
+          {
+            "file": "observations.csv",
+            "line": 48,
+            "id": "OpenAI/ChatGPT/Plus|USD reference|2026-04-09",
+            "notes": "Weekly session allocation rebalanced."
+          }
+        ],
+        "price_rows": [
+          {
+            "file": "prices.csv",
+            "line": 9,
+            "id": "Anthropic/Claude/Max 20x|USD reference|2025-04-09",
+            "amount": 200.0,
+            "currency": "USD",
+            "price_basis": "list"
+          }
+        ],
+        "established": "gating across tiers at one date; deep research Pro->Plus is de-gating",
+        "partial": "flat price while allowances change; not like-for-like",
+        "contrary_not_like_for_like": [
+          "access L72->L75",
+          "access L73->L74",
+          "access L2,L4->L6"
+        ],
+        "not_established": "allowance tightening over time: 2 like-for-like pairs in metrics.json, both unchanged, 0 declines",
+        "like_for_like_pairs": 2,
+        "like_for_like_declines": 0,
+        "gap": "G-M5-2"
+      }
+    }
+  },
+  "gate_criteria": [
+    {
+      "id": "P1a",
+      "kind": "shape",
+      "subset": "the 96 cells with g in {0.15, 0.30}, pinned by list",
+      "s1_g_values": [
+        0.15,
+        0.3
+      ],
+      "subset_size": 96,
+      "n1_fall_reported": true,
+      "max_abs_index_step": 2,
+      "min_nonprice_changes": 1,
+      "min_fraction": "2/3",
+      "min_cells": 64
+    },
+    {
+      "id": "P2s-low",
+      "kind": "shape",
+      "subset_size": 144,
+      "index_diff_bounds": [
+        -32,
+        -11
+      ],
+      "min_fraction": "2/3",
+      "min_cells": 96
+    },
+    {
+      "id": "P2s-high",
+      "kind": "shape",
+      "subset_size": 144,
+      "min_index_diff": 15,
+      "min_fraction": "2/3",
+      "min_cells": 96
+    },
+    {
+      "id": "P3",
+      "kind": "shape",
+      "design": "impulse twin-run",
+      "subset_size": 144,
+      "capacity_cut_s": 0.35,
+      "impulse_month": "2025-01",
+      "twin_capacity_formula": "C^twin_i,t = (1 - s) x min(C_i,2024-12, L^base_i,2024-12) x (C_i,t / C_i,2024-12)",
+      "scoring_months": [
+        "2025-07",
+        "2025-12"
+      ],
+      "scoring_month_count": 6,
+      "min_months_each": 4,
+      "max_price_index_rise": 1,
+      "rationing_any_of": {
+        "allowance_index_fall_at_least": 1,
+        "gate_removed": true,
+        "twin_offers_fewer_paid_tiers": true
+      },
+      "min_fraction": "2/3",
+      "min_cells": 96
+    }
+  ],
+  "conditional_checks": [
+    {
+      "id": "P1b",
+      "window": "2026",
+      "index_bounds": [
+        57,
+        65
+      ],
+      "min_fraction": "1/2",
+      "min_cells": 72,
+      "subset_size": 144
+    },
+    {
+      "id": "P2s-high-band",
+      "index_diff_bounds": [
+        29,
+        69
+      ],
+      "min_fraction": "1/2",
+      "min_cells": 72,
+      "subset_size": 144
+    },
+    {
+      "id": "P2l-low",
+      "index_bounds": [
+        29,
+        47
+      ],
+      "min_fraction": "1/2",
+      "min_cells": 72,
+      "subset_size": 144
+    },
+    {
+      "id": "P2l-high",
+      "index_bounds": [
+        93,
+        131
+      ],
+      "min_fraction": "1/2",
+      "min_cells": 72,
+      "subset_size": 144
+    }
+  ],
+  "conditional_note": "ASSUMED value scale: outside the unforced claim, the verdict and N2 discrimination",
+  "null_models": {
+    "N1": "cost-plus",
+    "N2": "static simultaneous myopic ascent, cap 50",
+    "discrimination_margin": 0.25,
+    "beat_N1_on": [
+      "P1a",
+      "P2s-low",
+      "P2s-high",
+      "P3"
+    ],
+    "beat_N2_on": [
+      "P1a"
+    ],
+    "other_comparisons": "reported",
+    "null_auto_pass": false
+  },
+  "band_derivation": {
+    "rule": "ceil/floor of ln(x)/ln(1.05)",
+    "bands_usd": {
+      "flagship": [
+        16,
+        24
+      ],
+      "low": [
+        4,
+        10
+      ],
+      "high": [
+        90,
+        600
+      ]
+    },
+    "ratio_bands": {
+      "low": [
+        0.2,
+        0.6
+      ],
+      "conditional_high": [
+        4,
+        30
+      ]
+    }
+  },
+  "h_b": {
+    "in_gate": false,
+    "earliest_verdict": "2027-06-30",
+    "falsifiers": [
+      "F-B1 flagship list-price change",
+      "F-B2 new tier outside bands",
+      "F-B3 like-for-like decline at unchanged price, or price rise during scarcity"
+    ]
+  },
+  "forcing_clauses": 7,
+  "verdicts": [
+    "PASS",
+    "PASS-SIM-ONLY",
+    "INCOMPLETE",
+    "FAIL"
+  ],
+  "pass_sim_only_wording": "allowance tightening not observed (G-M5-2)",
+  "failure_handling": "Reported as FAIL; criteria never changed; v1 is the primary verdict.",
+  "tightening_evidence_requirement": ">= 2 like-for-like declines, declines > increases, each with equal OBSERVED list prices at both dates, snapshot-only",
+  "owner_decisions": {
+    "O1": "H-B outside the gate, reported prospective check",
+    "O2_O3": "level criteria conditional; P2s-high emergence; N2 discrimination on P1a only",
+    "O4": "impulse twin-run s=0.35, tau*=2025-01",
+    "fractions": "2/3 shape, 1/2 level",
+    "basis": "Rental",
+    "sd": "accepted as exogenous declared state",
+    "collection": "authorised after the freeze via snapshot rule",
+    "decided_on": "2026-12-04"
+  },
+  "capture_protocol": {
+    "cadence": "first UTC day of every month from the first month after the freeze until the scoring commit",
+    "urls": [
+      "https://chatgpt.com/pricing",
+      "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "https://claude.com/pricing",
+      "https://support.anthropic.com/en/articles/8324991-about-claude-pro-usage",
+      "https://gemini.google/subscriptions",
+      "https://gemini.google/es/subscriptions",
+      "https://support.google.com/gemini/answer/16275805",
+      "https://one.google.com/about/plans",
+      "https://www.perplexity.ai/hub",
+      "https://grok.com/news/x-subscription",
+      "https://www.microsoft.com/es-es/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q"
+    ],
+    "commit_every_scheduled_capture": true,
+    "failed_fetches_recorded": true,
+    "include_all_snapshot_dirs": true,
+    "builder": "scripts/build_consumer.py"
+  },
+  "gaps": [
+    "G-M5-1",
+    "G-M5-2",
+    "G-M5-3",
+    "G-M5-4",
+    "G-M5-5"
+  ]
+}
