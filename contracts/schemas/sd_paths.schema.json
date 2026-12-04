@@ -1,0 +1,636 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/sd_paths.schema.json",
+  "title": "TOKEN-FLOOR M3 export: sd_paths",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "family",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.2.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "m3",
+        "m4a_sd"
+      ]
+    },
+    "dataset": {
+      "const": "sd_paths"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "sd_scenario_id": {
+            "type": "string"
+          },
+          "variant": {
+            "enum": [
+              "default",
+              "low",
+              "high",
+              "variable_cost_pricing"
+            ]
+          },
+          "parameter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "life_years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "scenario_label": {
+            "type": "string"
+          },
+          "demand_growth": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "number"
+              },
+              "overrides": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            },
+            "required": [
+              "base",
+              "overrides"
+            ],
+            "additionalProperties": false
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "adjustment_time": {
+                "type": "number"
+              },
+              "construction_delay": {
+                "type": "number"
+              },
+              "perception_time": {
+                "type": "number"
+              },
+              "supply_line_weight": {
+                "type": "number"
+              },
+              "margin_sensitivity": {
+                "type": "number"
+              },
+              "target_utilization": {
+                "type": "number"
+              },
+              "target_margin": {
+                "type": "number"
+              },
+              "life_years": {
+                "type": "number"
+              },
+              "capital_rate": {
+                "type": "number"
+              },
+              "supply_line_form": {
+                "enum": [
+                  "legacy",
+                  "anchored"
+                ]
+              },
+              "pricing": {
+                "enum": [
+                  "normal_cost",
+                  "variable_cost"
+                ]
+              }
+            },
+            "required": [
+              "adjustment_time",
+              "capital_rate",
+              "construction_delay",
+              "life_years",
+              "margin_sensitivity",
+              "perception_time",
+              "pricing",
+              "supply_line_form",
+              "supply_line_weight",
+              "target_margin",
+              "target_utilization"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "initial_condition_unreachable"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "initial": {
+            "type": "object",
+            "properties": {
+              "capital_in_service_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "under_construction_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "target_orders_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "z0": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "capital_in_service_usd",
+              "target_orders_usd"
+            ],
+            "additionalProperties": false
+          },
+          "series": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "orders_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "capital_in_service_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "under_construction_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "completions_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "retirements_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "capacity_baskets": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "demand_pressure": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "perceived_pressure": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "utilization": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "price_usd_per_basket": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "unit_cost_owned_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "planned_cost_owned_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "unit_cost_rental_list_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "unit_cost_rental_regime_usd": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "margin": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  },
+                  "efficiency_factor": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 132,
+                    "maxItems": 132
+                  }
+                },
+                "required": [
+                  "capacity_baskets",
+                  "capital_in_service_usd",
+                  "completions_usd",
+                  "demand_pressure",
+                  "efficiency_factor",
+                  "margin",
+                  "orders_usd",
+                  "perceived_pressure",
+                  "planned_cost_owned_usd",
+                  "price_usd_per_basket",
+                  "retirements_usd",
+                  "under_construction_usd",
+                  "unit_cost_owned_usd",
+                  "unit_cost_rental_list_usd",
+                  "unit_cost_rental_regime_usd",
+                  "utilization"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "regime": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "glut",
+                    "balanced",
+                    "shortage"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              }
+            ]
+          },
+          "allowance_pressure": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              }
+            ]
+          },
+          "stock_check": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "capital_identity_residual": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "pipeline_identity_residual": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "capital_identity_residual",
+                  "pipeline_identity_residual"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "peak_orders_month": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "peak_orders_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "final_orders_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "min_utilization": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_pressure": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "orders_2036_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "observed_calendar_2025_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "z_over_target_last_24_months": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "overlay_2026": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "quarter": {
+                          "type": "string"
+                        },
+                        "observed_usd": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "sd_usd": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "gap_usd": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "gap_fraction": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "gap_fraction",
+                        "gap_usd",
+                        "observed_usd",
+                        "quarter",
+                        "sd_usd"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "final_orders_usd",
+                  "max_pressure",
+                  "min_utilization",
+                  "observed_calendar_2025_usd",
+                  "orders_2036_usd",
+                  "overlay_2026",
+                  "peak_orders_month",
+                  "peak_orders_usd",
+                  "z_over_target_last_24_months"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "allowance_pressure",
+          "demand_growth",
+          "error",
+          "initial",
+          "life_years",
+          "parameter",
+          "params",
+          "regime",
+          "run_id",
+          "scenario_label",
+          "sd_scenario_id",
+          "series",
+          "status",
+          "stock_check",
+          "summary",
+          "variant"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/frontier_points.schema.json",
+  "title": "TOKEN-FLOOR M3 export: frontier_points",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "family",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.2.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "m3",
+        "m4a_sd"
+      ]
+    },
+    "dataset": {
+      "const": "frontier_points"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "design"
+              },
+              "n_points": {
+                "const": 1024
+              },
+              "dimensions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              },
+              "units": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "points": {
+                "type": "array",
+                "minItems": 1024,
+                "maxItems": 1024,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dimensions",
+              "kind",
+              "n_points",
+              "note",
+              "points",
+              "units"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "set"
+              },
+              "scenario_id": {
+                "type": "string"
+              },
+              "basis": {
+                "enum": [
+                  "Owned",
+                  "Rental"
+                ]
+              },
+              "tier_id": {
+                "type": "string"
+              },
+              "measure": {
+                "enum": [
+                  "cost_feasible",
+                  "commercial_feasible"
+                ]
+              },
+              "threshold_eur": {
+                "type": "number"
+              },
+              "first_reached_month_index": {
+                "type": "array",
+                "minItems": 1024,
+                "maxItems": 1024,
+                "items": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 131
+                }
+              },
+              "feasible_by_deadline": {
+                "type": "object",
+                "required": [
+                  "2030-12",
+                  "2033-12",
+                  "2036-12"
+                ],
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[01]{1024}$"
+                }
+              },
+              "n_feasible": {
+                "type": "object",
+                "required": [
+                  "2030-12",
+                  "2033-12",
+                  "2036-12"
+                ],
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1024
+                }
+              }
+            },
+            "required": [
+              "basis",
+              "feasible_by_deadline",
+              "first_reached_month_index",
+              "kind",
+              "measure",
+              "n_feasible",
+              "scenario_id",
+              "threshold_eur",
+              "tier_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

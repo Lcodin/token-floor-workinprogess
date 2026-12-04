@@ -1,0 +1,13 @@
+{
+  "_note": "Captions read in the cash-flow statement / lease note text of the cited 10-K (fetched 2026-12-04 from EDGAR). Verified only in that filing; captions in earlier years are NOT individually verified. null = not verified.",
+  "MSFT": {"capex": {"caption": "Additions to property and equipment", "verified_in": "10-K 0001193125-26-323660 (FY2026, filed 2026-07-29)"},
+           "finance_lease_additions": {"caption": "Right-of-use assets obtained in exchange for lease obligations: Finance leases", "verified_in": "10-K 0001193125-26-323660"}},
+  "GOOGL": {"capex": {"caption": "Purchases of property and equipment", "verified_in": "10-K 0001652044-26-000018 (FY2025, filed 2026-02-05)"},
+            "finance_lease_additions": {"caption": "Assets obtained in exchange for lease liabilities: Finance leases", "verified_in": "10-K 0001652044-26-000018"}},
+  "AMZN": {"capex": {"caption": "Purchases of property and equipment", "verified_in": "10-K 0001018724-26-000004 (FY2025, filed 2026-02-06)"},
+           "finance_lease_additions": {"caption": null, "verified_in": null}},
+  "META": {"capex": {"caption": "Purchases of property and equipment", "verified_in": "10-K 0001628280-26-003942 (FY2025, filed 2026-01-29)"},
+           "finance_lease_additions": {"caption": null, "verified_in": null}},
+  "ORCL": {"capex": {"caption": "Capital expenditures", "verified_in": "10-K 0001193125-26-277521 (FY2026, filed 2026-06-22)"},
+           "finance_lease_additions": {"caption": "ROU assets obtained in exchange for lease obligations: Finance leases", "verified_in": "10-K 0001193125-26-277521"}}
+}

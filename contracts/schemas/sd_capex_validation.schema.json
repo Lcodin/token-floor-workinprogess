@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/sd_capex_validation.schema.json",
+  "title": "TOKEN-FLOOR M3 export: sd_capex_validation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "family",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.2.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "m3",
+        "m4a_sd"
+      ]
+    },
+    "dataset": {
+      "const": "sd_capex_validation"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "summary"
+              },
+              "label": {
+                "type": "string"
+              },
+              "cutoff_quarter": {
+                "type": "string"
+              },
+              "cutoff_filed": {
+                "type": "string"
+              },
+              "n_calibration": {
+                "type": "integer"
+              },
+              "n_holdout": {
+                "type": "integer"
+              },
+              "fitted": {
+                "type": "object"
+              },
+              "calibration_fit": {
+                "type": "object"
+              },
+              "holdout": {
+                "type": "object"
+              },
+              "direction_agreement": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "growth_path": {
+                "type": "object"
+              },
+              "baseline_direction_agreement": {
+                "type": "object"
+              },
+              "c3_note": {
+                "type": "string"
+              },
+              "trend_annual_growth_calibration": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "criteria": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "boolean"
+                }
+              },
+              "verdict": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "revisions": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "baseline_direction_agreement",
+              "c3_note",
+              "calibration_fit",
+              "coverage",
+              "criteria",
+              "cutoff_filed",
+              "cutoff_quarter",
+              "direction_agreement",
+              "fitted",
+              "growth_path",
+              "holdout",
+              "kind",
+              "label",
+              "n_calibration",
+              "n_holdout",
+              "revisions",
+              "trend_annual_growth_calibration",
+              "verdict"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "alternative"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "supply_line_form": {
+                "enum": [
+                  "legacy",
+                  "anchored"
+                ]
+              },
+              "growth_used": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "growth_source": {
+                "type": "string"
+              },
+              "holdout": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "direction_agreement": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sd_usd": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "direction_agreement",
+              "growth_source",
+              "growth_used",
+              "holdout",
+              "id",
+              "kind",
+              "label",
+              "sd_usd",
+              "supply_line_form"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "quarter"
+              },
+              "quarter": {
+                "type": "string"
+              },
+              "split": {
+                "enum": [
+                  "calibration",
+                  "holdout"
+                ]
+              },
+              "observed_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "filed_max": {
+                "type": "string"
+              },
+              "sd_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "persistence_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "trend_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "filed_max",
+              "kind",
+              "observed_usd",
+              "persistence_usd",
+              "quarter",
+              "sd_usd",
+              "split",
+              "trend_usd"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "identification"
+              },
+              "parameter": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "default": {
+                "type": "number"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "sse_spread": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "argmin_index": {
+                "type": "integer"
+              },
+              "minimum_interior": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "argmin_index",
+              "default",
+              "kind",
+              "minimum_interior",
+              "parameter",
+              "points",
+              "range",
+              "sse_spread",
+              "status",
+              "unit"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "observed"
+              },
+              "ticker": {
+                "type": "string"
+              },
+              "fiscal_label": {
+                "type": "string"
+              },
+              "calendar_quarter": {
+                "type": "string"
+              },
+              "period_start": {
+                "type": "string"
+              },
+              "period_end": {
+                "type": "string"
+              },
+              "value_usd": {
+                "type": "integer"
+              },
+              "method": {
+                "type": "string"
+              },
+              "filed": {
+                "type": "string"
+              },
+              "filing_form": {
+                "type": "string"
+              },
+              "accession": {
+                "type": "string"
+              },
+              "filing_url": {
+                "type": "string"
+              },
+              "retrieved": {
+                "type": "string"
+              },
+              "xbrl_tag": {
+                "type": "string"
+              },
+              "line_item_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "accession",
+              "calendar_quarter",
+              "filed",
+              "filing_form",
+              "filing_url",
+              "fiscal_label",
+              "kind",
+              "line_item_label",
+              "method",
+              "period_end",
+              "period_start",
+              "retrieved",
+              "ticker",
+              "value_usd",
+              "xbrl_tag"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

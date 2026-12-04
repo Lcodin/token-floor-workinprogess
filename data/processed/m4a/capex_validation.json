@@ -1,0 +1,832 @@
+{
+ "alternatives": [
+  {
+   "direction_agreement": 0.7142857142857143,
+   "growth_source": "official fit (legacy history run)",
+   "growth_used": 0.21968749999999998,
+   "holdout": {
+    "mape": 0.35632906557873695,
+    "mean_log_error": -0.4829875634236421,
+    "rmse_usd": 73302263570.1644
+   },
+   "id": "deployed_initialisation_legacy_rule",
+   "label": "declared-after alternative specification, not a test; the official verdict stands",
+   "sd_usd": [
+    75874890196.4078,
+    75804813408.6155,
+    77309681746.70456,
+    79675417272.96996,
+    82490436059.71954,
+    85461867566.1342,
+    88428876560.5216
+   ],
+   "supply_line_form": "legacy"
+  },
+  {
+   "direction_agreement": 0.7142857142857143,
+   "growth_source": "official fit (legacy history run)",
+   "growth_used": 0.21968749999999998,
+   "holdout": {
+    "mape": 0.34917913003424195,
+    "mean_log_error": -0.4680357418849557,
+    "rmse_usd": 71529180612.26624
+   },
+   "id": "deployed_initialisation_anchored_rule",
+   "label": "declared-after alternative specification, not a test; the official verdict stands",
+   "sd_usd": [
+    75642105537.99548,
+    75612545134.8155,
+    77750318278.60814,
+    80857067260.71013,
+    84435676583.22626,
+    88137437305.48962,
+    91646017810.05533
+   ],
+   "supply_line_form": "anchored"
+  },
+  {
+   "calibration_fit": {
+    "mape": 0.09347225514493522,
+    "mean_log_error": 0.013841173481029612,
+    "rmse_usd": 5099009827.609228
+   },
+   "direction_agreement": 0.8571428571428571,
+   "growth_source": "re-fit on calibration window with the anchored rule",
+   "growth_used": 0.21968749999999998,
+   "holdout": {
+    "mape": 0.4121062396428175,
+    "mean_log_error": -0.5598135501701176,
+    "rmse_usd": 76167023281.59654
+   },
+   "id": "post_hoc_anchored_rule_refit",
+   "k_ratio": 43.8548560716218,
+   "label": "post-hoc respecification (F2), not a test; g and K_init/O_init re-fitted on the calibration window only",
+   "note": "g coincides with the official fit only because both land on the same grid node; K_init/O_init differs (k_ratio vs official_k_ratio)",
+   "official_k_ratio": 33.09599722741841,
+   "sd_usd": [
+    62612807662.47129,
+    67073327301.688385,
+    71441073791.6798,
+    75597466225.74101,
+    79466629998.96848,
+    83009273047.32611,
+    86215988646.52328
+   ],
+   "supply_line_form": "anchored"
+  }
+ ],
+ "baseline_direction_agreement": {
+  "persistence": 0.0,
+  "trend": 0.8571428571428571
+ },
+ "c3_note": "C3 is uninformative here: the observed series never declines over the hold-out, so any rising path scores 100% and a flat path 0%.",
+ "calibration_fit": {
+  "mape": 0.10295769406135048,
+  "mean_log_error": 0.011845217978332252,
+  "rmse_usd": 5393670381.148124
+ },
+ "criteria": {
+  "C1_sd_holdout_mape_at_most_25pct": false,
+  "C2_sd_beats_both_baselines": false,
+  "C3_direction_agreement_at_least_80pct": true
+ },
+ "cutoff_filed": "2025-03-31",
+ "cutoff_quarter": "2024Q4",
+ "direction_agreement": 0.8571428571428571,
+ "fitted": {
+  "first_orders": 4924333333.333333,
+  "growth": 0.21968749999999998,
+  "k_ratio": 33.09599722741841,
+  "max_filed_used": "2025-02-07",
+  "sse": 0.34288191060407275,
+  "used_quarters": [
+   "2019Q1",
+   "2019Q2",
+   "2019Q3",
+   "2019Q4",
+   "2020Q1",
+   "2020Q2",
+   "2020Q3",
+   "2020Q4",
+   "2021Q1",
+   "2021Q2",
+   "2021Q3",
+   "2021Q4",
+   "2022Q1",
+   "2022Q2",
+   "2022Q3",
+   "2022Q4",
+   "2023Q1",
+   "2023Q2",
+   "2023Q3",
+   "2023Q4",
+   "2024Q1",
+   "2024Q2",
+   "2024Q3",
+   "2024Q4"
+  ]
+ },
+ "growth_path": {
+  "observed_annualised_growth_holdout": 1.0629889424627872,
+  "observed_growth_first_to_last_holdout": 1.9630934622704594,
+  "observed_peak_quarter": "2026Q3",
+  "observed_qoq_declines": [
+   "2021Q1",
+   "2022Q1",
+   "2023Q1",
+   "2023Q2"
+  ],
+  "sd_annualised_growth_holdout": 0.20845793360939724,
+  "sd_growth_first_to_last_holdout": 0.3284564012989448,
+  "sd_peak_quarter": "2026Q3",
+  "sd_qoq_declines": []
+ },
+ "holdout": {
+  "persistence": {
+   "mape": 0.3804912611097523,
+   "mean_log_error": -0.5376222632036691,
+   "rmse_usd": 79540191679.60667
+  },
+  "sd": {
+   "mape": 0.4341454836828997,
+   "mean_log_error": -0.6008202219573499,
+   "rmse_usd": 79287521926.55415
+  },
+  "trend": {
+   "mape": 0.38962098756157987,
+   "mean_log_error": -0.5211647393275675,
+   "rmse_usd": 73127432442.32623
+  }
+ },
+ "identification": [
+  {
+   "argmin_index": 4,
+   "default": 12.0,
+   "minimum_interior": false,
+   "parameter": "adjustment_time",
+   "points": [
+    {
+     "calibration_sse": 0.4588372138899938,
+     "growth": 0.23031249999999998,
+     "holdout_mape": 0.4124871685702219,
+     "k_ratio": 27.132314761671875,
+     "value": 3.0
+    },
+    {
+     "calibration_sse": 0.34749879410443835,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.43075965119088905,
+     "k_ratio": 33.09599722741842,
+     "value": 11.25
+    },
+    {
+     "calibration_sse": 0.3068189953044426,
+     "growth": 0.21118749999999992,
+     "holdout_mape": 0.4494744457072611,
+     "k_ratio": 39.70757616434327,
+     "value": 19.5
+    },
+    {
+     "calibration_sse": 0.2775533669552399,
+     "growth": 0.2159687499999999,
+     "holdout_mape": 0.4394640803730689,
+     "k_ratio": 44.58701607524933,
+     "value": 27.75
+    },
+    {
+     "calibration_sse": 0.2528037595025298,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.44029885020144893,
+     "k_ratio": 49.243931801584665,
+     "value": 36.0
+    }
+   ],
+   "range": [
+    3.0,
+    36.0
+   ],
+   "sse_spread": 0.8149936329780025,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "months"
+  },
+  {
+   "argmin_index": 0,
+   "default": 18.0,
+   "minimum_interior": false,
+   "parameter": "construction_delay",
+   "points": [
+    {
+     "calibration_sse": 0.29799680231894576,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.41414135497424126,
+     "k_ratio": 41.04448540568279,
+     "value": 6.0
+    },
+    {
+     "calibration_sse": 0.3097906494374524,
+     "growth": 0.22499999999999998,
+     "holdout_mape": 0.41333379202879933,
+     "k_ratio": 35.36212430511487,
+     "value": 13.5
+    },
+    {
+     "calibration_sse": 0.3643546342791864,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4443327721021496,
+     "k_ratio": 32.55253037130069,
+     "value": 21.0
+    },
+    {
+     "calibration_sse": 0.41425549866368844,
+     "growth": 0.20162499999999994,
+     "holdout_mape": 0.4693127220312908,
+     "k_ratio": 30.466451778130008,
+     "value": 28.5
+    },
+    {
+     "calibration_sse": 0.46056453564949446,
+     "growth": 0.18728124999999995,
+     "holdout_mape": 0.49204480307422643,
+     "k_ratio": 29.474092377581474,
+     "value": 36.0
+    }
+   ],
+   "range": [
+    6.0,
+    36.0
+   ],
+   "sse_spread": 0.5455351603288432,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "months"
+  },
+  {
+   "argmin_index": 2,
+   "default": 3.0,
+   "minimum_interior": true,
+   "parameter": "perception_time",
+   "points": [
+    {
+     "calibration_sse": 0.4180253561533067,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4361823800409496,
+     "k_ratio": 34.78144554841546,
+     "value": 1.0
+    },
+    {
+     "calibration_sse": 0.3258497830866417,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4365850042686768,
+     "k_ratio": 33.09599722741841,
+     "value": 3.75
+    },
+    {
+     "calibration_sse": 0.3185707426415112,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4615306274759105,
+     "k_ratio": 33.648537302125575,
+     "value": 6.5
+    },
+    {
+     "calibration_sse": 0.3495726657479548,
+     "growth": 0.20906249999999998,
+     "holdout_mape": 0.473800772178311,
+     "k_ratio": 34.78144554841545,
+     "value": 9.25
+    },
+    {
+     "calibration_sse": 0.38540578686149757,
+     "growth": 0.18250000000000002,
+     "holdout_mape": 0.5135335098049043,
+     "k_ratio": 41.72972606716028,
+     "value": 12.0
+    }
+   ],
+   "range": [
+    1.0,
+    12.0
+   ],
+   "sse_spread": 0.31219004195784583,
+   "status": "WEAKLY IDENTIFIED",
+   "unit": "months"
+  },
+  {
+   "argmin_index": 1,
+   "default": 1.0,
+   "minimum_interior": true,
+   "parameter": "supply_line_weight",
+   "points": [
+    {
+     "calibration_sse": 0.3283026122490951,
+     "growth": 0.23562499999999997,
+     "holdout_mape": 0.4372331970636668,
+     "k_ratio": 30.466451778130022,
+     "value": 0.0
+    },
+    {
+     "calibration_sse": 0.30806991889828456,
+     "growth": 0.23031249999999998,
+     "holdout_mape": 0.4215770103706086,
+     "k_ratio": 31.4922227988649,
+     "value": 0.25
+    },
+    {
+     "calibration_sse": 0.32004405699167643,
+     "growth": 0.22499999999999998,
+     "holdout_mape": 0.4224392169513956,
+     "k_ratio": 32.552530371300705,
+     "value": 0.5
+    },
+    {
+     "calibration_sse": 0.33438411688605707,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4353280714071822,
+     "k_ratio": 33.09599722741841,
+     "value": 0.75
+    },
+    {
+     "calibration_sse": 0.34288191060407275,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4341454836828997,
+     "k_ratio": 33.09599722741841,
+     "value": 1.0
+    }
+   ],
+   "range": [
+    0.0,
+    1.0
+   ],
+   "sse_spread": 0.11300029496642305,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "fraction"
+  },
+  {
+   "argmin_index": 0,
+   "default": 1.0,
+   "minimum_interior": false,
+   "parameter": "margin_sensitivity",
+   "points": [
+    {
+     "calibration_sse": 0.3036944700384116,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.446282540245485,
+     "k_ratio": 35.952497535783536,
+     "value": 0.0
+    },
+    {
+     "calibration_sse": 0.35273671970898085,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4318734510373595,
+     "k_ratio": 33.09599722741841,
+     "value": 1.25
+    },
+    {
+     "calibration_sse": 0.40199749726164274,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4293132271111966,
+     "k_ratio": 32.552530371300705,
+     "value": 2.5
+    },
+    {
+     "calibration_sse": 0.44368543630676227,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4346297468149203,
+     "k_ratio": 33.648537302125575,
+     "value": 3.75
+    },
+    {
+     "calibration_sse": 0.4781523814511071,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4321933650052309,
+     "k_ratio": 33.648537302125575,
+     "value": 5.0
+    }
+   ],
+   "range": [
+    0.0,
+    5.0
+   ],
+   "sse_spread": 0.5744520517302467,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "per unit margin"
+  },
+  {
+   "argmin_index": 0,
+   "default": 0.75,
+   "minimum_interior": false,
+   "parameter": "target_utilization",
+   "points": [
+    {
+     "calibration_sse": 0.3354201836187123,
+     "growth": 0.20906249999999998,
+     "holdout_mape": 0.43503653804405445,
+     "k_ratio": 34.78144554841545,
+     "value": 0.5
+    },
+    {
+     "calibration_sse": 0.3397756015760744,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4302293011683943,
+     "k_ratio": 34.210302073464746,
+     "value": 0.6
+    },
+    {
+     "calibration_sse": 0.3415312765904602,
+     "growth": 0.21437499999999998,
+     "holdout_mape": 0.4402660554388736,
+     "k_ratio": 34.21030207346476,
+     "value": 0.7
+    },
+    {
+     "calibration_sse": 0.3434167273530319,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4342034438791394,
+     "k_ratio": 33.64853730212556,
+     "value": 0.8
+    },
+    {
+     "calibration_sse": 0.3456112187591894,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4435337350545912,
+     "k_ratio": 33.64853730212556,
+     "value": 0.9
+    }
+   ],
+   "range": [
+    0.5,
+    0.9
+   ],
+   "sse_spread": 0.030382891782271937,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "fraction"
+  },
+  {
+   "argmin_index": 4,
+   "default": 0.0,
+   "minimum_interior": false,
+   "parameter": "target_margin",
+   "points": [
+    {
+     "calibration_sse": 0.34288191060407275,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4341454836828997,
+     "k_ratio": 33.09599722741841,
+     "value": 0.0
+    },
+    {
+     "calibration_sse": 0.33694344184658687,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.43510566932234385,
+     "k_ratio": 33.09599722741841,
+     "value": 0.075
+    },
+    {
+     "calibration_sse": 0.33106975833183616,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4361191062744502,
+     "k_ratio": 33.09599722741841,
+     "value": 0.15
+    },
+    {
+     "calibration_sse": 0.32528999465779795,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4371844667605396,
+     "k_ratio": 33.09599722741841,
+     "value": 0.22499999999999998
+    },
+    {
+     "calibration_sse": 0.3196363006454939,
+     "growth": 0.21968749999999998,
+     "holdout_mape": 0.4382993402884671,
+     "k_ratio": 33.09599722741841,
+     "value": 0.3
+    }
+   ],
+   "range": [
+    0.0,
+    0.3
+   ],
+   "sse_spread": 0.07272518769499947,
+   "status": "NOT IDENTIFIED (kept ASSUMED)",
+   "unit": "fraction"
+  }
+ ],
+ "label": "pattern check, not empirical validation of 2026-2036 outcomes",
+ "n_calibration": 24,
+ "n_holdout": 7,
+ "panel_quarters": [
+  "2019Q1",
+  "2019Q2",
+  "2019Q3",
+  "2019Q4",
+  "2020Q1",
+  "2020Q2",
+  "2020Q3",
+  "2020Q4",
+  "2021Q1",
+  "2021Q2",
+  "2021Q3",
+  "2021Q4",
+  "2022Q1",
+  "2022Q2",
+  "2022Q3",
+  "2022Q4",
+  "2023Q1",
+  "2023Q2",
+  "2023Q3",
+  "2023Q4",
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2",
+  "2026Q3"
+ ],
+ "rows": [
+  {
+   "filed_max": "2019-04-30",
+   "observed_usd": 14773000000.0,
+   "persistence_usd": null,
+   "quarter": "2019Q1",
+   "sd_usd": 15334312295.42873,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2019-08-01",
+   "observed_usd": 17785000000.0,
+   "persistence_usd": null,
+   "quarter": "2019Q2",
+   "sd_usd": 17371101757.768063,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2019-10-31",
+   "observed_usd": 18732000000.0,
+   "persistence_usd": null,
+   "quarter": "2019Q3",
+   "sd_usd": 19547622845.31482,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2020-02-04",
+   "observed_usd": 19358000000.0,
+   "persistence_usd": null,
+   "quarter": "2019Q4",
+   "sd_usd": 21564341558.893288,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2020-05-01",
+   "observed_usd": 20521000000.0,
+   "persistence_usd": null,
+   "quarter": "2020Q1",
+   "sd_usd": 23394077132.70225,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2020-07-31",
+   "observed_usd": 21282000000.0,
+   "persistence_usd": null,
+   "quarter": "2020Q2",
+   "sd_usd": 25075019932.76949,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2020-10-30",
+   "observed_usd": 25501000000.0,
+   "persistence_usd": null,
+   "quarter": "2020Q3",
+   "sd_usd": 26641719690.96373,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2021-02-03",
+   "observed_usd": 29657000000.0,
+   "persistence_usd": null,
+   "quarter": "2020Q4",
+   "sd_usd": 28112018805.49532,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2021-04-30",
+   "observed_usd": 27799000000.0,
+   "persistence_usd": null,
+   "quarter": "2021Q1",
+   "sd_usd": 29492613916.921616,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2021-07-30",
+   "observed_usd": 31565000000.0,
+   "persistence_usd": null,
+   "quarter": "2021Q2",
+   "sd_usd": 30787378266.235786,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2021-10-29",
+   "observed_usd": 33753000000.0,
+   "persistence_usd": null,
+   "quarter": "2021Q3",
+   "sd_usd": 32003036696.921577,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2022-02-04",
+   "observed_usd": 37477000000.0,
+   "persistence_usd": null,
+   "quarter": "2021Q4",
+   "sd_usd": 33151426783.76242,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2022-04-29",
+   "observed_usd": 36619000000.0,
+   "persistence_usd": null,
+   "quarter": "2022Q1",
+   "sd_usd": 34249248778.02517,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2022-07-29",
+   "observed_usd": 38418000000.0,
+   "persistence_usd": null,
+   "quarter": "2022Q2",
+   "sd_usd": 35316484387.34201,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2022-10-28",
+   "observed_usd": 41031000000.0,
+   "persistence_usd": null,
+   "quarter": "2022Q3",
+   "sd_usd": 36374406456.83661,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2023-02-03",
+   "observed_usd": 41939000000.0,
+   "persistence_usd": null,
+   "quarter": "2022Q4",
+   "sd_usd": 37443738156.69723,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2023-04-28",
+   "observed_usd": 36573000000.0,
+   "persistence_usd": null,
+   "quarter": "2023Q1",
+   "sd_usd": 44292562476.66101,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2023-08-04",
+   "observed_usd": 35415000000.0,
+   "persistence_usd": null,
+   "quarter": "2023Q2",
+   "sd_usd": 44570526468.34579,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2023-10-27",
+   "observed_usd": 38308000000.0,
+   "persistence_usd": null,
+   "quarter": "2023Q3",
+   "sd_usd": 45913376689.437294,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2024-02-02",
+   "observed_usd": 44087000000.0,
+   "persistence_usd": null,
+   "quarter": "2023Q4",
+   "sd_usd": 47846074262.63263,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2024-05-01",
+   "observed_usd": 45963000000.0,
+   "persistence_usd": null,
+   "quarter": "2024Q1",
+   "sd_usd": 50172272884.621895,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2024-08-02",
+   "observed_usd": 55650000000.0,
+   "persistence_usd": null,
+   "quarter": "2024Q2",
+   "sd_usd": 52787852754.71263,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2024-11-01",
+   "observed_usd": 61165000000.0,
+   "persistence_usd": null,
+   "quarter": "2024Q3",
+   "sd_usd": 55630465959.288994,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2025-02-07",
+   "observed_usd": 76309000000.0,
+   "persistence_usd": null,
+   "quarter": "2024Q4",
+   "sd_usd": 58658220991.476,
+   "split": "calibration",
+   "trend_usd": null
+  },
+  {
+   "filed_max": "2025-05-02",
+   "observed_usd": 77764000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2025Q1",
+   "sd_usd": 61836780866.84106,
+   "split": "holdout",
+   "trend_usd": 65624717862.49807
+  },
+  {
+   "filed_max": "2025-08-01",
+   "observed_usd": 97326000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2025Q2",
+   "sd_usd": 65132376742.12925,
+   "split": "holdout",
+   "trend_usd": 69388264329.01784
+  },
+  {
+   "filed_max": "2025-10-31",
+   "observed_usd": 105773000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2025Q3",
+   "sd_usd": 68509637594.72208,
+   "split": "holdout",
+   "trend_usd": 73367648401.65623
+  },
+  {
+   "filed_max": "2026-02-06",
+   "observed_usd": 130665000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2025Q4",
+   "sd_usd": 71932450746.42285,
+   "split": "holdout",
+   "trend_usd": 77575248264.82805
+  },
+  {
+   "filed_max": "2026-04-30",
+   "observed_usd": 148385000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2026Q1",
+   "sd_usd": 75366120519.95612,
+   "split": "holdout",
+   "trend_usd": 82024151985.95673
+  },
+  {
+   "filed_max": "2026-07-31",
+   "observed_usd": 181543000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2026Q2",
+   "sd_usd": 78779641059.62582,
+   "split": "holdout",
+   "trend_usd": 86728198226.93018
+  },
+  {
+   "filed_max": "2026-10-30",
+   "observed_usd": 230422000000.0,
+   "persistence_usd": 76309000000.0,
+   "quarter": "2026Q3",
+   "sd_usd": 82147467378.27512,
+   "split": "holdout",
+   "trend_usd": 91702019290.33647
+  }
+ ],
+ "trend_annual_growth_calibration": 0.24989721339175874,
+ "verdict": "FAIL"
+}

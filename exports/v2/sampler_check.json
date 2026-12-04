@@ -1,7 +1,8 @@
 {
   "schema_version": "2",
-  "contract_version": "2.1.0",
+  "contract_version": "2.2.0",
   "model_version": "3.2.0",
+  "family": "m3",
   "dataset": "sampler_check",
   "units": {
     "unit_cost_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT per matched basket",

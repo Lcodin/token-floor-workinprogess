@@ -199,3 +199,20 @@ Owner-approved in DECISIONS #44; design #45-#47; **not committed**, awaiting Qua
 
 Regenerate: `python scripts/build_m3_registry.py && python scripts/export_m3.py --schema-out contracts/schemas`
 (about 3 min). Next: QuantReviewer, commit by the main session, then the owner decides on M4a.
+
+## M4a built (4 Dec 2026)
+
+Owner-approved in DECISIONS #44; design #49-#53; **not committed**, awaiting QuantReviewer. Worktree
+`.worktrees/quant-m3-codex`, parent `9800c4a`. M2 and M3 engine files unchanged. Report: `reports/M4a_validation.md`.
+
+| Item | Now |
+|---|---|
+| Capex panel (OBSERVED) | `scripts/build_m4a_capex.py [--fetch]` -> `data/raw/m4a/*_capex_facts.json`, `data/processed/m4a/capex_quarterly.csv` (155 rows = 5 filers x 31 quarters, 2019Q1-2026Q3, none missing) |
+| SD loop + regimes | `src/token_floor/{sd,sd_runs,sd_export}.py`, `config/m4a.json` -> `sd_paths.json`, `sd_regimes.json` (36 runs each; anchored supply line, 8 substeps, #54) |
+| Pattern check | `python scripts/run_m4a.py` -> `data/processed/m4a/capex_validation.json`; cutoff 2024Q4 / filed 2025-03-31; official verdict FAIL (SD hold-out MAPE 43.4% vs 38.0% persistence, 39.0% trend); alternatives are post-hoc |
+| Frontend request | `exports/v2/frontier_points.json` (Sobol replay data) |
+| Versions | model 3.2.0 (M3 family), SD 4a.1.0 (family `m4a_sd`), contract 2.2.0, 30 datasets; QuantReviewer PASS WITH FIXES, F1-F11 applied |
+| Manifest | `m4a_system_dynamics` PARTIAL, `threshold_regimes` IMPLEMENTED |
+
+Next: QuantReviewer, commit by the main session, then the owner decides on M5 (ABM) and whether to collect cloud
+revenue / capacity data to identify the investment response.

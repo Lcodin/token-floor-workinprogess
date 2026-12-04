@@ -1,4 +1,4 @@
-# TOKEN-FLOOR · Quantitative data contract (M3 / M3.1, contract 2.1.0, exports v2)
+# TOKEN-FLOOR · Quantitative data contract (M3 / M3.1 / M4a, contract 2.2.0, exports v2)
 
 Static, versioned JSON produced by the quantitative engine for any consumer, including the production frontend.
 Schemas: `contracts/schemas/<dataset>.schema.json` (JSON Schema 2020-12). Every export validates against its schema
@@ -9,7 +9,8 @@ in `tests/test_m3_audit.py`, and a test rebuilds the whole release and compares 
 | Contract | Exports | Change |
 |---|---|---|
 | 1 | `exports/v1` (commit 776d3f2; removed from the working tree) | M3 v1. |
-| **2.1.0** (minor, additive) | `exports/v2` | M3.1: new datasets `variance_decomposition`, `frontier_sweep`, `engine_manifest` (26 datasets); `metadata` gains `variance_decomposition` and `frontier_sweep` design records; `contract_version` is `2.1.0` and `model_version` `3.2.0` on every envelope. Numbers moved because of the exact whole-node spare (DECISIONS #46): `ensemble_paths` 384/1,152 rows, `ensemble_thresholds` 240/1,152, `ensemble_summary` 87/132 and `sensitivity` 8/336 (conditional on 100,000 subscribers, ASSUMED); `evidence` gains six `m3_1.sweep.*` rows with `sampling` = `swept_sobol`; existing fields and schemas are otherwise unchanged. |
+| **2.2.0** (minor, additive) | `exports/v2` | M4a: new datasets `sd_paths`, `sd_regimes`, `sd_capex_validation` and `frontier_points` (30 datasets); `metadata` gains `sd_model_version` and `sd`; envelope `contract_version` is `2.2.0` and every envelope gains `family` (`m3` or `m4a_sd`; SD model_version `4a.1.0`, M3 stays `3.2.0`); every pre-existing dataset's `rows` are unchanged (sha256 fixture). |
+| 2.1.0 (minor, additive) | `exports/v2` | M3.1: new datasets `variance_decomposition`, `frontier_sweep`, `engine_manifest` (26 datasets); `metadata` gains `variance_decomposition` and `frontier_sweep` design records; `contract_version` is `2.1.0` and `model_version` `3.2.0` on every envelope. Numbers moved because of the exact whole-node spare (DECISIONS #46): `ensemble_paths` 384/1,152 rows, `ensemble_thresholds` 240/1,152, `ensemble_summary` 87/132 and `sensitivity` 8/336 (conditional on 100,000 subscribers, ASSUMED); `evidence` gains six `m3_1.sweep.*` rows with `sampling` = `swept_sobol`; existing fields and schemas are otherwise unchanged. |
 | 2.0.0 (major) | `exports/v2` | Renamed `distributions` → `analogue_support` and `convergence` → `sampler_check`. Money is real 2026 EUR (HICP) with a nominal posted price added; defaults changed (nominal-sticky anchor, Oregon 2025 electricity anchor, real capital rates per scenario). Added `break_even_overhead` and five `ensemble_*` datasets; `not_full_service_draws`; third threshold measure; classification `CONDITIONAL`; `contract_version` on every envelope. |
 
 ## Regeneration
@@ -31,7 +32,7 @@ windows with replacement), `--seed` (default 20261204; sampled mode and `sampler
 ```jsonc
 {
   "schema_version": "2",
-  "contract_version": "2.1.0",
+  "contract_version": "2.2.0",
   "model_version": "3.2.0",                  // config/m3.json
   "dataset": "trajectories",
   "units": { "sustainable_fee_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days", ... },
@@ -121,6 +122,17 @@ arrays can differ from these flags at an exact boundary; the threshold datasets 
 | `variance_decomposition` | 216 = 12 cases × 3 scopes (`pooled`, `sticky`, `contestable`) × 6 outcomes | Exact ANOVA decomposition of the declared, equally weighted grid (pricing × resale × overhead × analogue window; 1,344 points pooled). `outcome` is `sustainable_fee_2036_12`, `commercial_fee_2036_12` (real 2026 EUR) or `reached_by_2036_12.<measure>.<fee>` (indicator that the first-reached month exists; **never is its own category**, nothing imputed). Per row: `status` (`decomposed`, `zero_variance`, `undefined_missing_values`), `mean`, `total_variance`, `terms[]` (main effects and two-way interactions with `variance` and `share`), `higher_order` (three- and four-way), `level_means`, `pricing_main_effect_split` (pooled only), `first_reached_by_level` (indicators, pooled only: points, never count, min / lower median / max month per factor level). **Shares describe the grid design, not uncertainty in the world; not probabilities.** The `pooled` scope weights regimes 5:3 by declared variant count (#42 caveat; labelled in `label`); prefer `sticky` and `contestable`. |
 | `frontier_sweep` | 72 = 3 scenarios × 2 bases × 2 measures (`cost_feasible`, `commercial_feasible`) × EUR 5/10 × 3 deadlines (2030-12, 2033-12, 2036-12) | Unscrambled Sobol sweep, N = 1,024 (`metadata.frontier_sweep` holds the six ASSUMED ranges), mainstream tier. `share_of_swept_space` = `n_feasible` / `n_points` (**uniform design measure, not a probability**), `feasible_minimal_box`, `pair_frontiers` (8 bins per pair of active inputs), `boundary_points` (`feasible_side` / `infeasible_side` coordinates in real units, `normalized_gap` < 1e-3), `inert_dimensions`. "Feasible by" = first witnessed crossing at or before the deadline. |
 | `engine_manifest` | 11 modules | `status` IMPLEMENTED / PARTIAL / PLANNED / REJECTED, `inputs`, `outputs`, `equations` (plain text), `source_files`, `commits`, `data_files`, `tests`, `specified_in`, `rejection_reason`, `limitations`. PLANNED and REJECTED entries repeat DECISIONS #44 only; unspecified fields are null. For the frontend "Engine" page. |
+
+## M4a datasets (contract 2.2.0)
+
+| File | Rows | Content |
+|---|---|---|
+| `sd_paths` | 36 | One System Dynamics run each (`sd_scenario_id` is an SD scenario, not an M3 `scenario_id`) (5 scenarios x lives 3-6 years, plus low/high of 7 behavioural parameters on `steady`, life 4, plus two `variable_cost_pricing` glut sensitivities on `pause` and `bust`): `params` (ASSUMED), `demand_growth`, `initial` (observed-capex spin-up), 16 monthly series of 132 values (`orders_usd`, `capital_in_service_usd`, `under_construction_usd`, `completions_usd`, `retirements_usd`, `capacity_baskets`, `demand_pressure`, `perceived_pressure`, `utilization`, price and unit costs in USD per basket, `margin`, `efficiency_factor`), monthly `regime` and `allowance_pressure`, `stock_check` (conservation residuals), `summary` (incl. `orders_2036_usd`, `observed_calendar_2025_usd`, `overlay_2026`: observed 2026Q1-Q3 against the run). Nominal undeflated USD at five-company-panel scale (`under_construction_usd` is start of month); ratios are scale-free. SD datasets carry envelope `family` `m4a_sd` and `model_version` 4a.1.0; every other dataset has `family` `m3`. |
+| `sd_regimes` | 36 | Per run: threshold `rule` (ASSUMED), `spells` (regime, inclusive YYYY-MM endpoints, months), `months_in_regime`, `switches`, `first_month_in_regime`. No probabilities. |
+| `sd_capex_validation` | 1 + 3 + 31 + 7 + 155 | `kind` = `summary` (cutoff, fit, hold-out metrics, criteria, verdict, baseline direction agreement, coverage, revisions; label "pattern check, not empirical validation of 2026-2036 outcomes"), `alternative` (declared-after / post-hoc specifications, never tests), `quarter` (observed vs SD vs baselines), `identification` (re-fit table per parameter), `observed` (company x quarter value, method, accession, filing date, retrieval date, tag, caption). |
+| `frontier_points` | 1 + 24 | `kind` `design`: the 1,024 Sobol points in the engine's order, natural units, 4 significant digits, `dimensions` order. `kind` `set` per scenario x basis x measure x fee: `first_reached_month_index` (0 = 2026-01, null = not reached) and `feasible_by_deadline` (0/1 strings, point order) for 2030-12, 2033-12 and 2036-12; per-deadline counts equal `frontier_sweep.n_feasible`. Share semantics as in `frontier_sweep`: not a probability. |
+
+Regenerate: `python scripts/build_m4a_capex.py [--fetch]` (capex panel), `python scripts/run_m4a.py` (pattern check, about 1.5 minutes), then `python scripts/export_m3.py --schema-out contracts/schemas`.
 
 ## Commercial price mechanisms (ASSUMED)
 

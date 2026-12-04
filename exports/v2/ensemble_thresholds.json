@@ -1,7 +1,8 @@
 {
   "schema_version": "2",
-  "contract_version": "2.1.0",
+  "contract_version": "2.2.0",
   "model_version": "3.2.0",
+  "family": "m3",
   "dataset": "ensemble_thresholds",
   "units": {
     "thresholds": "measure -> fee (real 2026 EUR; nominal for commercial_feasible_nominal) -> [[first_reached, last_infeasible, analogue count]]",

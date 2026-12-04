@@ -11,10 +11,11 @@ from statistics import fmean
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from token_floor import engine_manifest, frontier, grid_variance, m3
+from token_floor import engine_manifest, frontier, grid_variance, m3, sd_export
 from token_floor.structural import BASE
 
-CONTRACT_VERSION = "2.1.0"
+CONTRACT_VERSION = "2.2.0"
+SD_MODEL_VERSION = json.loads((ROOT / "config/m4a.json").read_text(encoding="utf-8"))["sd_model_version"]
 SCHEMA_VERSION = "2"
 REAL = "real EUR at 2026 prices (euro-area HICP), net of VAT"
 METRICS = ("unit_cost_eur", "sustainable_fee_eur", "commercial_fee_eur", "commercial_fee_nominal_eur",
@@ -470,10 +471,14 @@ def publish(args):
     for scenario, basis, tier_id in CASES(config):
         rows["variance_decomposition"].extend(grid_variance.case_rows(
             config, dict(scenario_id=scenario, basis=basis, tier_id=tier_id), collect[(scenario, basis, tier_id)], labels))
+    rows["frontier_points"] = [frontier.design_row()]
     for scenario in config["scenarios"]:
         for basis in ("Owned", "Rental"):
             rows["frontier_sweep"].extend(frontier.sweep_rows(config, scenario, basis))
+            rows["frontier_points"].extend(frontier.point_rows(config, scenario, basis))
     rows["engine_manifest"] = engine_manifest.rows()
+    rows["sd_paths"], rows["sd_regimes"] = sd_export.run_rows()
+    rows["sd_capex_validation"] = sd_export.validation_rows()
     evidence = "config/m3_evidence.json"
     sources = {
         "historical_prices": [f"data/processed/m2_1/{f}.csv" for f in ("observations", "prices", "sources", "access")],
@@ -483,9 +488,19 @@ def publish(args):
         "variance_decomposition": ["config/m3.json", "src/token_floor/anova.py", "src/token_floor/grid_variance.py"],
         "frontier_sweep": ["config/m3.json", "src/token_floor/sobol.py", "src/token_floor/frontier.py"],
         "engine_manifest": ["src/token_floor/engine_manifest.py"],
+        "frontier_points": ["config/m3.json", "src/token_floor/sobol.py", "src/token_floor/frontier.py"],
+        "sd_paths": ["config/m4a.json", "data/processed/m4a/capex_quarterly.csv", "src/token_floor/sd.py",
+                     "src/token_floor/sd_runs.py"],
+        "sd_regimes": ["config/m4a.json", "data/processed/m4a/capex_quarterly.csv", "src/token_floor/sd.py"],
+        "sd_capex_validation": ["data/raw/m4a/MSFT_capex_facts.json", "data/raw/m4a/GOOGL_capex_facts.json",
+                                "data/raw/m4a/AMZN_capex_facts.json", "data/raw/m4a/META_capex_facts.json",
+                                "data/raw/m4a/ORCL_capex_facts.json", "data/processed/m4a/capex_quarterly.csv",
+                                "data/processed/m4a/capex_summary.json", "data/processed/m4a/capex_validation.json",
+                                "src/token_floor/sd_validation.py"],
     }
     inputs = set(MODEL_SOURCES + [p for paths in sources.values() for p in paths])
     inputs.update(("config/m2_parameters.json", "data/raw/m3/manifest.json", "data/raw/m3/cpi_manifest.json"))
+    inputs.update(("config/m4a.json", "data/processed/m4a/capex_validation.json"))
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     library = len(panel["windows"])
     grid = ensemble_grid(config)
@@ -512,7 +527,11 @@ def publish(args):
         variance_decomposition=dict(factors=["pricing", "resale", "overhead", "window"], weights="equal",
                                     outcomes=grid_variance.outcome_ids(), scopes=list(grid_variance.SCOPE_FACTOR),
                                     semantics=grid_variance.LABEL),
-        frontier_sweep=frontier.design(config))]
+        frontier_sweep=frontier.design(config),
+        sd_model_version=json.loads((ROOT / "config/m4a.json").read_text(encoding="utf-8"))["sd_model_version"],
+        sd=dict(horizon=[2026, 2036], capex_panel="data/processed/m4a/capex_quarterly.csv (SEC EDGAR XBRL company facts)",
+                capex_pattern_check=rows["sd_capex_validation"][0]["verdict"],
+                semantics="deterministic scenarios on ASSUMED behavioural parameters; no probabilities"))]
     rows.setdefault("paths", [])
     special_units = {
         "historical_prices": {"amount": "nominal monthly price in row currency, tax as stated", "access": "native units and resets"},
@@ -559,6 +578,16 @@ def publish(args):
                            "workload_scale": "multiple of the tier workload", "threshold_eur": UNITS["threshold_eur"],
                            "deadline": "YYYY-MM; first-reached month at or before it"},
         "engine_manifest": {"commits": "git commits of the listed source files", "equations": "plain text"},
+        "frontier_points": {"points": "natural units per dimension, order = dimensions (see frontier_sweep design)",
+                            "first_reached_month_index": "months after 2026-01 (0 = 2026-01); null = not reached through 2036-12",
+                            "feasible_by_deadline": "0/1 string in point order for the deadline"},
+        "sd_paths": {**sd_export.UNITS, "arrays": "months 2026-01..2036-12 (132 values)",
+                     "initial": "USD (capital, pipeline, monthly orders); z0 dimensionless"},
+        "sd_regimes": {"spells": "inclusive YYYY-MM endpoints and length in months",
+                       "rule": "thresholds on perceived demand pressure (dimensionless); rental multiplier; allowance pressure"},
+        "sd_capex_validation": {"observed_usd": "USD per calendar quarter, five filers summed", "value_usd": "USD per fiscal quarter, one filer",
+                                "sd_usd": "USD per calendar quarter, SD history run", "mape": "fraction", "rmse_usd": "USD",
+                                "filed": "YYYY-MM-DD"},
     })
     cautions = {
         "historical_prices": "Irregular dated quotes. Starting prices are lower bounds. Source-specific service, tax and region qualifiers apply.",
@@ -585,6 +614,18 @@ def publish(args):
         "of chosen segments, not the complete boundary. Real 2026 EUR net of VAT.")
     cautions["engine_manifest"] = ("Factual list of engine modules read from this repository. PLANNED and REJECTED entries "
                                    "repeat only DECISIONS.md #44; unspecified fields are null.")
+    cautions["frontier_points"] = ("Replay data for the deterministic Sobol sweep (frontier_sweep): the same 1,024 points in the "
+                                   "engine's order. " + frontier.LABEL + ". Coordinates rounded to 4 significant digits for display.")
+    cautions["sd_paths"] = ("Deterministic System Dynamics scenarios on ASSUMED behavioural parameters and ASSUMED demand paths; "
+                            "not forecasts and not probabilities. Unit USD (hyperscaler-panel scale, scale-free ratios). The "
+                            "hold-out verdict of the investment response (sd_capex_validation): " + rows["sd_capex_validation"][0]["verdict"] +
+                            " (" + sd_export.LABEL + ").")
+    cautions["sd_regimes"] = ("Deterministic threshold regimes (glut / balanced / shortage) with hysteresis on perceived demand "
+                              "pressure; thresholds and channel values are ASSUMED. Spells are counts of months under one "
+                              "scenario, never probabilities.")
+    cautions["sd_capex_validation"] = ("OBSERVED: quarterly capital expenditure from SEC filings (as first reported, retrieval "
+                                       "2026-12-04; derived quarters name their components). Model rows are a " + sd_export.LABEL +
+                                       ". Calibration uses only quarters filed on or before the declared cutoff.")
     for name in ("ensemble_settings", "ensemble_physical", "ensemble_paths", "ensemble_thresholds", "ensemble_summary"):
         cautions[name] = ENSEMBLE_CAUTION
     schema_map = datasets_schemas(config["model_version"])
@@ -592,14 +633,20 @@ def publish(args):
         raise ValueError(f"Missing schema or dataset: {set(rows) ^ set(schema_map)}")
     for name in sorted(rows):
         classification = ("OBSERVED" if name == "historical_prices" else "MIXED" if name in
-                          ("geographic_nodes", "evidence", "metadata") else "ASSUMED" if name in
+                          ("geographic_nodes", "evidence", "metadata", "sd_capex_validation") else "ASSUMED" if name in
                           ("scenarios", "tiers", "events", "causal_edges", "ensemble_settings") else "CONDITIONAL")
         if name == "engine_manifest":
             classification = "MIXED"
+        sd = name in sd_export.SD_DATASETS
         payload = dict(schema_version=SCHEMA_VERSION, contract_version=CONTRACT_VERSION,
-                       model_version=config["model_version"], dataset=name,
+                       model_version=SD_MODEL_VERSION if sd else config["model_version"],
+                       family="m4a_sd" if sd else "m3", dataset=name,
                        units=special_units.get(name, UNITS), provenance=sources.get(name, MODEL_SOURCES),
-                       classification=classification, limitations=[cautions.get(name, CAUTION)], rows=rows[name])
+                       classification=classification,
+                       limitations=(sd_export.sd_paths_limitations(rows["sd_paths"]) if name == "sd_paths" else
+                                    sd_export.sd_regimes_limitations(rows["sd_paths"]) + [cautions[name]] if name == "sd_regimes" else
+                                    [cautions.get(name, CAUTION)] + (list(sd_export.VALIDATION_LIMITATIONS) if name == "sd_capex_validation" else [])),
+                       rows=rows[name])
         write_json(args.out / (name + ".json"), payload)
         if args.schema_out:
             write_json(args.schema_out / (name + ".schema.json"), schema_map[name])

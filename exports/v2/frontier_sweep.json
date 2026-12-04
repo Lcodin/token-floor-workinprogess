@@ -1,7 +1,8 @@
 {
   "schema_version": "2",
-  "contract_version": "2.1.0",
+  "contract_version": "2.2.0",
   "model_version": "3.2.0",
+  "family": "m3",
   "dataset": "frontier_sweep",
   "units": {
     "share_of_swept_space": "fraction of the 1024 Sobol points; uniform design measure",

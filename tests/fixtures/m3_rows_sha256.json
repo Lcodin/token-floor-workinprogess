@@ -1,0 +1,29 @@
+{
+ "_note": "sha256 of canonical JSON of `rows` of every M3/M3.1 export at commit 9800c4a (before M4a). metadata and engine_manifest are additive and excluded.",
+ "datasets": {
+  "analogue_support": "cf0c70a2cd2f5d45073e79be01bb558d66b5c285c2eacb7d3fcf87589aaa5284",
+  "break_even_overhead": "6dcdcaf7abc91d8ab4078bcb867f3a56abcab6833f054cc64f01736037aa88ef",
+  "causal_edges": "f85cb8fc6274c77c971fca54298ddbef1f3f563d40256b949259b6126df2985a",
+  "cost_breakdown": "eeb872e97842e706026ca7d8b96338bf3a1f54ee8556536fb48433457de5e7ef",
+  "ensemble_paths": "2d0b4a8fd209c476b920b18568e92fae96f8d51f10b043acf135dc3e374c829b",
+  "ensemble_physical": "8818066b9b68f15939269ec20d7ad07ca4f319adc46a6c2414a93bb69ca34273",
+  "ensemble_settings": "78a1c3a88bc118d84831fa3e79f6f28db1619b7746053e434aa8d4563b950f25",
+  "ensemble_summary": "a9aa4cec76a79df01cbd2d6d561e114652c3e138f4fedabf4f3ece93d8882ca1",
+  "ensemble_thresholds": "61b46db748e8d48b190da64f72822436a8d0fc5209d7c46e78d467d5b832215c",
+  "event_impacts": "8986d5925562f4b8318e4b4ed07ee0bf0cdd8c07255dd9a2776a1a51d633655c",
+  "events": "bb49be79d530209e9208e8567b5370c67771b356012a8a55717ee94e5f6eb9b5",
+  "evidence": "40eb1bf332c437965a92c4e0458a0c81851692824e8e279ff3ff57c2838d6ba4",
+  "frontier_sweep": "819fc1fea770a743e47b619ac29eefe09c23b1eb48645d7ebc117a7c5a290d69",
+  "geographic_nodes": "fe024e180d66a1edb0d0b976f5000fa8d4742dfe678e6cb9b77063fb79896545",
+  "historical_prices": "c95b9f86899fb67b6313bd943f44b11ce98f314dc69069e64c46ff056bf65b63",
+  "overview": "d3fe026a83516d2241ad2215577c5d8d1bbe913fea19fe4d04cc2a924158c28d",
+  "paths": "fc5732bedd2b268760257f95001dcfdb9f3766e50cb0d4f755bbb603ffe49dfd",
+  "sampler_check": "06b59347178d7f26dc2dc728405157f0aeaf0e3e286cf4114744dd6ed7049c4f",
+  "scenarios": "d5f06f5b83e8c8c79a1b4163aa019e8c2ff99e2bb6608cc8fcb27ed2f97fa501",
+  "sensitivity": "a5c83bfcb64ac156c1e968ab529183abfd09128459dbf07269e023889c3eab10",
+  "thresholds": "7d2efb9663bf6584541dbe772eb34d9087dfe88925e35f5ac2d29967f93908f6",
+  "tiers": "12a8b28bbe0dc8d3b01ad327371c2261824f6a4e0a790fa2f49f50b92ae66013",
+  "trajectories": "0bb0ba289f5d01e8f9e54e121587f7b9f1aa60a74a1eb8480dd98323dcb9dee0",
+  "variance_decomposition": "10b2ebc145e57047aadea9e8d6773aa64e1ac964f7949c42ab19f7017e92fb78"
+ }
+}

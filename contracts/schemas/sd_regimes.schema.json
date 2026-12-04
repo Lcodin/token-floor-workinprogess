@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/sd_regimes.schema.json",
+  "title": "TOKEN-FLOOR M3 export: sd_regimes",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "family",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.2.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "m3",
+        "m4a_sd"
+      ]
+    },
+    "dataset": {
+      "const": "sd_regimes"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "sd_scenario_id": {
+            "type": "string"
+          },
+          "variant": {
+            "enum": [
+              "default",
+              "low",
+              "high",
+              "variable_cost_pricing"
+            ]
+          },
+          "parameter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "life_years": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "initial_condition_unreachable"
+            ]
+          },
+          "spells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "regime": {
+                  "enum": [
+                    "glut",
+                    "balanced",
+                    "shortage"
+                  ]
+                },
+                "start_month": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "end_month": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "months": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "end_month",
+                "months",
+                "regime",
+                "start_month"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "months_in_regime": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "glut",
+                  "balanced",
+                  "shortage"
+                ],
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          "switches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "first_month_in_regime": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                }
+              }
+            ]
+          },
+          "rule": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "first_month_in_regime",
+          "life_years",
+          "months_in_regime",
+          "parameter",
+          "rule",
+          "run_id",
+          "sd_scenario_id",
+          "spells",
+          "status",
+          "switches",
+          "variant"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

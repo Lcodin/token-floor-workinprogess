@@ -94,8 +94,11 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   ASSUMED continuous inputs with feasibility frontiers (`frontier_sweep.json`; "share of the swept space, not a
   probability"), exact whole-node spare (moves only d10/d50 settings, up to 6 months earlier for Rental mainstream
   EUR 5), and `engine_manifest.json` for the frontend Engine page.
-- **Next (owner-approved roadmap toward Agent-Based Modeling):** M4a System Dynamics investment loop + threshold regimes →
-  M5 oligopoly pricing game (ABM), gated by pattern-oriented validation; probabilistic DBN rejected. M4 public platform. Each milestone needs explicit authorization.
+- **M4a built 2026-12-04 (DECISIONS #49-#53; awaiting QuantReviewer; contract 2.2.0, 30 datasets):** [report](reports/M4a_validation.md).
+  OBSERVED SEC capex panel (5 firms x 31 quarters), System Dynamics investment loop (third-order delay, fixed-life
+  retirement, M2 cost engine) and deterministic threshold regimes with hysteresis. Official pattern check calibrated to filings
+  <= 2025-03-31: hold-out FAIL (reviewer PASS WITH FIXES applied, #54); behavioural parameters stay ASSUMED. Also `frontier_points.json` (Sobol replay).
+- **Next (owner-approved roadmap toward Agent-Based Modeling):** M5 oligopoly pricing game (ABM), gated by pattern-oriented validation; probabilistic DBN rejected. M4 public platform. Each milestone needs explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
 
 ## 5. Map
@@ -112,6 +115,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 | Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
 | Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
 | M3 engine / exports | src/token_floor/m3.py; M3.1 anova, grid_variance, sobol, frontier, engine_manifest; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v2 (QUANT_DATA_CONTRACT.md) |
+| M4a SD / capex | src/token_floor/{sd,sd_validation,sd_runs,sd_export,capex}.py; config/m4a.json; `python scripts/build_m4a_capex.py`, `python scripts/run_m4a.py` |
 | Reports | reports/M*_*.md |
 
 ## 6. Agent workflow

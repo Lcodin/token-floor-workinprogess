@@ -376,12 +376,15 @@ class Manifest(unittest.TestCase):
         self.assertEqual(rows["markov_switching"]["status"], "REJECTED")
         for key in ("dbn", "markov_switching"):
             self.assertIn("probabilities", rows[key]["rejection_reason"])
-        for key in ("m4a_system_dynamics", "threshold_regimes", "m5_abm"):
+        for key in ("m5_abm",):
             m = rows[key]
             self.assertEqual(m["status"], "PLANNED")
             self.assertEqual((m["source_files"], m["data_files"], m["commits"]), ([], [], []))
             self.assertIsNone(m["equations"])  # DECISIONS #44 gives no equations
             self.assertIsNone(m["rejection_reason"])
+        # M4a moved from PLANNED (DECISIONS #49-#53): honest statuses are asserted in tests/test_m4a.py.
+        self.assertEqual(rows["m4a_system_dynamics"]["status"], "PARTIAL")
+        self.assertEqual(rows["threshold_regimes"]["status"], "IMPLEMENTED")
         for key in ("m2_engine", "m2_2_simulator", "m2_3_validation", "m3_ensemble", "m3_1_decomposition", "m3_1_sobol"):
             self.assertEqual(rows[key]["status"], "IMPLEMENTED")
             self.assertTrue(rows[key]["equations"] and rows[key]["inputs"] and rows[key]["outputs"])

@@ -1,0 +1,81 @@
+{
+  "sd_model_version": "4a.1.0",
+  "provenance": "ASSUMED",
+  "note": "M4a scenario inputs (2026-12-04). Every demand path, regime threshold and channel value is an ASSUMED scenario choice, not an estimate or forecast; no probability attaches to any scenario. Demand growth is the annual growth of the demand scale at a constant price (the engine's demand curve then adds the price response). Growth rates bracket the observed 2019-2025 five-company capex growth (about 34%/yr compound) for context only; demand growth is not capex growth. The `variable_cost` pricing sensitivity prices at max(variable cost, clearing) (glut sensitivity); default pricing is the named ASSUMED normal-cost regime.",
+  "efficiency_annual_gain": 0.3,
+  "life_years": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "default_life_years": 4,
+  "initial_state": {
+    "orders_source": "mean monthly five-company capex of the last observed calendar quarter (data/processed/m4a/capex_quarterly.csv)",
+    "orders_spread": "each quarter's total is spread equally over its three months",
+    "pre_2019_orders": "assumed equal to the 2019Q1 monthly rate (pipeline in steady state at 2019-01)",
+    "cash_capex_equals_orders": "ASSUMED identification"
+  },
+  "scenarios": {
+    "steady": {
+      "label": "Steady demand growth 30%/yr",
+      "base": 0.3,
+      "overrides": []
+    },
+    "slow": {
+      "label": "Slow demand growth 15%/yr",
+      "base": 0.15,
+      "overrides": []
+    },
+    "fast": {
+      "label": "Fast demand growth 45%/yr",
+      "base": 0.45,
+      "overrides": []
+    },
+    "pause": {
+      "label": "30%/yr with demand flat 2028-01..2029-12",
+      "base": 0.3,
+      "overrides": [
+        [
+          24,
+          47,
+          0.0
+        ]
+      ]
+    },
+    "bust": {
+      "label": "30%/yr with demand falling 30%/yr 2028-01..2029-12",
+      "base": 0.3,
+      "overrides": [
+        [
+          24,
+          47,
+          -0.3
+        ]
+      ]
+    }
+  },
+  "regimes": {
+    "variable": "perceived demand pressure z_p (demand at the cost price / capacity)",
+    "glut_enter": 0.55,
+    "glut_exit": 0.65,
+    "shortage_exit": 0.95,
+    "shortage_enter": 1.05,
+    "rental_multiplier": {
+      "glut": 0.9,
+      "balanced": 1.0,
+      "shortage": 1.1
+    },
+    "allowance_pressure": {
+      "glut": 0.0,
+      "balanced": 0.0,
+      "shortage": 1.0
+    }
+  },
+  "sensitivity_scenario": "steady",
+  "sensitivity_life_years": 4,
+  "pricing_sensitivity_scenarios": [
+    "pause",
+    "bust"
+  ]
+}

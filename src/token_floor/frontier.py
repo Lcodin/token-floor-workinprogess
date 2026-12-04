@@ -197,6 +197,35 @@ def sweep_rows(config, scenario_id, basis, n=N_POINTS):
     return rows
 
 
+def sig4(value):
+    return float(f"{value:.4g}")
+
+
+def design_row():
+    """Shared point design: the 1,024 Sobol points in natural units (4 significant digits), engine order. Identical
+    for every scenario, basis, measure, fee and deadline (inert dimensions are still listed)."""
+    values = [real_values(u) for u in sobol(N_POINTS, len(DIMENSIONS))]
+    return dict(kind="design", n_points=N_POINTS, dimensions=list(IDS),
+                units={d["id"]: d["unit"] for d in DIMENSIONS},
+                points=[[sig4(v[d]) for d in IDS] for v in values],
+                note="Coordinates rounded to 4 significant digits for display; feasibility was computed from unrounded values.")
+
+
+def point_rows(config, scenario_id, basis, n=N_POINTS):
+    """Per measure x fee: first-reached month index (0 = 2026-01, null = not reached through 2036-12) for every sweep point,
+    and per deadline the feasible flags as a 0/1 string in point order. Same sweep as sweep_rows (shared cache)."""
+    _, firsts = _sweep_cached(json.dumps(config, sort_keys=True), scenario_id, basis, n)
+    rows = []
+    for measure in MEASURES:
+        for fee in THRESHOLDS:
+            first = [f[(measure, fee)][0] for f in firsts]
+            flags = {d: "".join("1" if feasible_by(x, d) else "0" for x in first) for d in DEADLINES}
+            rows.append(dict(kind="set", scenario_id=scenario_id, basis=basis, tier_id=TIER, measure=measure,
+                             threshold_eur=float(fee), first_reached_month_index=first, feasible_by_deadline=flags,
+                             n_feasible={d: flags[d].count("1") for d in DEADLINES}))
+    return rows
+
+
 def design(config):
     """Dataset-level design record (exported in metadata)."""
     return dict(sequence="Sobol, unscrambled, Joe-Kuo new-joe-kuo-6.21201 direction numbers, Gray-code order, "

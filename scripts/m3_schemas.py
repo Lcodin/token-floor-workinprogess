@@ -1,4 +1,4 @@
-"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v2 (contract 2.1.0). Standard library only.
+"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v2 (contract 2.2.0). Standard library only.
 
 Every dataset shares one envelope; each declares the required keys and types of its rows. Missing values are
 `null`, never zero, so most numeric fields admit null explicitly.
@@ -44,12 +44,13 @@ def envelope(name, row):
         "$id": f"token-floor/exports/v2/{name}.schema.json",
         "title": f"TOKEN-FLOOR M3 export: {name}",
         "type": "object",
-        "required": ["schema_version", "contract_version", "model_version", "dataset", "units", "provenance",
+        "required": ["schema_version", "contract_version", "model_version", "family", "dataset", "units", "provenance",
                      "classification", "limitations", "rows"],
         "properties": {
             "schema_version": {"const": "2"},
-            "contract_version": {"const": "2.1.0"},
+            "contract_version": {"const": "2.2.0"},
             "model_version": STR,
+            "family": {"enum": ["m3", "m4a_sd"]},
             "dataset": {"const": name},
             "units": {"type": "object"},
             "provenance": {"type": "array", "items": STR, "minItems": 1},
@@ -255,12 +256,91 @@ ROWS = {
                      "datasets": {"type": "array", "items": STR},
                      "historical_predictive_validation": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]},
                      "sources_of_uncertainty": {"type": "array", "items": STR},
-                     "unweighted_scenarios": {"const": True}, "contract_version": {"const": "2.1.0"},
+                     "unweighted_scenarios": {"const": True}, "contract_version": {"const": "2.2.0"},
                      "price_level": STR, "default_setting": {"type": "object"},
                      "ensemble": {"type": "object", "required": ["enumeration", "sampling", "settings_per_case",
                                                                  "analogues", "grid_points_total", "share_semantics"],
                                   "properties": {"enumeration": {"const": "exhaustive"}, "sampling": {"type": "null"}}}}),
 }
+
+SD_ARR = {"type": "array", "items": NUM, "minItems": 132, "maxItems": 132}
+SD_SERIES = ["orders_usd", "capital_in_service_usd", "under_construction_usd", "completions_usd", "retirements_usd",
+             "capacity_baskets", "demand_pressure", "perceived_pressure", "utilization", "price_usd_per_basket",
+             "unit_cost_owned_usd", "planned_cost_owned_usd", "unit_cost_rental_list_usd", "unit_cost_rental_regime_usd",
+             "margin", "efficiency_factor"]
+SD_REGIME = {"enum": ["glut", "balanced", "shortage"]}
+SD_RUN = {"run_id": STR, "sd_scenario_id": STR, "variant": {"enum": ["default", "low", "high", "variable_cost_pricing"]}, "parameter": STR_N,
+          "life_years": {"type": "integer", "minimum": 1, "maximum": 10}}
+SD_STATUS = {"enum": ["ok", "initial_condition_unreachable"]}
+SD_PARAM_KEYS = ["adjustment_time", "construction_delay", "perception_time", "supply_line_weight", "margin_sensitivity",
+                 "target_utilization", "target_margin", "life_years", "capital_rate"]
+SD_ROWS = {
+    "sd_paths": obj({
+        **SD_RUN, "scenario_label": STR,
+        "demand_growth": obj({"base": {"type": "number"}, "overrides": {"type": "array", "items": {
+            "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}}, extra=False),
+        "params": obj({**{k: {"type": "number"} for k in SD_PARAM_KEYS}, "supply_line_form": {"enum": ["legacy", "anchored"]},
+                       "pricing": {"enum": ["normal_cost", "variable_cost"]}}, extra=False),
+        "status": SD_STATUS, "error": STR_N,
+        "initial": obj({"capital_in_service_usd": NUM, "under_construction_usd": NUM, "target_orders_usd": NUM, "z0": NUM},
+                       required=["capital_in_service_usd", "target_orders_usd"], extra=False),
+        "series": {"anyOf": [{"type": "null"}, obj({k: SD_ARR for k in SD_SERIES}, extra=False)]},
+        "regime": {"anyOf": [{"type": "null"}, {"type": "array", "items": SD_REGIME, "minItems": 132, "maxItems": 132}]},
+        "allowance_pressure": {"anyOf": [{"type": "null"}, SD_ARR]},
+        "stock_check": {"anyOf": [{"type": "null"}, obj({"capital_identity_residual": NUM,
+                                                         "pipeline_identity_residual": NUM}, extra=False)]},
+        "summary": {"anyOf": [{"type": "null"}, obj({"peak_orders_month": NUM, "peak_orders_usd": NUM,
+                                                     "final_orders_usd": NUM, "min_utilization": NUM,
+                                                     "max_pressure": NUM, "orders_2036_usd": NUM,
+                                                     "observed_calendar_2025_usd": NUM,
+                                                     "z_over_target_last_24_months": NUM,
+                                                     "overlay_2026": {"type": "array", "items": obj({
+                                                         "quarter": STR, "observed_usd": NUM, "sd_usd": NUM, "gap_usd": NUM,
+                                                         "gap_fraction": NUM}, extra=False)}}, extra=False)]}}, extra=False),
+    "sd_regimes": obj({
+        **SD_RUN, "status": SD_STATUS,
+        "spells": {"type": "array", "items": obj({"regime": SD_REGIME, "start_month": MONTH_N, "end_month": MONTH_N,
+                                                  "months": {"type": "integer", "minimum": 1}}, extra=False)},
+        "months_in_regime": {"anyOf": [{"type": "null"}, {"type": "object", "required": ["glut", "balanced", "shortage"],
+                                                          "additionalProperties": {"type": "integer", "minimum": 0}}]},
+        "switches": {"type": ["integer", "null"], "minimum": 0},
+        "first_month_in_regime": {"anyOf": [{"type": "null"}, {"type": "object", "additionalProperties": MONTH_N}]},
+        "rule": {"type": "object"}}, extra=False),
+    "sd_capex_validation": {"oneOf": [
+        obj({"kind": {"const": "summary"}, "label": STR, "cutoff_quarter": STR, "cutoff_filed": STR,
+             "n_calibration": INT, "n_holdout": INT, "fitted": {"type": "object"}, "calibration_fit": {"type": "object"},
+             "holdout": {"type": "object"}, "direction_agreement": NUM, "growth_path": {"type": "object"},
+             "baseline_direction_agreement": {"type": "object"}, "c3_note": STR,
+             "trend_annual_growth_calibration": NUM, "criteria": {"type": "object", "additionalProperties": {"type": "boolean"}},
+             "verdict": {"enum": ["PASS", "FAIL"]}, "coverage": {"type": "object"}, "revisions": {"type": "array"}}, extra=False),
+        obj({"kind": {"const": "alternative"}, "id": STR, "label": STR, "supply_line_form": {"enum": ["legacy", "anchored"]},
+             "growth_used": NUM, "growth_source": STR, "holdout": {"type": ["object", "null"]}, "direction_agreement": NUM,
+             "sd_usd": {"type": ["array", "null"], "items": NUM}}, extra=False),
+        obj({"kind": {"const": "quarter"}, "quarter": STR, "split": {"enum": ["calibration", "holdout"]},
+             "observed_usd": NUM, "filed_max": STR, "sd_usd": NUM, "persistence_usd": NUM, "trend_usd": NUM}, extra=False),
+        obj({"kind": {"const": "identification"}, "parameter": STR, "unit": STR,
+             "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "default": {"type": "number"},
+             "points": {"type": "array", "items": {"type": "object"}}, "sse_spread": NUM, "argmin_index": INT,
+             "minimum_interior": {"type": "boolean"}, "status": STR}, extra=False),
+        obj({"kind": {"const": "observed"}, "ticker": STR, "fiscal_label": STR, "calendar_quarter": STR, "period_start": STR,
+             "period_end": STR, "value_usd": INT, "method": STR, "filed": STR, "filing_form": STR, "accession": STR,
+             "filing_url": STR, "retrieved": STR, "xbrl_tag": STR, "line_item_label": STR_N}, extra=False)]},
+}
+ROWS.update(SD_ROWS)
+ROWS["frontier_points"] = {"oneOf": [
+    obj({"kind": {"const": "design"}, "n_points": {"const": 1024}, "dimensions": {"type": "array", "items": STR, "minItems": 6, "maxItems": 6},
+         "units": {"type": "object", "additionalProperties": STR},
+         "points": {"type": "array", "minItems": 1024, "maxItems": 1024,
+                    "items": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6}},
+         "note": STR}, extra=False),
+    obj({"kind": {"const": "set"}, **DIM, "measure": {"enum": ["cost_feasible", "commercial_feasible"]},
+         "threshold_eur": {"type": "number"},
+         "first_reached_month_index": {"type": "array", "minItems": 1024, "maxItems": 1024,
+                                       "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 131}},
+         "feasible_by_deadline": {"type": "object", "required": ["2030-12", "2033-12", "2036-12"],
+                                  "additionalProperties": {"type": "string", "pattern": "^[01]{1024}$"}},
+         "n_feasible": {"type": "object", "required": ["2030-12", "2033-12", "2036-12"],
+                        "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 1024}}}, extra=False)]}
 
 
 def datasets_schemas(model_version):
