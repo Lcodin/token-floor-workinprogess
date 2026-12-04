@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Engine, EnginePoints, EngineSd, History, Life, Market, Meta, M3Ensemble, M3Paths, Scenarios, Sensitivity } from "./contract";
+import { withBase } from "@/lib/paths";
 
 interface Datasets {
   meta: Meta;
@@ -37,7 +38,7 @@ export function load<K extends Key>(key: K): Promise<Datasets[K]> {
       (key === "meta" ? Promise.resolve(null) : (load("meta") as Promise<Meta>)).then((meta) => {
         // meta.files lists what the backend produced; a null or absent entry is "missing", not fetched.
         if (meta && key !== "meta" && !meta.files[`${key}.json`]) throw new Error(`${key}.json not yet produced (meta.json)`);
-        return fetch(`/data/${key}.json`)
+        return fetch(withBase(`/data/${key}.json`))
           .then((r) => {
             if (!r.ok) throw new Error(`${key}.json: HTTP ${r.status}`);
             return r.json();

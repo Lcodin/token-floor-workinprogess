@@ -14,6 +14,7 @@ import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { DEPENDENCIES, LAYERS, NODE, NODES, type GeoNode, type LayerId, type TransmissionScenario } from "@/content/geo";
 import { useInView, usePageVisible, useRafLoop, useReducedMotion, useSize } from "@/lib/motion";
+import { withBase } from "@/lib/paths";
 
 type CountryF = Feature<Geometry, { name: string }>;
 interface Country {
@@ -35,7 +36,7 @@ const POL = {
 };
 
 function loadWorld(): Promise<FeatureCollection<Geometry, { name: string }>> {
-  return fetch("/geo/countries-50m.json")
+  return fetch(withBase("/geo/countries-50m.json"))
     .then((r) => r.json())
     .then((topo) => feature(topo, topo.objects.countries) as unknown as FeatureCollection<Geometry, { name: string }>);
 }

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/paths";
 
 const HOME_SECTIONS = [
   { id: "map", label: "Map" },
@@ -54,14 +55,14 @@ export function Nav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-500 ${scrolled || !home ? "border-b border-line/80 bg-void/75 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <nav className="mx-auto flex h-14 max-w-[1480px] items-center justify-between px-5 md:px-8" aria-label="Primary">
-        <a href="/" className="group flex items-center gap-2.5">
+        <a href={withBase("/")} className="group flex items-center gap-2.5">
           <Logo />
           <span className="font-mono text-[12px] tracking-[0.28em] text-ink">TOKEN·FLOOR</span>
         </a>
         <ul className="hidden items-center gap-0.5 min-[1200px]:flex">
           {items.map((it) => (
             <li key={it.key} className="relative">
-              <a href={it.href} className={`relative block px-2.5 py-1.5 font-mono 2xl:px-3 text-[11px] uppercase tracking-[0.14em] transition-colors ${it.on ? "text-ink" : "text-mute hover:text-ink-2"}`}>
+              <a href={withBase(it.href)} className={`relative block px-2.5 py-1.5 font-mono 2xl:px-3 text-[11px] uppercase tracking-[0.14em] transition-colors ${it.on ? "text-ink" : "text-mute hover:text-ink-2"}`}>
                 {it.label}
                 {it.on && <motion.span layoutId="nav-ind" className="absolute inset-x-2 -bottom-[11px] h-px bg-cyan shadow-[0_0_10px_rgb(62_230_255/0.9)]" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
               </a>
@@ -80,7 +81,7 @@ export function Nav() {
         <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="border-t border-line bg-void/95 px-5 py-3 backdrop-blur-xl min-[1200px]:hidden">
           {items.map((it) => (
             <li key={it.key}>
-              <a onClick={() => setOpen(false)} href={it.href} className="block py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-2">
+              <a onClick={() => setOpen(false)} href={withBase(it.href)} className="block py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-2">
                 {it.label}
               </a>
             </li>

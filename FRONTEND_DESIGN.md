@@ -325,6 +325,13 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
   scenarios · not forecasts" tagline shows from 1400 px (single line). The footer's Explore list links "The engine".
 - **Responsive:** fluid `clamp()` type and map height. `.grid > * { min-width: 0 }` prevents mobile overflow.
   Verified at 390 px with no horizontal scroll.
+- **Deployment / base path:** static export works at the root (`npm run build`, served on 3100) and under a subpath
+  for a GitHub Pages project site (`npm run build:pages` → base `/token-floor`). `NEXT_PUBLIC_BASE_PATH` sets
+  `basePath` and `assetPrefix`; hand-built URLs (data and geo fetches, plain `<a href>` links in Nav, Footer, Hero,
+  home cards, Research, Trajectories and the ensemble teaser) go through `withBase()` (`src/lib/paths.ts`);
+  `usePathname()` already strips the base, so nav highlighting is unchanged. `public/.nojekyll` lands in `out/`.
+  Verified: every page under `/token-floor/` loads all JSON, fonts and chunks with no 404 and a clean console. Details
+  in `web/README.md`.
 - **Favicon:** `src/app/icon.svg` (the logo mark); Next emits the `<link rel="icon">`.
 - **Accessibility:** skip link; landmark nav with `aria-current`-style indicator; `aria-label` with the final value
   on animated numbers; keyboard-operable segmented controls, switches and causal nodes; visible focus rings; text

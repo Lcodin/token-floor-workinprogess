@@ -9,6 +9,7 @@ import { ready, useDataset } from "@/lib/data";
 import { defaults, EFF_ZERO, findSeries, sustainable } from "@/lib/econ";
 import { Badge, Stat } from "@/components/ui";
 import { useReducedMotion as useSiteReducedMotion } from "@/lib/motion";
+import { withBase } from "@/lib/paths";
 
 const CHAIN = [
   { k: "Political event", c: "export_loss · gpu_tariff" },
@@ -115,7 +116,7 @@ export function Hero() {
             <a href="#map" className="group flex items-center gap-2 rounded-sm bg-cyan px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-void shadow-[0_0_30px_rgb(62_230_255/0.35)] transition-shadow hover:shadow-[0_0_44px_rgb(62_230_255/0.6)]">
               Run a transmission scenario <ArrowDown size={13} className="transition-transform group-hover:translate-y-0.5" />
             </a>
-            <a href="/lab/" className="group flex items-center gap-2 rounded-sm border border-line-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2 transition-colors hover:border-cyan/60 hover:text-ink">
+            <a href={withBase("/lab/")} className="group flex items-center gap-2 rounded-sm border border-line-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2 transition-colors hover:border-cyan/60 hover:text-ink">
               Open the laboratory <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </motion.div>

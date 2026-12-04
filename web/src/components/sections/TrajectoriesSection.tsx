@@ -7,6 +7,7 @@ import { envelopeFor, ReachTable, SCENARIO_GROUPS, TrajectoryChart } from "@/com
 import type { Scenarios } from "@/lib/contract";
 import { ready, useDataset } from "@/lib/data";
 import { defaults, EFF_30, EFF_ZERO, findSeries } from "@/lib/econ";
+import { withBase } from "@/lib/paths";
 
 export function TrajectoriesSection() {
   const scen = ready(useDataset("scenarios"));
@@ -94,7 +95,7 @@ function Body({ scen }: { scen: Scenarios }) {
             <ReachTable scen={scen} series={s} a={a} />
           </div>
         </Panel>
-        <a href="/lab/" className="group panel flex items-center justify-between px-4 py-3 text-[13px] text-ink-2 transition-colors hover:text-cyan">
+        <a href={withBase("/lab/")} className="group panel flex items-center justify-between px-4 py-3 text-[13px] text-ink-2 transition-colors hover:text-cyan">
           Adjust margin, overhead and usage in the laboratory
           <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
         </a>

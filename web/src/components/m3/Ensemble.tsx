@@ -55,6 +55,7 @@ import {
 } from "@/lib/ensemble";
 import { monthLabel, pct } from "@/lib/format";
 import { useInView, usePageVisible, useReducedMotion, useSize, useTween } from "@/lib/motion";
+import { withBase } from "@/lib/paths";
 
 type Basis = "Owned" | "Rental";
 
@@ -1060,7 +1061,7 @@ export function EnsembleTeaser({ ens }: { ens: M3Ensemble }) {
             Source: m3_ensemble.json · engine {ens.source.commit ?? "—"} · model {ens.source.model_version} · {ens.design.settings_per_case} settings × {ens.design.analogues} analogues × {ens.design.cases} cases ={" "}
             {ens.design.grid_points_total.toLocaleString("en-US")} grid points · {monthLabel(`${ens.years[0]}-12`)}–{monthLabel(`${ens.years[last]}-12`)} snapshots
           </span>
-          <a href="/lab/#ensemble" className="group flex items-center gap-2 rounded-sm border border-line-2 px-3 py-2 text-[12px] text-ink transition-colors hover:border-cyan/60 hover:text-cyan">
+          <a href={withBase("/lab/#ensemble")} className="group flex items-center gap-2 rounded-sm border border-line-2 px-3 py-2 text-[12px] text-ink transition-colors hover:border-cyan/60 hover:text-cyan">
             Filter every grid dimension in the laboratory <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>

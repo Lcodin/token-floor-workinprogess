@@ -6,6 +6,7 @@ import { AnimatedNumber, Badge, Loading, Panel, ProvenanceLegend, Reveal, Segmen
 import { PROVIDER_COLOR } from "@/components/sections/HistorySection";
 import { M3Method } from "./M3Method";
 import { ready, useDataset } from "@/lib/data";
+import { withBase } from "@/lib/paths";
 
 const LOGIC = [
   ["Cost and price are different things", "Falling inference cost does not imply a falling subscription price. The observed USD 20 flagship stayed flat; providers adjusted models, allowances and tiers instead."],
@@ -66,7 +67,7 @@ export function Research() {
         <ProvenanceLegend kinds={["OBSERVED", "ESTIMATED", "ASSUMED", "CONDITIONAL", "ILLUSTRATIVE", "UNVERIFIED", "INCONCLUSIVE"]} />
       </Panel>
 
-      <a href="/engine/" className="group panel mb-10 flex flex-wrap items-center justify-between gap-3 p-5 transition-colors hover:border-cyan/60">
+      <a href={withBase("/engine/")} className="group panel mb-10 flex flex-wrap items-center justify-between gap-3 p-5 transition-colors hover:border-cyan/60">
         <div>
           <div className="eyebrow mb-1">The engine</div>
           <div className="text-[14px] text-ink">Every model module, how its outputs feed the others, and the equations it implements, with the grid variance decomposition and the Sobol frontier sweep.</div>

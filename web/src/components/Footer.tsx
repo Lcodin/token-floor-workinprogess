@@ -2,6 +2,7 @@
 
 import { useDataset } from "@/lib/data";
 import { Logo } from "./Nav";
+import { withBase } from "@/lib/paths";
 
 export function Footer() {
   const meta = useDataset("meta");
@@ -21,11 +22,11 @@ export function Footer() {
         </div>
         <div className="space-y-2 text-[13px]">
           <div className="eyebrow mb-3">Explore</div>
-          <a href="/#map" className="block text-ink-2 hover:text-cyan">Global intelligence map</a>
-          <a href="/lab/" className="block text-ink-2 hover:text-cyan">Scenario laboratory</a>
-          <a href="/#causal" className="block text-ink-2 hover:text-cyan">Causal explorer</a>
-          <a href="/engine/" className="block text-ink-2 hover:text-cyan">The engine</a>
-          <a href="/research/" className="block text-ink-2 hover:text-cyan">Methodology & data</a>
+          <a href={withBase("/#map")} className="block text-ink-2 hover:text-cyan">Global intelligence map</a>
+          <a href={withBase("/lab/")} className="block text-ink-2 hover:text-cyan">Scenario laboratory</a>
+          <a href={withBase("/#causal")} className="block text-ink-2 hover:text-cyan">Causal explorer</a>
+          <a href={withBase("/engine/")} className="block text-ink-2 hover:text-cyan">The engine</a>
+          <a href={withBase("/research/")} className="block text-ink-2 hover:text-cyan">Methodology & data</a>
         </div>
         <div className="space-y-1.5 font-mono text-[11px] text-mute">
           <div className="eyebrow mb-3">Build</div>
