@@ -17,7 +17,12 @@ export function Footer() {
           </div>
           <p className="mt-4 max-w-md text-[13px] leading-relaxed text-ink-2">
             Open research on the economics of consumer AI. Every figure on this site is either observed with dated evidence or
-            conditional on named assumptions. Nothing here is a forecast or a probability.
+            conditional on named assumptions. Nothing here is a forecast or a probability, and nothing here is financial,
+            investment or purchasing advice.
+          </p>
+          <p className="mt-3 text-[12px] text-mute">
+            <a href="https://github.com/Lcodin/token-floor" className="hover:text-cyan">Source on GitHub</a>
+            {" · "}Code MIT · Data and reports CC BY 4.0
           </p>
         </div>
         <div className="space-y-2 text-[13px]">

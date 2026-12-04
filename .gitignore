@@ -4,3 +4,4 @@ data/raw/private/
 .plot-deps/
 .mpl-cache/
 .playwright-mcp/
+.worktrees/
