@@ -97,7 +97,7 @@ export function ReachTable({ scen, series, a }: { scen: Scenarios; series: Scena
               €{f}
             </span>
             <div>
-              <div className={`num text-[13px] ${tone}`}>{r.first === null ? "Not reached by Dec 2036" : r.first === 0 ? "Feasible from Jan 2026" : `First reached ${monthIndexLabel(scen.months, r.first)}`}</div>
+              <div className={`num text-[13px] ${tone}`}>{r.first === null ? "Not reached by Dec 2036" : `First reached ${monthIndexLabel(scen.months, r.first)}`}</div>
               {r.first !== null && (
                 <div className="num text-[10px] text-mute">
                   {r.spells.length ? `${r.spells.length} infeasible spell${r.spells.length > 1 ? "s" : ""} after: ${r.spells.map(([s, e]) => `${monthLabel(scen.months[s])}–${monthLabel(scen.months[e])}`).join(", ")}` : r.lastInfeasible === null ? "never infeasible in horizon" : `last infeasible ${monthIndexLabel(scen.months, r.lastInfeasible)}`}

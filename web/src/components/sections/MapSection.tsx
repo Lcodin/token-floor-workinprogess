@@ -6,7 +6,7 @@ import { TimeChart } from "@/components/charts/TimeChart";
 import { WorldMap } from "@/components/map/WorldMap";
 import { Badge, Panel, ReplayButton, SectionHeader, Segmented } from "@/components/ui";
 import { LAYERS, TRANSMISSION, type LayerId } from "@/content/geo";
-import type { EventDef, Scenarios } from "@/lib/contract";
+import type { EventDef, ScenarioSeries, Scenarios } from "@/lib/contract";
 import { ready, useDataset } from "@/lib/data";
 import { defaults, EFF_ZERO, findSeries, sustainable } from "@/lib/econ";
 import { monthLabel, ymToDate } from "@/lib/format";
@@ -158,6 +158,38 @@ export function MapSection() {
   );
 }
 
+/** Inclusive index runs where capacity per subscriber is known and below the planned load. */
+function capacityShortRuns(cap: Array<number | null>, load: number): Array<[number, number]> {
+  const runs: Array<[number, number]> = [];
+  let open: number | null = null;
+  cap.forEach((c, i) => {
+    const s = c !== null && c < load;
+    if (s && open === null) open = i;
+    if (!s && open !== null) {
+      runs.push([open, i - 1]);
+      open = null;
+    }
+  });
+  if (open !== null) runs.push([open, cap.length - 1]);
+  return runs;
+}
+
+/** Infeasible spells the engine reports for every threshold fee (i.e. not explained by price), as "May 2027–Dec 2031". */
+function engineSpellsAllFees(s: ScenarioSeries): string | null {
+  const lists = Object.values(s.engine_thresholds).map((r) =>
+    (r.infeasible_spells_after_first_reached as Array<string | [string, string]>).map((sp) => (Array.isArray(sp) ? `${sp[0]}..${sp[1]}` : sp)),
+  );
+  if (!lists.length) return null;
+  const common = lists[0].filter((sp) => lists.every((l) => l.includes(sp)));
+  if (!common.length) return null;
+  return common
+    .map((sp) => {
+      const [a, b] = sp.split("..");
+      return `${monthLabel(a)}–${monthLabel(b)}`;
+    })
+    .join(", ");
+}
+
 function ScenarioPrice({
   scen,
   engine,
@@ -181,12 +213,20 @@ function ScenarioPrice({
   if (!s || !b) return null;
   const fee = s.eur_per_basket.map((c) => sustainable(c, a));
   const base = b.eur_per_basket.map((c) => sustainable(c, a));
-  const binds = s.capacity_baskets_per_subscriber.map((c) => (c !== null && c < a.load ? true : false));
-  const firstBind = binds.indexOf(true);
-  const lastBind = binds.lastIndexOf(true);
+  // Capacity-short runs: months where capacity per subscriber is below the planned load, so no fee is cost-feasible.
+  const short = capacityShortRuns(s.capacity_baskets_per_subscriber, a.load);
   const minCap = Math.min(...(s.capacity_baskets_per_subscriber.filter((v) => v !== null) as number[]));
-  const deltas = fee.map((f, i) => (f !== null && base[i] !== null ? f - (base[i] as number) : 0));
-  const peak = deltas.reduce((m, d) => (Math.abs(d) > Math.abs(m) ? d : m), 0);
+  const engineSpells = engineSpellsAllFees(s);
+  const deltas = fee.map((f, i) => (f !== null && base[i] !== null ? f - (base[i] as number) : null));
+  const peak = deltas.reduce<number>((m, d) => (d !== null && Math.abs(d) > Math.abs(m) ? d : m), 0);
+  const unchanged = Math.abs(peak) < 0.005;
+  const runText = short.map(([i0, i1]) => (i0 === i1 ? monthLabel(scen.months[i0]) : `${monthLabel(scen.months[i0])}–${monthLabel(scen.months[i1])}`)).join(", ");
+  const spans = short.map(([i0, i1]) => ({
+    from: x[i0],
+    to: i1 + 1 < x.length ? x[i1 + 1] : x[i1],
+    label: "capacity short: no fee is cost-feasible",
+    color: "#ff5c6c",
+  }));
   const sev = scen.events[engine]?.[0]?.severity ?? {};
 
   return (
@@ -207,23 +247,40 @@ function ScenarioPrice({
               { value: 10, label: "€10", color: "#3ee6ff" },
               { value: 20, label: "€20", color: "#e8edf4" },
             ]}
+            spans={spans}
             markers={win ? [{ date: ymToDate(win.start), until: ymToDate(win.end), label: "event window (ASSUMED)", color: peak > 0 ? "#ffb547" : "#34e0a1" }] : []}
             yFormat={(v) => `€${v.toFixed(0)}`}
             yDomain={[0, Math.max(14, ...(fee.filter((v) => v !== null) as number[])) * 1.1]}
           />
-          {firstBind >= 0 && (
-            <div className="mx-11 -mt-1 mb-2 rounded-sm border border-red/30 bg-red/[0.06] px-3 py-1.5 text-[11px] text-red">
-              Capacity binds {monthLabel(scen.months[firstBind])} – {monthLabel(scen.months[lastBind])}: {minCap.toFixed(2)} baskets per subscriber against a planned {a.load.toFixed(0)}. No fee is cost-feasible in those months.
+          {short.length > 0 && (
+            <div className="mx-11 -mt-1 mb-2 flex items-start gap-2 text-[11px] text-ink-2">
+              <span className="mt-0.5 h-3 w-5 shrink-0 rounded-[1px] border border-red/60 bg-[repeating-linear-gradient(135deg,rgb(255_92_108/0.45)_0_2px,transparent_2px_5px)]" aria-hidden />
+              <span>
+                <span className="text-red">Capacity short {runText}</span>: as low as {minCap.toFixed(2)} baskets per subscriber against a planned {a.load.toFixed(0)}. No fee is cost-feasible in
+                those months{engineSpells ? ` (engine thresholds: infeasible ${engineSpells} at €5, €10 and €20)` : ""}.
+              </span>
             </div>
           )}
         </div>
         <div className="flex flex-col gap-4 border-t border-line p-4 lg:border-l lg:border-t-0">
-          <Segmented label="Cost basis" value={basis} onChange={setBasis} options={[{ value: "Rental", label: "GPU rental" }, { value: "Owned", label: "Owned GPUs" }]} />
+          <Segmented label="Map cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
           <div>
             <div className="eyebrow mb-1 text-[10px]!">Peak change in sustainable fee</div>
-            <div className={`num text-2xl ${peak > 0.005 ? "text-amber" : peak < -0.005 ? "text-emerald" : "text-ink-2"}`}>
-              {peak > 0 ? "+" : peak < 0 ? "−" : "±"}€{Math.abs(peak).toFixed(2)}
-            </div>
+            {unchanged ? (
+              <div className="text-[19px] leading-snug text-ink">
+                Fee unchanged
+                {short.length > 0 && (
+                  <>
+                    {" "}
+                    <span className="text-mute">·</span> <span className="text-red">capacity binds {runText}</span>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className={`num text-2xl ${peak > 0 ? "text-amber" : "text-emerald"}`}>
+                {peak > 0 ? "+" : "−"}€{Math.abs(peak).toFixed(2)}
+              </div>
+            )}
             <div className="text-[11px] text-mute">vs No events, same basis, no baseline efficiency progress</div>
           </div>
           <div>

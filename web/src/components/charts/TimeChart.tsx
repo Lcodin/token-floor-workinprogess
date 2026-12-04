@@ -45,6 +45,14 @@ export interface Threshold {
   color?: string;
 }
 
+/** A hatched span over the x-axis, e.g. months where no fee is cost-feasible. `to` is exclusive. */
+export interface Span {
+  from: Date;
+  to: Date;
+  label: string;
+  color?: string;
+}
+
 export interface Marker {
   date: Date;
   label: string;
@@ -59,6 +67,7 @@ interface Props {
   points?: ScatterPoint[];
   thresholds?: Threshold[];
   markers?: Marker[];
+  spans?: Span[];
   yDomain?: [number, number];
   yLog?: boolean;
   yTicks?: number[];
@@ -116,6 +125,7 @@ export function TimeChart({
   points = [],
   thresholds = [],
   markers = [],
+  spans = [],
   yDomain,
   yLog = false,
   yTicks,
@@ -271,6 +281,34 @@ export function TimeChart({
               ))}
               <line x1={0} x2={iw} y1={ih} y2={ih} stroke="#26374f" />
             </g>
+
+            {/* hatched spans (e.g. capacity short) */}
+            {spans.length > 0 && (
+              <defs>
+                {spans.map((sp, i) => (
+                  <pattern key={i} id={`h${clipId}${i}`} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width={7} height={7} fill={sp.color ?? "#ff5c6c"} fillOpacity={0.05} />
+                    <line x1={0} x2={0} y1={0} y2={7} stroke={sp.color ?? "#ff5c6c"} strokeOpacity={0.4} strokeWidth={2} />
+                  </pattern>
+                ))}
+              </defs>
+            )}
+            {spans.map((sp, i) => {
+              const x0 = Math.max(0, xs(sp.from));
+              const x1 = Math.min(iw, xs(sp.to));
+              if (x1 <= x0) return null;
+              const col = sp.color ?? "#ff5c6c";
+              return (
+                <g key={`sp${i}`} style={{ opacity: Math.min(1, p * 2) }} aria-hidden>
+                  <rect x={x0} width={x1 - x0} y={0} height={ih} fill={`url(#h${clipId}${i})`} />
+                  <line x1={x0} x2={x0} y1={0} y2={ih} stroke={col} strokeOpacity={0.7} />
+                  <line x1={x1} x2={x1} y1={0} y2={ih} stroke={col} strokeOpacity={0.7} />
+                  <text x={(x0 + x1) / 2} y={ih - 8} textAnchor="middle" className="font-mono text-[9.5px] uppercase tracking-wider" fill={col} style={{ paintOrder: "stroke", stroke: "#060910", strokeWidth: 3 }}>
+                    {x1 - x0 > 230 ? sp.label : sp.label.split(":")[0]}
+                  </text>
+                </g>
+              );
+            })}
 
             {/* event markers (spans) */}
             {markers.map((m, i) => (

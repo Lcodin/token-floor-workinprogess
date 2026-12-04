@@ -17,7 +17,7 @@ export default function Home() {
       <TrajectoriesSection />
       <CausalSection />
       <CommoditySection />
-      <section className="mx-auto max-w-[1480px] px-5 pt-32 md:px-8">
+      <section id="method" className="mx-auto max-w-[1480px] scroll-mt-16 px-5 pt-32 md:px-8">
         <div className="panel ticks grid gap-8 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
           <div>
             <div className="eyebrow mb-4">

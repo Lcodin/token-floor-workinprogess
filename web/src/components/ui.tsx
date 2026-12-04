@@ -155,9 +155,9 @@ export function Panel({
   return (
     <div onPointerMove={glow} className={`panel glow-follow ${ticks ? "ticks" : ""} ${className}`}>
       {(title || meta) && (
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-line px-4 py-2.5">
           <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">{title}</div>
-          <div className="flex items-center gap-2">{meta}</div>
+          <div className="flex flex-wrap items-center justify-end gap-2">{meta}</div>
         </div>
       )}
       {children}
@@ -181,7 +181,7 @@ export function Segmented<T extends string>({
 }) {
   const id = useId();
   return (
-    <div role="radiogroup" aria-label={label} className="relative inline-flex rounded-sm border border-line bg-void/60 p-0.5">
+    <div role="radiogroup" aria-label={label} className="relative inline-flex max-w-full flex-wrap rounded-sm border border-line bg-void/60 p-0.5">
       {options.map((o) => {
         const active = o.value === value;
         return (

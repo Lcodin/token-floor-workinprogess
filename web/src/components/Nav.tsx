@@ -12,6 +12,7 @@ const HOME_SECTIONS = [
   { id: "trajectories", label: "Trajectories" },
   { id: "causal", label: "Causal" },
   { id: "commodity", label: "Commodity" },
+  { id: "method", label: "Method" },
 ];
 
 export function Nav() {

@@ -48,7 +48,7 @@ export function CausalSection() {
             {Object.values(EDGE_STYLE).map((s) => (
               <span key={s.label} className="flex items-center gap-2">
                 <svg width="26" height="6">
-                  <line x1="0" x2="26" y1="3" y2="3" stroke={s.color} strokeWidth="2" strokeDasharray={s.dash} />
+                  <line x1="1" x2="25" y1="3" y2="3" stroke={s.color} strokeWidth="2" strokeDasharray={s.dash} strokeLinecap={s.dash ? "round" : undefined} />
                 </svg>
                 <span className="text-ink-2">{s.label}</span> — {s.desc}
               </span>
@@ -100,8 +100,34 @@ export function CausalExplorer() {
       return `M${x1 + 20},${a.y + NODE_H} C${x1 + 20},${yb} ${x2 - 20},${yb} ${x2 - 20},${b.y + NODE_H}`;
     }
     const dx = Math.max(40, (x2 - x1) * 0.5);
+    // Route around any node box the default curve would cross: run along the box's top or bottom edge.
+    const blocker = blockingNode(e, [x1, y1], [x1 + dx, y1], [x2 - dx, y2], [x2, y2]);
+    if (blocker) {
+      const bx0 = blocker.x - 8;
+      const bx1 = blocker.x + NODE_W + 8;
+      const above = (y1 + y2) / 2 < blocker.y + NODE_H / 2;
+      const wy = above ? blocker.y - 9 : blocker.y + NODE_H + 9;
+      const dA = Math.max(4, (bx0 - x1) * 0.5);
+      const dB = Math.max(4, (x2 - bx1) * 0.5);
+      return `M${x1},${y1} C${x1 + dA},${y1} ${bx0 - dA},${wy} ${bx0},${wy} L${bx1},${wy} C${bx1 + dB},${wy} ${x2 - dB},${y2} ${x2},${y2}`;
+    }
     return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
   };
+
+  function blockingNode(e: CEdge, p0: number[], p1: number[], p2: number[], p3: number[]) {
+    for (let k = 1; k < 40; k++) {
+      const t = k / 40;
+      const u = 1 - t;
+      const bx = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+      const by = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+      for (const n of CNODES) {
+        if (n.id === e.from || n.id === e.to) continue;
+        const q = pos(n);
+        if (bx > q.x - 4 && bx < q.x + NODE_W + 4 && by > q.y - 4 && by < q.y + NODE_H + 4) return q;
+      }
+    }
+    return null;
+  }
 
   const node = byId[sel];
 
@@ -132,10 +158,12 @@ export function CausalExplorer() {
                       stroke={st.color}
                       strokeWidth={lit ? 1.8 : 1}
                       strokeDasharray={st.dash}
+                      strokeLinecap={st.dash ? "round" : undefined}
                       markerEnd={`url(#arr-${e.kind})`}
-                      initial={{ pathLength: reduced ? 1 : 0, opacity: 0 }}
-                      animate={seen ? { pathLength: 1, opacity: lit ? 0.95 : 0.13 } : {}}
-                      transition={{ pathLength: { duration: 1.2, delay: 0.3 + i * 0.05, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 0.4 } }}
+                      // pathLength drives stroke-dasharray, so dashed/dotted edges fade in instead of drawing on
+                      initial={st.dash ? { opacity: 0 } : { pathLength: reduced ? 1 : 0, opacity: 0 }}
+                      animate={seen ? (st.dash ? { opacity: lit ? 0.95 : 0.2 } : { pathLength: 1, opacity: lit ? 0.95 : 0.13 }) : {}}
+                      transition={{ pathLength: { duration: 1.2, delay: 0.3 + i * 0.05, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 0.4, delay: st.dash && !reduced ? 0.3 + i * 0.05 : 0 } }}
                     >
                       <title>{`${byId[e.from].label} → ${byId[e.to].label}: ${e.label} (${st.label})`}</title>
                     </motion.path>
@@ -157,6 +185,10 @@ export function CausalExplorer() {
                     )}
                   </g>
                 );
+              })}
+              {CNODES.map((n) => {
+                const p = pos(n);
+                return <rect key={`u${n.id}`} x={p.x} y={p.y} width={NODE_W} height={NODE_H} rx={3} fill="#0b111c" aria-hidden />;
               })}
               {CNODES.map((n, i) => {
                 const p = pos(n);
@@ -228,7 +260,7 @@ export function CausalExplorer() {
                   {CEDGES.filter((e) => e.from === sel || e.to === sel).map((e, i) => (
                     <li key={i} className="flex items-start gap-2 text-[11.5px] text-ink-2">
                       <svg width="18" height="10" className="mt-1 shrink-0">
-                        <line x1="0" x2="18" y1="5" y2="5" stroke={EDGE_STYLE[e.kind].color} strokeWidth="2" strokeDasharray={EDGE_STYLE[e.kind].dash} />
+                        <line x1="1" x2="17" y1="5" y2="5" stroke={EDGE_STYLE[e.kind].color} strokeWidth="2" strokeDasharray={EDGE_STYLE[e.kind].dash} strokeLinecap={EDGE_STYLE[e.kind].dash ? "round" : undefined} />
                       </svg>
                       <span>
                         <span className="text-ink">{e.from === sel ? `→ ${byId[e.to].label}` : `← ${byId[e.from].label}`}</span> · {e.label}

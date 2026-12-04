@@ -34,14 +34,28 @@ function visibleFees(fees: number[], max: Array<number | null>): number[] {
   return fees.filter((f) => f <= top * 1.5 || f === Math.min(...above));
 }
 
+/** "Mainstream (2 baskets)": basket count from the case's requested baskets, not hardcoded. */
+function tierLabel(m3: M3Paths, id: string): string {
+  const name = id === "mainstream" ? "Mainstream" : id === "premium" ? "Premium" : (m3.tiers.find((t) => t.id === id)?.label ?? id);
+  const n = m3.cases.find((c) => c.tier_id === id)?.requested_baskets;
+  return n === undefined ? name : `${name} (${n} baskets)`;
+}
+
 /** Month index after Jan 2026 → "Jan 2027". */
 function monthFromIndex(i: number): string {
   return monthLabel(`${2026 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
 }
 
-export function M3Explorer({ m3, scenarioId }: { m3: M3Paths; scenarioId?: string }) {
+const SCENARIO_SHORT: Record<string, string> = { abundance: "Abundance", balanced: "Balanced", scarcity: "Scarcity" };
+
+/** `basis` + `syncKey`: the lab's basis is adopted on mount and whenever a lab preset is chosen (syncKey changes). */
+export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M3Paths; scenarioId?: string; basis?: Basis; syncKey?: number }) {
   const [scenario, setScenario] = useState(scenarioId ?? "balanced");
-  const [basis, setBasis] = useState<Basis>("Owned");
+  const [basis, setBasis] = useState<Basis>(labBasis ?? "Owned");
+  useEffect(() => {
+    if (labBasis) setBasis(labBasis);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncKey]);
   const [tier, setTier] = useState("mainstream");
   const [metric, setMetric] = useState<Metric>("sustainable");
   useEffect(() => {
@@ -102,10 +116,10 @@ export function M3Explorer({ m3, scenarioId }: { m3: M3Paths; scenarioId?: strin
       }
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-        <Segmented size="sm" label="M3 scenario" value={scenario} onChange={setScenario} options={m3.scenarios.map((s) => ({ value: s.id, label: s.label.replace("Infrastructure ", "") }))} />
-        <Segmented size="sm" label="Cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
-        <Segmented size="sm" label="Usage basket" value={tier} onChange={setTier} options={m3.tiers.map((t) => ({ value: t.id, label: `${t.id === "mainstream" ? "€20" : "€100"} basket` }))} />
-        <Segmented size="sm" label="Metric" value={metric} onChange={setMetric} options={(Object.keys(METRIC) as Metric[]).map((k) => ({ value: k, label: METRIC[k].short }))} />
+        <Segmented size="sm" label="M3 scenario" value={scenario} onChange={setScenario} options={m3.scenarios.map((s) => ({ value: s.id, label: SCENARIO_SHORT[s.id] ?? s.label }))} />
+        <Segmented size="sm" label="M3 cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
+        <Segmented size="sm" label="M3 usage basket" value={tier} onChange={setTier} options={m3.tiers.map((t) => ({ value: t.id, label: tierLabel(m3, t.id) }))} />
+        <Segmented size="sm" label="M3 metric" value={metric} onChange={setMetric} options={(Object.keys(METRIC) as Metric[]).map((k) => ({ value: k, label: METRIC[k].short }))} />
       </div>
 
       <div className="border-b border-line bg-cyan/[0.03] px-4 py-2 text-[11px] leading-relaxed text-ink-2">
@@ -114,7 +128,7 @@ export function M3Explorer({ m3, scenarioId }: { m3: M3Paths; scenarioId?: strin
         interval. {m3.price_level}.
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
         <div className="min-w-0 p-3">
           <TimeChart
             ariaLabel={`${meta.label}, ${n} analogues, 2026 to 2036`}
@@ -158,20 +172,17 @@ export function M3Explorer({ m3, scenarioId }: { m3: M3Paths; scenarioId?: strin
 
           <div className="rounded-sm border border-line bg-void/40 p-3 text-[11.5px] leading-relaxed text-ink-2">
             <div className="eyebrow mb-1 text-[9px]!">What drives the spread</div>
-            {analogueSpread < 1e-6 ? (
-              <>Electricity history does not move this value{basis === "Rental" ? " (rental quotes already include power)" : ""}. </>
-            ) : (
-              <>
-                Electricity history moves it by <span className="num text-ink">{fine(metric, analogueSpread)}</span>.{" "}
-              </>
-            )}
-            Choosing a different scenario moves the median by <span className="num text-amber">{fine(metric, scenarioSpread)}</span>
-            {analogueSpread > 1e-6 && scenarioSpread > 0 ? (
-              <>
-                , <span className="text-amber">{Math.round(scenarioSpread / analogueSpread).toLocaleString("en-US")}×</span> more
-              </>
-            ) : null}
-            . Assumptions, not data, dominate.
+            {analogueSpread < 1e-6 && <div>Electricity history does not move this value{basis === "Rental" ? " (rental quotes already include power)" : ""}.</div>}
+            <div className="text-mute">Spread of the Dec 2036 value:</div>
+            <div className="num mt-1 flex flex-wrap gap-x-3 text-ink">
+              <span>
+                <span className="text-mute">electricity history:</span> {fine(metric, analogueSpread)}
+              </span>
+              <span>
+                <span className="text-mute">scenario choice:</span> <span className="text-amber">{fine(metric, scenarioSpread)}</span>
+              </span>
+            </div>
+            <div className="mt-1">{scenarioSpread >= analogueSpread ? "Assumptions, not data, dominate." : "Here electricity history moves the value more than the scenario choice."}</div>
           </div>
 
           <div className="space-y-1 text-[11px]">
@@ -183,7 +194,7 @@ export function M3Explorer({ m3, scenarioId }: { m3: M3Paths; scenarioId?: strin
             </div>
             {(["10", "20", "30"] as const).map((b) => (
               <div key={b} className="flex justify-between">
-                <span className="text-mute">Posted ≤ {b}% above cost, Dec 2036</span>
+                <span className="text-mute">Posted within {b}% of the sustainable fee (full service), Dec 2036</span>
                 <span className="num text-ink-2">
                   {c.cost_proximity[b][last]}/{n}
                   {c.cost_proximity_unknown[last] ? ` · ${c.cost_proximity_unknown[last]} unknown` : ""}
@@ -349,7 +360,7 @@ function EventImpacts({ m3, basis, tier }: { m3: M3Paths; basis: Basis; tier: st
     <div className="border-t border-line px-4 py-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="eyebrow text-[9px]!">Event shocks · {m3.scenarios.find((s) => s.id === m3.impacts_scenario)?.label} + one event · same analogue, with minus without</div>
-        <Segmented size="sm" label="Impact metric" value={metric} onChange={setMetric} options={[{ value: "sustainable", label: "Sustainable" }, { value: "commercial", label: "Posted" }, { value: "capacity", label: "Capacity" }]} />
+        <Segmented size="sm" label="M3 impact metric" value={metric} onChange={setMetric} options={[{ value: "sustainable", label: "Sustainable" }, { value: "commercial", label: "Posted" }, { value: "capacity", label: "Capacity" }]} />
       </div>
       <div className="mb-3 flex flex-wrap gap-1.5">
         {m3.events.map((e) => (
@@ -414,60 +425,75 @@ function DeltaBars({ years, values, metric, replay, empty }: { years: number[]; 
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { threshold: 0.3 });
   const reduced = useReducedMotion();
-  const vs = values.map((v) => v ?? 0);
-  const maxAbs = Math.max(...vs.map(Math.abs));
-  const W = 420;
-  const H = 150;
+  // Missing stays missing: null years get no bar and an "n/a" tick, never a zero.
+  const known = values.filter((v): v is number => v !== null);
+  const maxAbs = known.length ? Math.max(...known.map(Math.abs)) : 0;
+  // Sized for the full-width M3 block (≈700 px), so viewBox scaling keeps labels near their nominal 10 px.
+  const W = 680;
+  const H = 170;
   const mid = H / 2;
-  const G = 60; // label gutter
+  const G = 64; // label gutter
   const bw = (W - G - 6) / years.length;
-  const fmt = metric === "capacity" ? (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)} bk` : (v: number) => `${v > 0 ? "+" : ""}€${v.toFixed(2)}`;
+  const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "");
+  const fmt =
+    metric === "capacity"
+      ? (v: number) => `${sign(v)}${Math.abs(v).toFixed(2)} bk`
+      : (v: number) => `${sign(v)}€${Math.abs(v).toFixed(Math.abs(v) >= 0.1 || v === 0 ? 2 : 3)}`;
   // Costs up = adverse (red); capacity up = favourable (green).
   const tone = (v: number) => ((metric === "capacity" ? v > 0 : v < 0) ? "#34e0a1" : "#ff5c6c");
   if (maxAbs < 1e-9) {
     return (
-      <div ref={ref} className="flex min-h-[150px] items-center justify-center rounded-sm border border-dashed border-line-2 p-4 text-center text-[12px] text-mute">
-        {empty}
+      <div ref={ref} className="flex min-h-[170px] items-center justify-center rounded-sm border border-dashed border-line-2 p-4 text-center text-[12px] text-mute">
+        {known.length ? empty : "n/a: no data for this event, basis and basket."}
       </div>
     );
   }
   return (
     <div ref={ref}>
-      <svg width="100%" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`Yearly change in ${metric}`}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`Yearly change in ${metric}, from ${fmt(-maxAbs)} to ${fmt(maxAbs)}`}>
         <line x1={G - 4} x2={W - 6} y1={mid} y2={mid} stroke="#26374f" />
-        <text x={G - 8} y={10} textAnchor="end" className="fill-current font-mono text-[8px] text-mute">
+        <line x1={G - 4} x2={G - 4} y1={8} y2={H - 8} stroke="#1c2a3f" />
+        <text x={G - 8} y={8} dy="0.32em" textAnchor="end" className="num fill-current text-[10px] text-mute">
           {fmt(maxAbs)}
         </text>
-        <text x={G - 8} y={H - 2} textAnchor="end" className="fill-current font-mono text-[8px] text-mute">
+        <text x={G - 8} y={mid} dy="0.32em" textAnchor="end" className="num fill-current text-[10px] text-ink-2">
+          0
+        </text>
+        <text x={G - 8} y={H - 8} dy="0.32em" textAnchor="end" className="num fill-current text-[10px] text-mute">
           {fmt(-maxAbs)}
         </text>
-        {vs.map((v, i) => {
-          const h = (Math.abs(v) / maxAbs) * (mid - 8);
+        {values.map((v, i) => {
           const xPos = G + i * bw;
           return (
             <g key={`${replay}${i}`}>
-              <motion.rect
-                x={xPos}
-                width={bw - 6}
-                rx={1}
-                fill={tone(v)}
-                fillOpacity={0.8}
-                initial={reduced ? false : { y: mid, height: 0 }}
-                animate={seen ? { y: v >= 0 ? mid - h : mid, height: h } : {}}
-                transition={{ delay: reduced ? 0 : 0.04 * i, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <title>
-                  {years[i]}: {values[i] === null ? "n/a" : fmt(v)}
-                </title>
-              </motion.rect>
-              <text x={xPos + (bw - 6) / 2} y={H + 14} textAnchor="middle" className="fill-current font-mono text-[8px] text-mute">
+              {v === null ? (
+                <text x={xPos + (bw - 6) / 2} y={mid - 4} textAnchor="middle" className="num fill-current text-[9px] text-faint">
+                  n/a
+                </text>
+              ) : (
+                <motion.rect
+                  x={xPos}
+                  width={bw - 6}
+                  rx={1}
+                  fill={tone(v)}
+                  fillOpacity={0.8}
+                  initial={reduced ? false : { y: mid, height: 0 }}
+                  animate={seen ? { y: v >= 0 ? mid - (Math.abs(v) / maxAbs) * (mid - 8) : mid, height: (Math.abs(v) / maxAbs) * (mid - 8) } : {}}
+                  transition={{ delay: reduced ? 0 : 0.04 * i, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <title>
+                    {years[i]}: {fmt(v)}
+                  </title>
+                </motion.rect>
+              )}
+              <text x={xPos + (bw - 6) / 2} y={H + 14} textAnchor="middle" className="num fill-current text-[10px] text-mute">
                 {String(years[i]).slice(2)}
               </text>
             </g>
           );
         })}
       </svg>
-      <p className="text-[10.5px] text-mute">Mean over analogues of (with event − without), December of each year. Red: adverse for subscribers; green: favourable.</p>
+      <p className="text-[10.5px] text-mute">Mean over analogues of (with event − without), December of each year. Red: adverse for subscribers; green: favourable. n/a: no data.</p>
     </div>
   );
 }

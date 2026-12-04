@@ -46,8 +46,8 @@ function Body({ scen, market }: { scen: Scenarios; market: Market }) {
       <Panel ticks title="Cost per basket · January 2026" className="lg:col-span-4" meta={<Badge kind="CONDITIONAL" />}>
         <div className="space-y-6 p-5">
           {[
-            { k: "GPU rental (on-demand list)", v: rental.eur_per_basket[0], col: "#3ee6ff" },
             { k: "Owned GPUs (amortised)", v: owned.eur_per_basket[0], col: "#34e0a1" },
+            { k: "Rental (on-demand list)", v: rental.eur_per_basket[0], col: "#3ee6ff" },
           ].map((r, i) => (
             <BasketBar key={r.k} label={r.k} value={r.v} max={Math.max(rental.eur_per_basket[0] ?? 0, owned.eur_per_basket[0] ?? 0)} color={r.col} delay={i * 0.15} />
           ))}
@@ -74,7 +74,7 @@ function Body({ scen, market }: { scen: Scenarios; market: Market }) {
         </div>
       </Panel>
 
-      <Panel ticks title="What a sustainable fee is made of" className="lg:col-span-4" meta={<Segmented size="sm" label="Basis" value={basis} onChange={setBasis} options={[{ value: "Rental", label: "Rental" }, { value: "Owned", label: "Owned" }]} />}>
+      <Panel ticks title="What a sustainable fee is made of" className="lg:col-span-4" meta={<Segmented size="sm" label="Economics cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />}>
         <div className="p-4">
           <Waterfall
             replay={basis}
@@ -97,7 +97,12 @@ function Body({ scen, market }: { scen: Scenarios; market: Market }) {
         </div>
       </Panel>
 
-      <Panel ticks title="Market layer · USD per basket" className="lg:col-span-4" meta={<Badge kind="CONDITIONAL" />}>
+      <Panel
+        ticks
+        title="Market layer · USD per basket"
+        className="lg:col-span-4"
+        meta={<Badge kind="CONDITIONAL" />}
+      >
         <Dumbbell market={market} />
       </Panel>
     </div>
@@ -124,57 +129,126 @@ function BasketBar({ label, value, max, color, delay }: { label: string; value: 
   );
 }
 
-/** P = max(C_sustainable, P_clearing): one row per M2 scenario, the equilibrium marked. */
+/** Split a label into at most two lines near the middle word boundary. */
+function twoLines(label: string, max = 24): [string, string?] {
+  if (label.length <= max) return [label];
+  const words = label.split(" ");
+  let best: [string, string] = [label, ""];
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ");
+    const b = words.slice(i).join(" ");
+    const d = Math.max(a.length, b.length);
+    if (d < bestDiff) {
+      bestDiff = d;
+      best = [a, b];
+    }
+  }
+  return best;
+}
+
+/** P = max(C_sustainable, P_clearing): one row per M2 scenario, the equilibrium marked. USD, never converted. */
 function Dumbbell({ market }: { market: Market }) {
   const ref = useRef<HTMLDivElement>(null);
   const { width } = useSize(ref);
   const seen = useInView(ref);
   const p = useProgress(seen, 1600);
+  const [hov, setHov] = useState<{ i: number; k: "sustainable" | "clearing" | "equilibrium" } | null>(null);
   const rows = market.rows;
   const max = Math.max(...rows.flatMap((r) => [r.sustainable ?? 0, r.clearing ?? 0])) * 1.08;
-  const L = 128;
-  const x = scaleLinear().domain([0, max]).range([L, Math.max(L + 40, width - 14)]);
-  const rh = 24;
+  const L = 160;
+  const svgW = Math.max(L + 80, width - 32);
+  const x = scaleLinear().domain([0, max]).range([L, svgW - 10]).nice();
+  const ticks = x.ticks(4);
+  const rh = 30;
+  const top = 8;
+  const axisY = rows.length * rh + top + 2;
+  const usd = (v: number) => `$${v.toFixed(2)}`;
+  const tip = hov ? rows[hov.i] : null;
+  const tipV = tip && hov ? tip[hov.k] : null;
   return (
-    <div ref={ref} className="p-4">
+    <div ref={ref} className="relative p-4">
+      <div className="mb-2 inline-flex items-center rounded-sm border border-amber/40 bg-amber/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.1em] text-amber">USD · Rental basis · not converted</div>
       {width > 0 && (
-        <svg width={width - 32} height={rows.length * rh + 22} role="img" aria-label="Sustainable cost versus market-clearing price by scenario">
+        <svg width={svgW} height={axisY + 44} role="img" aria-label="Sustainable cost versus market-clearing price by scenario, USD per basket">
+          {ticks.map((t) => (
+            <g key={t}>
+              <line x1={x(t)} x2={x(t)} y1={top - 4} y2={axisY} stroke="#1c2a3f" strokeDasharray="2 4" />
+              <text x={x(t)} y={axisY + 12} textAnchor="middle" className="num fill-mute text-[10px]">
+                ${t.toFixed(t < 1 && t > 0 ? 1 : 0)}
+              </text>
+            </g>
+          ))}
+          <line x1={L} x2={svgW - 10} y1={axisY} y2={axisY} stroke="#26374f" />
           {rows.map((r, i) => {
             const k = ease.outExpo(Math.min(1, Math.max(0, (p - i * 0.06) / 0.5)));
-            const y = i * rh + 10;
-            const s = r.sustainable ?? 0;
-            const c = r.clearing ?? 0;
-            const eq = r.equilibrium ?? 0;
-            const scarce = c > s;
+            const y = i * rh + top + rh / 2 - 4;
+            const s = r.sustainable;
+            const c = r.clearing;
+            const eq = r.equilibrium;
+            const scarce = s !== null && c !== null && c > s;
+            const [l1, l2] = twoLines(r.scenario);
+            const dot = (v: number | null, kind: "sustainable" | "clearing" | "equilibrium", el: React.ReactNode) =>
+              v === null ? null : (
+                <g onPointerEnter={() => setHov({ i, k: kind })} onPointerLeave={() => setHov(null)} className="cursor-default">
+                  <circle cx={x(v * k)} cy={y} r={9} fill="transparent" />
+                  {el}
+                </g>
+              );
             return (
               <g key={r.scenario} style={{ opacity: k }}>
-                <text x={L - 8} y={y} dy="0.32em" textAnchor="end" className="fill-ink-2 text-[10px]">
-                  {r.scenario.length > 22 ? r.scenario.slice(0, 21) + "…" : r.scenario}
+                <text x={L - 10} y={y} textAnchor="end" className="fill-ink-2 text-[10px]">
+                  {l2 ? (
+                    <>
+                      <tspan x={L - 10} dy="-0.25em">
+                        {l1}
+                      </tspan>
+                      <tspan x={L - 10} dy="1.15em">
+                        {l2}
+                      </tspan>
+                    </>
+                  ) : (
+                    <tspan dy="0.32em">{l1}</tspan>
+                  )}
                 </text>
-                <line x1={x(Math.min(s, c))} x2={x(Math.min(s, c) + (Math.max(s, c) - Math.min(s, c)) * k)} y1={y} y2={y} stroke={scarce ? "#ffb547" : "#26374f"} strokeWidth={2} />
-                <circle cx={x(s * k)} cy={y} r={3.5} fill="#3ee6ff" />
-                <circle cx={x(c * k)} cy={y} r={3.5} fill="#060910" stroke="#ffb547" strokeWidth={1.5} />
-                <circle cx={x(eq * k)} cy={y} r={7} fill="none" stroke={scarce ? "#ffb547" : "#3ee6ff"} strokeOpacity={0.55} />
+                {s !== null && c !== null && (
+                  <line x1={x(Math.min(s, c))} x2={x(Math.min(s, c) + (Math.max(s, c) - Math.min(s, c)) * k)} y1={y} y2={y} stroke={scarce ? "#ffb547" : "#26374f"} strokeWidth={2} />
+                )}
+                {dot(eq, "equilibrium", <circle cx={x((eq ?? 0) * k)} cy={y} r={7} fill="none" stroke={scarce ? "#ffb547" : "#3ee6ff"} strokeOpacity={0.55} />)}
+                {dot(s, "sustainable", <circle cx={x((s ?? 0) * k)} cy={y} r={hov?.i === i && hov.k === "sustainable" ? 5 : 3.5} fill="#3ee6ff" />)}
+                {dot(c, "clearing", <circle cx={x((c ?? 0) * k)} cy={y} r={hov?.i === i && hov.k === "clearing" ? 5 : 3.5} fill="#060910" stroke="#ffb547" strokeWidth={1.5} />)}
               </g>
             );
           })}
-          <g transform={`translate(0,${rows.length * rh + 14})`}>
-            <circle cx={L} cy={0} r={3} fill="#3ee6ff" />
-            <text x={L + 7} y={0} dy="0.32em" className="fill-mute text-[9px]">
+          <g transform={`translate(${Math.max(4, svgW - 250)},${axisY + 32})`}>
+            <circle cx={4} cy={0} r={3} fill="#3ee6ff" />
+            <text x={11} y={0} dy="0.32em" className="fill-mute text-[9px]">
               sustainable cost
             </text>
-            <circle cx={L + 100} cy={0} r={3} fill="#060910" stroke="#ffb547" />
-            <text x={L + 107} y={0} dy="0.32em" className="fill-mute text-[9px]">
+            <circle cx={104} cy={0} r={3} fill="#060910" stroke="#ffb547" />
+            <text x={111} y={0} dy="0.32em" className="fill-mute text-[9px]">
               market-clearing
             </text>
-            <circle cx={L + 196} cy={0} r={5} fill="none" stroke="#e8edf4" strokeOpacity={0.5} />
-            <text x={L + 205} y={0} dy="0.32em" className="fill-mute text-[9px]">
+            <circle cx={200} cy={0} r={5} fill="none" stroke="#e8edf4" strokeOpacity={0.5} />
+            <text x={209} y={0} dy="0.32em" className="fill-mute text-[9px]">
               P = max
             </text>
           </g>
         </svg>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-mute">Where clearing exceeds cost (amber), scarcity, not cost, sets the price. M2 static comparative statics (data/processed/m2/scenarios.csv), ASSUMED severities.</p>
+      {tip && hov && tipV !== null && (
+        <div
+          className="pointer-events-none absolute z-10 rounded-sm border border-line-2 bg-void/92 px-3 py-2 shadow-xl backdrop-blur-md"
+          style={{ left: Math.min(16 + x(tipV) + 12, width - 190), top: 44 + hov.i * rh + top - 6 }}
+        >
+          <div className="text-[11.5px] text-ink">{tip.scenario}</div>
+          <div className="num mt-0.5 text-[11px] text-ink-2">
+            {hov.k === "sustainable" ? "Sustainable cost" : hov.k === "clearing" ? "Market-clearing" : "P = max"}: <span className="text-ink">{usd(tipV)}</span> / basket
+          </div>
+          <div className="num text-[10px] text-mute">USD, not converted · {tip.regime}</div>
+        </div>
+      )}
+      <p className="mt-2 text-[11px] leading-relaxed text-mute">Where clearing exceeds cost (amber), scarcity, not cost, sets the price. M2 static comparative statics (data/processed/m2/scenarios.csv), ASSUMED severities. Hover a dot for its value.</p>
     </div>
   );
 }

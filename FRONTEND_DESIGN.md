@@ -58,7 +58,31 @@ Decoration never stands in for data.
 | UNVERIFIED | Map locations pending dated sources. |
 
 Uncertainty envelopes are labelled "scenario range — not a probability band". Feasibility is reported as first
-reached, last infeasible month and spells, never as "feasible from".
+reached, last infeasible month and spells, never as "feasible from". Wording: "first reached Jan 2026 · no later
+infeasible spell", or "first reached X · infeasible again A–B". Missing values render as "—" (or "n/a" inside a
+chart) and never as a zero-length bar.
+
+Capacity-short months (capacity per subscriber below the planned load, so no fee is cost-feasible) are drawn on
+the chart itself as a red hatched band labelled "capacity short: no fee is cost-feasible" (`TimeChart` `spans`).
+When a scenario does not move the fee, the headline reads "Fee unchanged · capacity binds A–B", never "±€0.00".
+
+## 3a. Control vocabulary
+
+One word per concept, everywhere:
+
+| Concept | Options, in this order | Notes |
+|---|---|---|
+| Cost basis | **Owned \| Rental** | Never "GPU rental", "Owned GPUs" or Rental first. Owned is emerald, Rental cyan. |
+| M3 scenario | **Abundance \| Balanced \| Scarcity** | Short ids; the full label appears in the explainer line. |
+| M3 usage basket | **Mainstream (N baskets) \| Premium (N baskets)** | N comes from `requested_baskets` in the data. |
+| Efficiency | **0%/yr \| 30%/yr** | |
+
+Every radiogroup (`Segmented`) has a unique `aria-label` on its page, prefixed by its owner: "Lab cost basis",
+"M3 cost basis", "Sensitivity cost basis", "Map cost basis", "Economics cost basis", "Trajectories cost basis",
+"Commodity cost basis". The M3 basis adopts the lab basis on mount and whenever a lab preset is chosen.
+Sensitivity parameter ids map to plain labels ("Efficiency progress / yr", "Commercial margin",
+"Overhead €/month", "FX (ASSUMED)", "Subscribers", "Cost of capital (Owned)", "Workload rebound").
+USD panels inside EUR sections carry a "USD · … · not converted" chip.
 
 ## 4. Motion system (`web/src/lib/motion.ts`)
 
@@ -70,7 +94,7 @@ reached, last infeasible month and spells, never as "feasible from".
 | `useProgress` | A 0→1 clock for chart draw-on, replayable. |
 | `useRafLoop` | rAF loop that runs only while its element is visible and the tab is visible. |
 | `usePointerGlow`, `useSize` | Micro-interaction light; responsive canvas sizing. |
-| motion (`layoutId`) | Nav section indicator and segmented-control thumbs. |
+| motion (`layoutId`) | Nav section indicator and segmented-control thumbs. The app is wrapped in `<MotionConfig reducedMotion="user">` (`components/MotionProvider.tsx`), so these jump instantly under reduced motion. |
 
 **Reduced motion**
 - Counters show final values immediately.
@@ -103,7 +127,10 @@ reached, last infeasible month and spells, never as "feasible from".
   spread" (analogue spread vs scenario spread); non-monotone threshold table; event shocks with mechanism chain
   and per-year paired-difference bars.
 - **CausalSection**: SVG network of 13 nodes and 19 edges.
-  - Edge kinds: identity (solid), model (dashed) and hypothetical (dotted violet).
+  - Edge kinds: identity (solid cyan), model (solid blue) and hypothetical (dotted violet, round caps; fades in
+    rather than drawing on, because `pathLength` would overwrite the dash).
+  - Forward edges that would cross another node box are routed along that box's top or bottom edge; opaque
+    underlays sit between edges and nodes, so no edge shows through a dimmed node.
   - Selecting a node lights its upstream and downstream paths, with CSS `offset-path` pulses.
   - Keyboard accessible.
 
@@ -111,8 +138,8 @@ reached, last infeasible month and spells, never as "feasible from".
 
 | Route | Content |
 |---|---|
-| `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–07 (table below). |
-| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); basis, efficiency and regime controls; load, margin and overhead sliders; metrics; trajectory; 24-path engine field; M3 explorer (synced to the preset; empty state if `m3_paths.json` is absent); tornado; "three prices" explainer. |
+| `/` | Hero (map + headline + 5-step transmission strip + data-driven stats), followed by sections 01–07 (table below). Below 640 px the hero stacks headline → map (300 px, own block) → CTAs → stats. |
+| `/lab/` | Presets (Abundance / Balanced / Scarcity / Custom); three-column grid with basis, efficiency and regime controls, load / margin / overhead sliders, metrics, trajectory, 24-path engine field, event list and plan viability; then the M3 explorer as a full-width block with its own heading (chart ≈ 70%, stats ≈ 30%; synced to the preset; empty state if `m3_paths.json` is absent); tornado titled from its own state; "three prices" explainer. |
 | `/research/` | Provenance legend, methodology, sources table, event registry, validation (INCONCLUSIVE), limitations, open questions, reproducibility. |
 
 | # | Homepage section | Content |
@@ -122,8 +149,8 @@ reached, last infeasible month and spells, never as "feasible from".
 | 03 | Economics | Cost per basket, waterfall, P = max(C_sust, P_clear) |
 | 04 | Trajectories | Engine trajectories |
 | 05 | Causal | Causal explorer |
-| 06 | Commodity | Tiers €5–€100, sustainability curve, feasibility matrix, life × rate heatmap |
-| 07 | Method | Link to methodology |
+| 06 | Commodity | Tiers €5–€100 (three arcs: share of named scenarios reached by Dec 2026 / 2030 / 2036), sustainability curve with cost-ceiling headroom table, feasibility matrix, life × rate heatmap |
+| 07 | Method | Link to methodology (`#method`, in the nav) |
 
 Lab sliders are limited to parameters that enter the feasibility identity linearly (load, margin, overhead).
 Hardware, energy, life and demand need the engine; a disclosure in the lab explains why.
@@ -147,6 +174,7 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
   - Charts are SVG with memoised scales.
 - **Responsive:** fluid `clamp()` type and map height. `.grid > * { min-width: 0 }` prevents mobile overflow.
   Verified at 390 px with no horizontal scroll.
+- **Favicon:** `src/app/icon.svg` (the logo mark); Next emits the `<link rel="icon">`.
 - **Accessibility:** skip link; landmark nav with `aria-current`-style indicator; `aria-label` with the final value
   on animated numbers; keyboard-operable segmented controls, switches and causal nodes; visible focus rings; text
   contrast on `void` ≥ 4.5:1 for `ink-2` and above.

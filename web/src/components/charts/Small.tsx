@@ -67,6 +67,11 @@ export function Tornado({ rows, unit, replay, domain }: { rows: TornadoRow[]; un
                   </text>
                   {bar(r.low, "#34e0a1", r.lowLabel)}
                   {bar(r.high, "#ffb547", r.highLabel)}
+                  {r.low === null && r.high === null && r.note && (
+                    <text x={x(0) + 6} y={y + rh / 2} dy="0.32em" className="num fill-mute text-[10px]">
+                      {r.note}
+                    </text>
+                  )}
                 </g>
               );
             })}

@@ -7,13 +7,14 @@ import { AnimatedNumber, Badge, Loading, Panel, SectionHeader, Segmented } from 
 import { FEE_COLOR } from "@/components/trajectory";
 import type { Life, Scenarios } from "@/lib/contract";
 import { ready, useDataset } from "@/lib/data";
-import { type Assumptions, defaults, EFF_30, EFF_ZERO, findSeries, reach, sustainable } from "@/lib/econ";
+import { type Assumptions, defaults, EFF_30, EFF_ZERO, findSeries, reach, type Reach, sustainable } from "@/lib/econ";
 import { monthLabel } from "@/lib/format";
 
 const monthFromIndex = (i: number) => monthLabel(`${2026 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
 import { ease, useInView, useProgress, useSize } from "@/lib/motion";
 
 const TIERS = [100, 20, 10, 5];
+const RING_YEARS = [2026, 2030, 2036];
 
 export function CommoditySection() {
   const scen = ready(useDataset("scenarios"));
@@ -47,23 +48,37 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
   const a = defaults(scen);
   const names = useMemo(() => [...new Set(scen.series.map((s) => s.scenario))], [scen]);
 
+  // Share of named scenarios that have reached each tier by Dec 2026, Dec 2030 and Dec 2036 (first reached ≤ that month).
+  const checkpoints = RING_YEARS.map((y) => scen.months.indexOf(`${y}-12`));
   const tierStats = TIERS.map((f) => {
     let n = 0;
-    let firstNoEvents: number | null = null;
+    let total = 0;
+    const by = RING_YEARS.map(() => 0);
+    let noEvents: Reach | null = null;
     for (const nm of names) {
       const s = findSeries(scen, basis, eff, nm);
       if (!s) continue;
+      total++;
       const r = reach(s, f, a);
       if (r.first !== null) n++;
-      if (nm === "No events") firstNoEvents = r.first;
+      checkpoints.forEach((ci, k) => {
+        if (r.first !== null && ci >= 0 && r.first <= ci) by[k]++;
+      });
+      if (nm === "No events") noEvents = r;
     }
-    return { f, n, first: firstNoEvents };
+    return { f, n, total, by, noEvents: noEvents as Reach | null };
   });
+  const reachText = (r: Reach | null) => {
+    if (!r || r.first === null) return "not reached by Dec 2036";
+    const first = `first reached ${monthLabel(scen.months[r.first])}`;
+    if (!r.spells.length) return `${first} · no later infeasible spell`;
+    return `${first} · infeasible again ${r.spells.map(([i0, i1]) => `${monthLabel(scen.months[i0])}–${monthLabel(scen.months[i1])}`).join(", ")}`;
+  };
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented label="Cost basis" value={basis} onChange={setBasis} options={[{ value: "Rental", label: "GPU rental" }, { value: "Owned", label: "Owned GPUs" }]} />
+        <Segmented label="Commodity cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
         <Segmented label="Baseline efficiency" value={eff} onChange={setEff} options={[{ value: EFF_ZERO, label: "0%/yr progress" }, { value: EFF_30, label: "30%/yr progress" }]} />
       </div>
 
@@ -74,20 +89,33 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
               <div className="font-display text-5xl leading-none" style={{ color: FEE_COLOR[t.f] }}>
                 €{t.f}
               </div>
-              <TierRing n={t.n} total={names.length} color={FEE_COLOR[t.f]} delay={i * 120} />
+              <TierRings by={t.by} total={t.total} color={FEE_COLOR[t.f]} delay={i * 120} />
             </div>
             <div className="mt-4 text-[12px] text-ink-2">
               <span className="num text-ink">
-                <AnimatedNumber value={t.n} delay={i * 120} />/{names.length}
+                <AnimatedNumber value={t.n} delay={i * 120} />/{t.total}
               </span>{" "}
               named scenarios make this net monthly fee cost-sustainable at some month by Dec 2036.
             </div>
-            <div className="num mt-2 text-[11px] text-mute">No events: {t.first === null ? "never" : t.first === 0 ? "from Jan 2026" : `first ${monthLabel(scen.months[t.first])}`}</div>
+            <div className="mt-2 grid grid-cols-3 gap-1 border-t border-line/70 pt-2">
+              {RING_YEARS.map((y, k) => (
+                <div key={y} className="num text-[10.5px]">
+                  <div className="text-mute">by Dec {y}</div>
+                  <div className="text-ink-2" style={{ opacity: 0.55 + 0.15 * k }}>
+                    {t.by[k]}/{t.total}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="num mt-2 text-[11px] text-mute">No events: {reachText(t.noEvents)}</div>
           </Panel>
         ))}
       </div>
+      <p className="-mt-2 text-[10.5px] text-mute">
+        Rings: share of the {names.length} named engine scenarios that have reached the tier by Dec 2026 (inner), Dec 2030 (middle) and Dec 2036 (outer), on the selected basis and efficiency case. Reached once does not mean feasible in every later month.
+      </p>
 
-      <div className="grid items-start gap-4 lg:grid-cols-12">
+      <div className="grid items-stretch gap-4 lg:grid-cols-12">
         <Panel ticks title="Sustainability curve" className="lg:col-span-5" meta={<Badge kind="ASSUMED" />}>
           <Curve scen={scen} a={a} basis={basis} eff={eff} />
         </Panel>
@@ -117,16 +145,35 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
   );
 }
 
-function TierRing({ n, total, color, delay }: { n: number; total: number; color: string; delay: number }) {
+/** Three concentric arcs: outer = share reached by Dec 2036, middle = by Dec 2030, inner = by Dec 2026. */
+function TierRings({ by, total, color, delay }: { by: number[]; total: number; color: string; delay: number }) {
   const ref = useRef<SVGSVGElement>(null);
   const seen = useInView(ref as unknown as React.RefObject<Element>);
-  const p = ease.outExpo(useProgress(seen, 1400, `${n}`, delay));
-  const r = 18;
-  const c = 2 * Math.PI * r;
+  const p = ease.outExpo(useProgress(seen, 1400, by.join(","), delay));
+  const radii = [10, 16, 22]; // inner → outer, aligned with RING_YEARS
   return (
-    <svg ref={ref} width="46" height="46" viewBox="0 0 46 46" aria-hidden>
-      <circle cx="23" cy="23" r={r} fill="none" stroke="#1c2a3f" strokeWidth="4" />
-      <circle cx="23" cy="23" r={r} fill="none" stroke={color} strokeWidth="4" strokeDasharray={`${c * (n / total) * p} ${c}`} transform="rotate(-90 23 23)" style={{ filter: `drop-shadow(0 0 4px ${color})` }} />
+    <svg ref={ref} width="54" height="54" viewBox="0 0 54 54" role="img" aria-label={RING_YEARS.map((y, k) => `${by[k]} of ${total} by Dec ${y}`).join(", ")}>
+      {radii.map((r, k) => {
+        const c = 2 * Math.PI * r;
+        const share = total ? by[k] / total : 0;
+        return (
+          <g key={r}>
+            <circle cx="27" cy="27" r={r} fill="none" stroke="#1c2a3f" strokeWidth="3.5" />
+            <circle
+              cx="27"
+              cy="27"
+              r={r}
+              fill="none"
+              stroke={color}
+              strokeOpacity={0.45 + 0.27 * k}
+              strokeWidth="3.5"
+              strokeDasharray={`${c * share * p} ${c}`}
+              transform="rotate(-90 27 27)"
+              style={{ filter: k === 2 ? `drop-shadow(0 0 4px ${color})` : undefined }}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -140,7 +187,7 @@ function Curve({ scen, a, basis, eff }: { scen: Scenarios; a: Assumptions; basis
   const s = findSeries(scen, basis, eff, "No events")!;
   const c0 = s.eur_per_basket[0] ?? 0;
   const c1 = s.eur_per_basket[s.eur_per_basket.length - 1] ?? 0;
-  const H = 280;
+  const H = 240;
   const M = { l: 40, r: 16, t: 14, b: 34 };
   const iw = Math.max(50, width - M.l - M.r);
   const xmax = 4;
@@ -200,6 +247,36 @@ function Curve({ scen, a, basis, eff }: { scen: Scenarios; a: Assumptions; basis
       <p className="mt-1 text-[11px] leading-relaxed text-mute">
         Each tier allows at most (fee × (1 − margin) − overhead) / load per basket. Markers: No-events unit cost on the selected basis at the start and end of the horizon.
       </p>
+      <table className="mt-3 w-full text-[11.5px]">
+        <caption className="eyebrow mb-1.5 text-left text-[9px]!">Cost ceiling per basket vs No-events unit cost · {basis}</caption>
+        <thead>
+          <tr className="text-left font-mono text-[9.5px] uppercase tracking-[0.1em] text-mute">
+            <th className="py-1 pr-2 font-normal">Tier</th>
+            <th className="py-1 pr-2 text-right font-normal">Ceiling</th>
+            <th className="py-1 pr-2 text-right font-normal">Headroom Jan 2026</th>
+            <th className="py-1 text-right font-normal">Headroom Dec 2036</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[5, 10, 20, 100].map((f) => {
+            const ceil = (f * (1 - a.margin) - a.overhead) / a.load;
+            const h0 = s.eur_per_basket[0] === null ? null : ceil - (s.eur_per_basket[0] as number);
+            const h1 = s.eur_per_basket[s.eur_per_basket.length - 1] === null ? null : ceil - (s.eur_per_basket[s.eur_per_basket.length - 1] as number);
+            const cell = (h: number | null) => (h === null ? "—" : `${h >= 0 ? "+" : "−"}€${Math.abs(h).toFixed(2)}`);
+            return (
+              <tr key={f} className="num border-t border-line/70">
+                <td className="py-1 pr-2" style={{ color: FEE_COLOR[f] }}>
+                  €{f}
+                </td>
+                <td className="py-1 pr-2 text-right text-ink-2">€{ceil.toFixed(2)}</td>
+                <td className={`py-1 pr-2 text-right ${h0 !== null && h0 < 0 ? "text-amber" : "text-ink-2"}`}>{cell(h0)}</td>
+                <td className={`py-1 text-right ${h1 !== null && h1 < 0 ? "text-amber" : "text-ink-2"}`}>{cell(h1)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="mt-1.5 text-[10.5px] text-mute">Headroom = ceiling − unit cost; amber means the tier is not cost-sustainable at that month. Capacity is checked separately in the matrix.</p>
     </div>
   );
 }

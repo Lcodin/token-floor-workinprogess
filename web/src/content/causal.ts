@@ -69,5 +69,5 @@ export const CEDGES: CEdge[] = [
 export const EDGE_STYLE: Record<EdgeKind, { color: string; dash?: string; label: string; desc: string }> = {
   identity: { color: "#3ee6ff", label: "Identity", desc: "True by construction in the engine" },
   model: { color: "#8fb0ff", label: "Engine channel", desc: "Direction modelled; size is an ASSUMED severity" },
-  hypothetical: { color: "#6f7f95", dash: "4 4", label: "Hypothetical", desc: "Discussed, not modelled; no size implied" },
+  hypothetical: { color: "#9c8cff", dash: "0.5 4", label: "Hypothetical", desc: "Discussed, not modelled; no size implied" },
 };

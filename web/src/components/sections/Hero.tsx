@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { WorldMap } from "@/components/map/WorldMap";
 import { LAYERS, type LayerId } from "@/content/geo";
 import { ready, useDataset } from "@/lib/data";
@@ -17,7 +17,21 @@ const CHAIN = [
   { k: "Subscription price", c: "P_sust ≤ fee ?" },
 ];
 
+/** True below the `sm` breakpoint (640 px). False during static render; resolves on mount. */
+function useIsMobile() {
+  const [m, setM] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setM(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return m;
+}
+
 export function Hero() {
+  const mobile = useIsMobile();
   const scen = ready(useDataset("scenarios"));
   const hist = ready(useDataset("history"));
   const [layers] = useState<Set<LayerId>>(new Set(["fabs", "supply", "datacentres", "compute", "energy", "policy", "dependencies"]));
@@ -51,10 +65,12 @@ export function Hero() {
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_60%_40%,black,transparent_75%)]" />
       <div className="pointer-events-none absolute -top-40 right-[10%] h-[620px] w-[820px] rounded-full bg-blue/20 blur-[140px]" />
 
-      {/* map */}
-      <motion.div style={{ y: mapY, opacity: mapO }} className="absolute inset-x-0 top-14 bottom-[150px] md:left-[18%] lg:bottom-[118px]">
-        <WorldMap layers={layers} scenario={null} showControls={false} />
-      </motion.div>
+      {/* map: background layer from 640 px up; on phones it is an in-flow block below the headline */}
+      {!mobile && (
+        <motion.div style={{ y: mapY, opacity: mapO }} className="absolute inset-x-0 top-14 bottom-[150px] md:left-[18%] lg:bottom-[118px]">
+          <WorldMap layers={layers} scenario={null} showControls={false} />
+        </motion.div>
+      )}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#060910_0%,rgba(6,9,16,.92)_22%,rgba(6,9,16,.25)_52%,transparent_70%)] max-md:bg-[linear-gradient(180deg,rgba(6,9,16,.95)_0%,rgba(6,9,16,.4)_45%,rgba(6,9,16,.9)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-void to-transparent" />
 
@@ -84,10 +100,17 @@ export function Hero() {
             ))}
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 1 }} className="mt-6 max-w-[30rem] text-[16px] leading-relaxed text-ink-2">
-            Exploring how geopolitics, infrastructure and technology will shape the cost of AI over the next decade, and when a
-            capable assistant could cost what a music subscription does.
+            <span className="sm:hidden">How geopolitics, chips and power shape what AI will cost, 2026–2036.</span>
+            <span className="hidden sm:inline">
+              Exploring how geopolitics, infrastructure and technology will shape the cost of AI over the next decade, and when a capable assistant could cost what a music subscription does.
+            </span>
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="pointer-events-auto mt-8 flex flex-wrap items-center gap-3">
+          {mobile && (
+            <div className="relative -mx-5 mt-5 h-[300px] border-y border-line/60" aria-label="World map of the compute supply network (illustrative)">
+              <WorldMap layers={layers} scenario={null} showControls={false} />
+            </div>
+          )}
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="pointer-events-auto mt-5 flex flex-wrap items-center gap-3 sm:mt-8">
             <a href="#map" className="group flex items-center gap-2 rounded-sm bg-cyan px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-void shadow-[0_0_30px_rgb(62_230_255/0.35)] transition-shadow hover:shadow-[0_0_44px_rgb(62_230_255/0.6)]">
               Run a transmission scenario <ArrowDown size={13} className="transition-transform group-hover:translate-y-0.5" />
             </a>
@@ -105,8 +128,8 @@ export function Hero() {
           {/* metrics */}
           <div className="panel ticks grid grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-6 px-5 py-5 lg:grid-cols-4 lg:px-6">
             <Stat label="Flagship consumer tier" value={20} format={(v) => `$${v.toFixed(0)}`} unit="/ month" kind="OBSERVED" note={m ? `${m.flagshipN} dated USD 19.99–20 quotes since ${m.firstYear}; ${m.changes} list-price changes observed.` : undefined} delay={0} />
-            <Stat label="Sustainable fee · GPU rental" value={m?.rentalFee ?? null} format={(v) => `€${v.toFixed(2)}`} unit="/ month" kind="CONDITIONAL" tone="cyan" note="Jan 2026, on-demand list rental, 2 baskets/month, €2 overhead, 20% margin." delay={150} />
-            <Stat label="Sustainable fee · owned GPUs" value={m?.ownedFee ?? null} format={(v) => `€${v.toFixed(2)}`} unit="/ month" kind="CONDITIONAL" tone="emerald" note="Same workload on owned hardware: 4-year accounting life, 0% cost of capital (both ASSUMED)." delay={300} />
+            <Stat label="Sustainable fee · Owned" value={m?.ownedFee ?? null} format={(v) => `€${v.toFixed(2)}`} unit="/ month" kind="CONDITIONAL" tone="emerald" note="Jan 2026, owned hardware: 4-year accounting life, 0% cost of capital (both ASSUMED), 2 baskets/month, €2 overhead, 20% margin." delay={150} />
+            <Stat label="Sustainable fee · Rental" value={m?.rentalFee ?? null} format={(v) => `€${v.toFixed(2)}`} unit="/ month" kind="CONDITIONAL" tone="cyan" note="Same workload at the on-demand list rental price." delay={300} />
             <Stat label="Deterministic paths" value={m?.paths ?? null} format={(v) => v.toFixed(0)} unit={m ? `× ${m.months} months` : ""} kind="ASSUMED" note="12 named event scenarios × 2 efficiency cases × 2 cost bases. No probabilities attached." delay={450} />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-mute">

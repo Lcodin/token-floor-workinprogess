@@ -9,7 +9,7 @@ import { envelopeFor, PathField, ReachTable, SCENARIO_GROUPS, TrajectoryChart } 
 import type { M3Paths, Scenarios, Sensitivity } from "@/lib/contract";
 import { ready, useDataset } from "@/lib/data";
 import { type Assumptions, defaults, EFF_30, EFF_ZERO, findSeries, inferenceCost, reach, sustainable } from "@/lib/econ";
-import { monthsBetween } from "@/lib/format";
+import { monthLabel, monthsBetween } from "@/lib/format";
 
 type Basis = "Owned" | "Rental";
 interface LabState {
@@ -39,6 +39,7 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
   const [preset, setPreset] = useState<string>("balanced");
   const [a, setA] = useState<Assumptions>(def);
   const [replay, setReplay] = useState(0);
+  const [presetNonce, setPresetNonce] = useState(0);
   const set = (p: Partial<LabState>) => {
     setSt((s) => ({ ...s, ...p }));
     setPreset("custom");
@@ -90,6 +91,7 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
               setA(def);
               setPreset(p.id);
               setReplay((r) => r + 1);
+              setPresetNonce((k) => k + 1);
             }}
             aria-pressed={preset === p.id}
             className={`group relative overflow-hidden rounded-[4px] border px-4 py-3 text-left transition-all ${preset === p.id ? "border-cyan/60 bg-cyan/[0.06] shadow-[0_0_30px_-10px_rgb(62_230_255/0.6)]" : "border-line bg-panel/50 hover:border-line-2"}`}
@@ -110,7 +112,7 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
           <div className="space-y-5 p-4">
             <div className="space-y-2">
               <div className="eyebrow text-[9px]!">Cost basis</div>
-              <Segmented label="Cost basis" value={st.basis} onChange={(v) => set({ basis: v })} options={[{ value: "Rental", label: "GPU rental" }, { value: "Owned", label: "Owned" }]} />
+              <Segmented label="Lab cost basis" value={st.basis} onChange={(v) => set({ basis: v })} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
             </div>
             <div className="space-y-2">
               <div className="eyebrow text-[9px]!">Technological efficiency</div>
@@ -161,17 +163,6 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
           </Panel>
 
           <FieldPanel scen={scen} basis={st.basis} eff={st.eff} selected={st.scenario} a={a} replay={replay} />
-          {m3 ? (
-            <M3Explorer m3={m3} scenarioId={preset === "custom" ? undefined : preset} />
-          ) : (
-            <Panel title="Constrained Monte Carlo · M3">
-              <div className="p-4">
-                <EmptyState title="M3 outputs not exported">
-                  m3_paths.json is absent. Run python web/scripts/export_frontend_data.py --m3 PATH/TO/exports/v1 to add the conditional Monte Carlo panel.
-                </EmptyState>
-              </div>
-            </Panel>
-          )}
         </div>
 
         {/* right */}
@@ -204,10 +195,34 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
         </div>
       </div>
 
+      {/* M3: full-width block */}
+      <section aria-labelledby="m3-heading" className="mt-14">
+        <div className="mb-5">
+          <div className="eyebrow mb-3 flex items-center gap-3">
+            <span className="text-cyan">M3</span> · Range across history
+          </div>
+          <h2 id="m3-heading" className="font-display text-[clamp(1.8rem,3.4vw,2.9rem)] leading-[1]">
+            Constrained Monte Carlo · <em className="text-cyan">14 historical analogues</em>, enumerated exactly
+          </h2>
+          <p className="mt-3 max-w-3xl text-[13.5px] leading-relaxed text-ink-2">
+            Each observed electricity history is replayed once through the selected scenario. The spread shows what history alone moves; the scenario is a named assumption. Ranges, never probabilities.
+          </p>
+        </div>
+        {m3 ? (
+          <M3Explorer m3={m3} scenarioId={preset === "custom" ? undefined : preset} basis={st.basis} syncKey={presetNonce} />
+        ) : (
+          <Panel title="Constrained Monte Carlo · M3">
+            <div className="p-4">
+              <EmptyState title="M3 outputs not exported">
+                m3_paths.json is absent. Run python web/scripts/export_frontend_data.py --m3 PATH/TO/exports/v1 to add the conditional Monte Carlo panel.
+              </EmptyState>
+            </div>
+          </Panel>
+        )}
+      </section>
+
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Panel ticks title="Parameter sensitivity · €5 on GPU rental · No events" meta={<Badge kind="CONDITIONAL" />}>
-          <TornadoPanel sens={sens} />
-        </Panel>
+        <TornadoPanel sens={sens} />
         <Panel ticks title="Three prices, kept apart">
           <div className="space-y-4 p-5 text-[13px] leading-relaxed text-ink-2">
             <Def c="#34e0a1" k="Inference cost" v="Load × engine cost per basket. What serving the subscriber's work costs the provider in compute." />
@@ -291,39 +306,78 @@ function FieldPanel({ scen, basis, eff, selected, a, replay }: { scen: Scenarios
 }
 
 /* ------------------------------------------------------------------ tornado from M2.2 sensitivity.csv */
+const PARAM_LABEL: Record<string, string> = {
+  "baseline efficiency g": "Efficiency progress / yr",
+  margin: "Commercial margin",
+  "overhead EUR": "Overhead €/month",
+  "EUR per USD": "FX (ASSUMED)",
+  subscribers: "Subscribers",
+  "capital_rate (Owned only)": "Cost of capital (Owned)",
+  workload_rebound: "Workload rebound",
+};
+const PARAM_VALUE: Record<string, (v: number) => string> = {
+  "baseline efficiency g": (v) => `${Math.round(v * 100)}%`,
+  margin: (v) => `${Math.round(v * 100)}%`,
+  "overhead EUR": (v) => `€${v.toFixed(2)}`,
+  "EUR per USD": (v) => `${v.toFixed(2)} €/$`,
+  subscribers: (v) => (v >= 1e6 ? `${v / 1e6}M` : `${v / 1e3}k`),
+  "capital_rate (Owned only)": (v) => `${Math.round(v * 100)}%`,
+};
+
 function TornadoPanel({ sens }: { sens: Sensitivity }) {
-  const [basis, setBasis] = useState<"Rental" | "Owned">("Rental");
+  const [basis, setBasis] = useState<Basis>("Rental");
   const [fee, setFee] = useState(5);
   const rows = sens.rows.filter((r) => r.basis === basis && r.fee_eur === fee);
   const ref = rows.find((r) => r.parameter === "reference");
   const horizonEnd = "2037-01";
-  const delta = (fr: string | null) => {
-    if (!ref?.first_reached) return null;
-    const m = fr && !fr.startsWith("not") ? fr : horizonEnd;
+  // Missing data stays missing: a null first-reached yields no bar. "not reached" is drawn to the end of the horizon.
+  const delta = (fr: string | null): number | null => {
+    if (!ref?.first_reached || fr === null) return null;
+    const m = fr.startsWith("not") ? horizonEnd : fr;
     return monthsBetween(ref.first_reached, m);
   };
   const params = [...new Set(rows.filter((r) => r.parameter !== "reference").map((r) => r.parameter))];
   const tRows: TornadoRow[] = params.map((p) => {
-    const rs = rows.filter((r) => r.parameter === p).map((r) => ({ r, d: delta(r.first_reached) ?? 0 }));
+    const label = PARAM_LABEL[p] ?? p;
+    const rs = rows
+      .filter((r) => r.parameter === p)
+      .flatMap((r) => {
+        const d = delta(r.first_reached);
+        return d === null ? [] : [{ r, d }];
+      });
+    if (!rs.length) return { label, low: null, high: null, lowLabel: "", highLabel: "", note: "—" };
     const lo = rs.reduce((m, x) => (x.d < m.d ? x : m), rs[0]);
     const hi = rs.reduce((m, x) => (x.d > m.d ? x : m), rs[0]);
-    const lab = (x: typeof lo) => `${x.r.value} → ${x.r.first_reached?.startsWith("not") ? "never" : x.r.first_reached}`;
-    return { label: p, low: lo.d < 0 ? lo.d : 0, high: hi.d > 0 ? hi.d : 0, lowLabel: lo.d < 0 ? lab(lo) : "", highLabel: hi.d > 0 ? lab(hi) : "" };
+    const val = (x: typeof lo) => (x.r.value === null ? "—" : (PARAM_VALUE[p] ?? String)(x.r.value));
+    const lab = (x: typeof lo) => `${val(x)} → ${x.r.first_reached?.startsWith("not") ? "never" : monthLabel(x.r.first_reached)}`;
+    return { label, low: lo.d < 0 ? lo.d : 0, high: hi.d > 0 ? hi.d : 0, lowLabel: lo.d < 0 ? lab(lo) : "", highLabel: hi.d > 0 ? lab(hi) : "" };
   });
   const allZero = tRows.every((r) => !r.low && !r.high);
+  const refFirst = ref?.first_reached ? (ref.first_reached.startsWith("not") ? "not by Dec 2036" : monthLabel(ref.first_reached)) : "—";
+  const spellRows = rows.filter((r) => r.feasible_every_month_from && r.first_reached && !r.first_reached.startsWith("not") && r.feasible_every_month_from !== r.first_reached);
   return (
-    <div className="p-4">
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Segmented size="sm" label="Basis" value={basis} onChange={setBasis} options={[{ value: "Rental", label: "Rental" }, { value: "Owned", label: "Owned" }]} />
-        <Segmented size="sm" label="Tier" value={String(fee)} onChange={(v) => setFee(Number(v))} options={[{ value: "5", label: "€5" }, { value: "10", label: "€10" }]} />
-        <span className="num text-[11px] text-mute">reference first reached: {ref?.first_reached ?? "—"}</span>
+    <Panel ticks title={`Parameter sensitivity · €${fee} · ${basis} · No events`} meta={<Badge kind="CONDITIONAL" />}>
+      <div className="p-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Segmented size="sm" label="Sensitivity cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
+          <Segmented size="sm" label="Sensitivity tier" value={String(fee)} onChange={(v) => setFee(Number(v))} options={[{ value: "5", label: "€5" }, { value: "10", label: "€10" }]} />
+          <span className="num text-[11px] text-mute">reference first reached: {refFirst}</span>
+        </div>
+        {allZero ? (
+          <EmptyState title="No movement">
+            Every one-at-a-time variation leaves this tier first reached {refFirst}
+            {spellRows.length
+              ? ` · infeasible again in ${spellRows.length} variation${spellRows.length > 1 ? "s" : ""} before it holds every month`
+              : " · no later infeasible spell"}
+            .
+          </EmptyState>
+        ) : (
+          <Tornado rows={tRows} unit="months" replay={`${basis}${fee}`} />
+        )}
+        <p className="mt-2 text-[11px] leading-relaxed text-mute">
+          Months earlier (green) or later (amber) than the reference when one ASSUMED input changes. &quot;never&quot; is drawn to the end of the horizon; &quot;—&quot; means no data.
+        </p>
       </div>
-      {allZero ? (
-        <EmptyState title="No movement">Every one-at-a-time variation leaves this tier feasible from the reference month.</EmptyState>
-      ) : (
-        <Tornado rows={tRows} unit="months" replay={`${basis}${fee}`} />
-      )}
-      <p className="mt-2 text-[11px] leading-relaxed text-mute">Months earlier (green) or later (amber) than the reference when one ASSUMED input changes. &quot;never&quot; is drawn to the end of the horizon.</p>
-    </div>
+    </Panel>
   );
 }

@@ -45,7 +45,7 @@ function Body({ scen }: { scen: Scenarios }) {
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
       <Panel ticks title="Price trajectory · EUR per subscriber-month" meta={<span className="num text-[10px] text-mute">{scen.months[0]} → {scen.months[scen.months.length - 1]}</span>}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
-          <Segmented size="sm" label="Cost basis" value={basis} onChange={setBasis} options={[{ value: "Rental", label: "Rental" }, { value: "Owned", label: "Owned" }]} />
+          <Segmented size="sm" label="Trajectories cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
           <Segmented size="sm" label="Baseline efficiency" value={eff} onChange={setEff} options={[{ value: EFF_ZERO, label: "0%/yr" }, { value: EFF_30, label: "30%/yr" }]} />
           <select
             aria-label="Commercial regime"
