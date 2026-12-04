@@ -108,3 +108,12 @@ through June 2029. A 75% peak cut also supports EUR 5 from January 2028 through 
 See [the full comparison](reports/M2_2_event_simulator.md#extension--gpu-rental-decline-and-recovery)
 for the efficiency and workload interactions, and decision #18 for the channel definition.
 The next milestone is M2.3 validation and sensitivity, subject to separate authorization.
+
+## M2.3 completed · 4 Dec 2026
+
+The [M2.3 report](reports/M2_3_validation.md) documents the 80-path life/rate sweep, the prior-only
+price replay and the structural eligibility audit. QuantReviewer separately reconciled the initial
+costs and capacities, all 240 fee-threshold summaries, the 19 USD targets and ten trend forecasts.
+At EUR 5 the tightest Owned case allows EUR 2.2189 overhead per subscriber-month. Predictive
+validation remains INCONCLUSIVE. M3 requires authorization and a defensible source for any
+sampling distribution. Reproduction commands and the two output files are linked in the report.

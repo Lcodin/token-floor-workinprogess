@@ -70,7 +70,10 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
   The January 2026 rental break-even diagnostic is recorded in HANDOFF.md. The authorized M2.2
   extension adds temporary 10% and 75% rental discounts under decision #18. Feasible intervals
   with fixed and growing workloads are in the M2.2 report.
-- **Next:** M2.3 validation/sensitivity → M3 constrained Monte Carlo → M4 public platform. Each milestone needs
+- **M2.3 completed:** [life sensitivity and historical validation](reports/M2_3_validation.md).
+  Owned monthly fees required at the initial date span EUR 3.70–4.73. The frozen panel has 19 repeated
+  USD prices, zero repeat EUR targets and zero eligible M2.2 cost or fee targets. Predictive verdict INCONCLUSIVE.
+- **Next:** M3 constrained Monte Carlo → M4 public platform. Each milestone needs
   explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
 

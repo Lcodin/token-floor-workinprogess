@@ -63,7 +63,7 @@ Headline, no events, both bases (first reached in; all values also in `summary.j
 | Baseline 0%/yr | not reached | not reached | 2026-01 | 2026-01 | 2026-01 | 2026-01 |
 | Baseline 30%/yr | 2030-08 | 2026-04 | 2026-01 | 2026-01 | 2026-01 | 2026-01 |
 
-Under Rental at 0%/yr, EUR 10 is reached only with the efficiency breakthrough (2029-03) and EUR 5 in no scenario. Under 30%/yr, Rental EUR 5
+Among the original presets, under Rental at 0%/yr, EUR 10 is reached only with the efficiency breakthrough (2029-03) and EUR 5 in no scenario. The rental-discount extension below adds further crossings. Under 30%/yr, Rental EUR 5
 moves to 2029-08 with the breakthrough, 2030-09 with the tariff shock and 2031-01 with the combined adverse scenario. Under Owned every
 threshold holds from 2026-01 in the no-event paths, so the Rental/Owned gap, not the events, dominates the threshold dates.
 

@@ -1,5 +1,13 @@
 # Token Floor
 
+The [M2.3 validation and sensitivity report](reports/M2_3_validation.md) covers the hardware accounting-life
+sweep and the historical tests supported by the frozen subscription panel. To reproduce the two checks locally:
+
+```powershell
+py scripts/m2_3_life.py
+py scripts/m2_3_validation.py
+```
+
 ## Local research terminal
 
 The seven-page English dashboard runs on localhost. From the directory containing this README:
