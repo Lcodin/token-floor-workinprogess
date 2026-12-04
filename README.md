@@ -1,4 +1,4 @@
-# TOKEN-FLOOR
+# TOKEN-FLOOR (WORK IN PROGRESS)
 
 **What will intelligence cost in 2036?**
 
