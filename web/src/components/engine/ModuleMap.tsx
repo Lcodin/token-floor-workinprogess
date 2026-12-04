@@ -15,9 +15,26 @@ type Box = { x: number; y: number; w: number; h: number };
  * planned modules continue the roadmap order (one layer per stage after the last implemented stage); rejected
  * modules sit in their own lane. Positions are presentation; edges are exactly manifest.edges.
  */
+/** Edges that close a data-flow cycle (depth-first in manifest order): drawn as return arcs, ignored for layering. */
+export function backEdges(e: Engine): Set<string> {
+  const out = new Set<string>();
+  const state: Record<string, 1 | 2> = {};
+  const visit = (id: string) => {
+    state[id] = 1;
+    for (const ed of e.manifest.edges.filter((x) => x.from === id)) {
+      if (state[ed.to] === 1) out.add(`${ed.from}>${ed.to}`);
+      else if (!state[ed.to]) visit(ed.to);
+    }
+    state[id] = 2;
+  };
+  e.manifest.modules.forEach((m) => !state[m.id] && visit(m.id));
+  return out;
+}
+
 function layout(e: Engine): { placed: Placed[]; layers: number } {
   const mods = e.manifest.modules;
-  const edges = e.manifest.edges;
+  const back = backEdges(e);
+  const edges = e.manifest.edges.filter((x) => !back.has(`${x.from}>${x.to}`));
   const layer: Record<string, number> = {};
   const live = mods.filter((m) => m.status === "IMPLEMENTED" || m.status === "PARTIAL");
   const depth = (id: string, guard: Set<string>): number => {
@@ -64,11 +81,15 @@ export function ModuleMap({ e }: { e: Engine }) {
   const seen = useInView(wrap, { threshold: 0.2 });
   const onScreen = useInView(wrap, { once: false, threshold: 0.05 });
   const reduced = useReducedMotion();
-  const [sel, setSel] = useState("m3_ensemble");
+  const [sel, setSelRaw] = useState("m3_ensemble");
+  // on phones the detail panel opens only once a module is picked (it is ~1,000 px tall)
+  const [picked, setPicked] = useState(false);
+  const setSel = (id: string) => (setSelRaw(id), setPicked(true));
   const [hover, setHover] = useState<string | null>(null);
   const focus = hover ?? sel;
 
   const { placed, layers } = useMemo(() => layout(e), [e]);
+  const back = useMemo(() => backEdges(e), [e]);
   const byId = useMemo(() => Object.fromEntries(e.manifest.modules.map((m) => [m.id, m])), [e]);
   const vertical = width > 0 && width < 760;
 
@@ -101,17 +122,27 @@ export function ModuleMap({ e }: { e: Engine }) {
     }
     H = laneY + 10 + 56 + 14;
   } else if (width > 0) {
+    // at most two boxes per row on phones: a layer with more modules continues on the next row
     const gap = 12;
-    const nw = (width - 2 * pad - gap * (maxSlots - 1)) / maxSlots;
+    const cols = Math.min(2, maxSlots);
+    const nw = (width - 2 * pad - gap * (cols - 1)) / cols;
     const nh = 60;
     const rowPitch = 88;
+    const firstRow: number[] = [];
+    let rows = 0;
+    for (let l = 0; l < layers; l++) {
+      firstRow[l] = rows;
+      rows += Math.max(1, Math.ceil((perLayer[l] ?? 0) / cols));
+    }
     for (const p of placed) {
       if (p.lane === "rejected") continue;
       const n = perLayer[p.layer];
-      const rowW = n * nw + (n - 1) * gap;
-      boxes[p.m.id] = { x: (width - rowW) / 2 + p.slot * (nw + gap), y: 14 + p.layer * rowPitch, w: nw, h: nh };
+      const row = Math.floor(p.slot / cols);
+      const inRow = Math.min(cols, n - row * cols);
+      const rowW = inRow * nw + (inRow - 1) * gap;
+      boxes[p.m.id] = { x: (width - rowW) / 2 + (p.slot % cols) * (nw + gap), y: 14 + (firstRow[p.layer] + row) * rowPitch, w: nw, h: nh };
     }
-    laneY = 14 + layers * rowPitch;
+    laneY = 14 + rows * rowPitch;
     const rej = placed.filter((p) => p.lane === "rejected");
     const rowW = rej.length * nw + (rej.length - 1) * gap;
     rej.forEach((p, k) => (boxes[p.m.id] = { x: (width - rowW) / 2 + k * (nw + gap), y: laneY + 26, w: nw, h: 60 }));
@@ -123,6 +154,24 @@ export function ModuleMap({ e }: { e: Engine }) {
     const a = boxes[ed.from];
     const b = boxes[ed.to];
     if (!a || !b) return "";
+    if (back.has(`${ed.from}>${ed.to}`)) {
+      // return arc of a cycle: leaves and re-enters on the outside (below on desktop, left margin on phones)
+      if (vertical) {
+        // run up the margin on the target's side and enter it from that side, so no other box is crossed
+        const right = centre(b).x > width / 2;
+        const xm = right ? width - 4 : 4;
+        const ax = right ? a.x + a.w : a.x;
+        const bx = right ? b.x + b.w : b.x;
+        const k = right ? -10 : 10;
+        return `M${ax},${centre(a).y + 8} C${xm + k},${centre(a).y + 8} ${xm},${centre(a).y} ${xm},${centre(a).y - 20} L${xm},${centre(b).y + 20} C${xm},${centre(b).y} ${xm + k},${centre(b).y + 8} ${bx},${centre(b).y + 8}`;
+      }
+      const ax = centre(a).x - a.w * 0.2;
+      const bx = centre(b).x + b.w * 0.2;
+      const ya = a.y + a.h;
+      const yb = b.y + b.h;
+      const dip = Math.max(ya, yb) + 16;
+      return `M${ax},${ya} C${ax},${dip} ${bx},${dip} ${bx},${yb}`;
+    }
     if (vertical) {
       const x1 = centre(a).x;
       const y1 = a.y + a.h;
@@ -130,9 +179,15 @@ export function ModuleMap({ e }: { e: Engine }) {
       const y2 = b.y;
       const skip = placed.some((p) => p.lane === "main" && boxes[p.m.id] && boxes[p.m.id].y > y1 && boxes[p.m.id].y + boxes[p.m.id].h < y2);
       if (skip) {
-        // route along the right margin past the intermediate layers
-        const xr = width - 6;
-        return `M${x1 + a.w * 0.3},${y1} C${x1 + a.w * 0.3},${y1 + 30} ${xr},${y1 + 20} ${xr},${y1 + 50} L${xr},${y2 - 40} C${xr},${y2 - 16} ${x2 + b.w * 0.3},${y2 - 26} ${x2 + b.w * 0.3},${y2}`;
+        // route past the intermediate layers: down into the row gap, across it to the right margin (outside every box),
+        // down the margin, then back across the gap above the target. Straight runs with small rounded corners, so no
+        // curve can bulge into a box in the right column.
+        const xr = width - 5;
+        const sx = x1 + a.w * 0.3;
+        const tx = x2 + b.w * 0.3;
+        const g1 = y1 + 14;
+        const g2 = y2 - 14;
+        return `M${sx},${y1} L${sx},${g1 - 4} Q${sx},${g1} ${sx + 4},${g1} L${xr - 4},${g1} Q${xr},${g1} ${xr},${g1 + 4} L${xr},${g2 - 4} Q${xr},${g2} ${xr - 4},${g2} L${tx + 4},${g2} Q${tx},${g2} ${tx},${g2 + 4} L${tx},${y2}`;
       }
       const dy = (y2 - y1) / 2;
       return `M${x1},${y1} C${x1},${y1 + dy} ${x2},${y2 - dy} ${x2},${y2}`;
@@ -169,7 +224,7 @@ export function ModuleMap({ e }: { e: Engine }) {
         title={`Engine modules · ${e.manifest.modules.length} in the manifest · ${e.manifest.edges.length} data-flow links`}
         meta={
           <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-mute">
-            {(["IMPLEMENTED", "PLANNED", "REJECTED"] as const).map((s) => (
+            {(["IMPLEMENTED", "PARTIAL", "PLANNED", "REJECTED"] as const).filter((s) => s !== "PARTIAL" || e.manifest.modules.some((x) => x.status === s)).map((s) => (
               <span key={s} className="flex items-center gap-1.5">
                 <svg width="22" height="10" aria-hidden>
                   <rect x="1" y="1" width="20" height="8" rx="1.5" fill="none" stroke={STATUS_STYLE[s].stroke} strokeDasharray={STATUS_STYLE[s].dash} />
@@ -202,7 +257,6 @@ export function ModuleMap({ e }: { e: Engine }) {
                     </text>
                   ) : (
                     <>
-                      <line x1={x0 - 14} x2={width - pad} y1={laneY} y2={laneY} stroke="#1c2a3f" strokeDasharray="2 4" />
                       <text x={x0 - 14} y={rb[0].y + rb[0].h / 2 + 3} textAnchor="end" className="fill-mute font-mono text-[9.5px] uppercase tracking-[0.14em]">
                         {label}
                       </text>
@@ -298,7 +352,11 @@ export function ModuleMap({ e }: { e: Engine }) {
 
       <AnimatePresence mode="wait">
         <motion.div key={sel} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
-          {m && <ModuleDetail e={e} m={m} onPick={setSel} />}
+          {m && (!vertical || picked) ? (
+            <ModuleDetail e={e} m={m} onPick={setSel} />
+          ) : m ? (
+            <p className="rounded-sm border border-dashed border-line-2 px-3 py-2.5 text-[12px] text-ink-2">Tap a module for its summary, equations, inputs, outputs and source files.</p>
+          ) : null}
         </motion.div>
       </AnimatePresence>
       <SourceLine e={e} dataset="engine_manifest.json" />
@@ -320,19 +378,21 @@ function RoadmapStrip({ e, onPick, sel }: { e: Engine; onPick: (id: string) => v
       <div className="eyebrow mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!">
         Roadmap <span className="normal-case tracking-normal text-faint">{e.manifest.roadmap_source}</span>
       </div>
-      <ol className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-stretch sm:gap-x-0">
+      <ol className="grid grid-cols-2 gap-2 lg:flex lg:flex-nowrap lg:items-stretch lg:gap-x-0 lg:overflow-x-auto lg:pb-1 [scrollbar-width:thin]" aria-label="Roadmap stages in order">
         {stages.map((s, i) => {
           const mods = s.modules.map((id) => byId[id]).filter(Boolean);
           const done = mods.length > 0 && mods.every((m) => m.status === "IMPLEMENTED");
+          const started = !done && mods.some((m) => m.status === "IMPLEMENTED" || m.status === "PARTIAL");
           const last = i === stages.length - 1;
+          const cyan = done || started;
           return (
-            <li key={s.stage} className="flex items-center">
-              <div className={`rounded-sm border px-2.5 py-1.5 ${done ? "border-cyan/50 bg-cyan/[0.05]" : "border-dashed border-amber/60"} ${last ? "shadow-[0_0_18px_rgb(255_181_71/0.18)]" : ""}`}>
-                <div className={`flex items-center gap-2 font-mono text-[11px] ${done ? "text-cyan" : "text-amber"}`}>
+            <li key={s.stage} className="flex shrink-0 items-center">
+              <div className={`rounded-sm border px-2.5 py-1.5 lg:whitespace-nowrap ${done ? "border-cyan/50 bg-cyan/[0.05]" : started ? "border-dashed border-cyan/50" : "border-dashed border-amber/60"} ${last ? "shadow-[0_0_18px_rgb(255_181_71/0.18)]" : ""}`}>
+                <div className={`flex items-center gap-2 font-mono text-[11px] ${cyan ? "text-cyan" : "text-amber"}`}>
                   {s.stage}
-                  <span className="text-[9px] uppercase tracking-[0.12em] text-mute">{done ? "implemented" : last ? "planned · destination" : "planned"}</span>
+                  <span className="text-[9px] uppercase tracking-[0.12em] text-mute">{done ? "implemented" : started ? "partly implemented" : last ? "planned · destination" : "planned"}</span>
                 </div>
-                <div className="mt-0.5 flex flex-wrap gap-x-2 text-[11px]">
+                <div className="mt-0.5 flex flex-wrap gap-x-2 text-[11px] lg:flex-col lg:items-start xl:flex-row xl:items-center">
                   {mods.map((m) => (
                     <button key={m.id} type="button" onClick={() => onPick(m.id)} className={`underline-offset-2 hover:underline ${m.id === sel ? "text-ink" : "text-ink-2"}`}>
                       {shortName(m.id, m.name).replace(/^M[\d.a-z]+ · /i, "")}
@@ -341,9 +401,9 @@ function RoadmapStrip({ e, onPick, sel }: { e: Engine; onPick: (id: string) => v
                 </div>
               </div>
               {!last && (
-                <svg width="34" height="10" className="mx-1 hidden shrink-0 sm:block" aria-hidden>
-                  <line x1="2" x2="28" y1="5" y2="5" stroke={done ? "#3ee6ff" : "#ffb547"} strokeWidth="1.4" strokeDasharray={done ? undefined : "1 4"} strokeLinecap="round" />
-                  <path d="M27,1.5 L32,5 L27,8.5" fill="none" stroke={done ? "#3ee6ff" : "#ffb547"} strokeWidth="1.2" />
+                <svg width="28" height="10" className="mx-0.5 hidden shrink-0 lg:block xl:mx-1" aria-hidden>
+                  <line x1="2" x2="22" y1="5" y2="5" stroke={cyan ? "#3ee6ff" : "#ffb547"} strokeWidth="1.4" strokeDasharray={done ? undefined : "1 4"} strokeLinecap="round" />
+                  <path d="M21,1.5 L26,5 L21,8.5" fill="none" stroke={cyan ? "#3ee6ff" : "#ffb547"} strokeWidth="1.2" />
                 </svg>
               )}
             </li>

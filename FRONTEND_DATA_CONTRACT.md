@@ -1,4 +1,4 @@
-# TOKEN-FLOOR · Frontend data contract (v2.1.0)
+# TOKEN-FLOOR · Frontend data contract (v2.2.0)
 
 The interface between the quantitative engine and the public website in `web/`. The frontend never imports
 `src/token_floor` and never runs a simulation. It reads static JSON produced by one read-only exporter.
@@ -62,7 +62,7 @@ Before writing anything, the exporter recomputes every `first_reached` month fro
 | `milestones` | Status strings shown in the footer, e.g. `"M3": "built at 776d3f2, awaiting review"`. |
 | `files` | Map of file name → description. **A `null` value means "not produced"**: the frontend does not fetch it and renders an empty state instead of a 404. |
 
-Current keys: `history.json`, `scenarios.json`, `life.json`, `market.json`, `sensitivity.json`, `m3_paths.json`, `m3_ensemble.json`, `engine.json` (2.1.0).
+Current keys: `history.json`, `scenarios.json`, `life.json`, `market.json`, `sensitivity.json`, `m3_paths.json`, `m3_ensemble.json`, `engine.json` (2.1.0), `engine_points.json` (2.2.0), `engine_sd.json` (2.2.0).
 
 ### `history.json` (M2.1 panel + M2.3 validation, OBSERVED)
 - `prices[]`: one row per dated list price. Fields: `id` (`plan|region|date`), `provider`, `product`, `tier`,
@@ -225,7 +225,7 @@ only when all three exist; otherwise an existing `engine.json` is kept and `meta
 
 ```jsonc
 {
-  "contract_version": "2.1.0", "provenance": "MIXED",
+  "contract_version": "2.2.0", "provenance": "MIXED",   // quant envelope version (2.1.0 before the 2.2 export)
   "source": { "commit", "uncommitted_changes", "model_version", "integrity_checks", "datasets": [] },
   "scenarios": [{ "id", "label" }], "tiers": [{ "id", "label", "requested_baskets", "overhead_eur" }],
   "manifest": {
@@ -274,6 +274,81 @@ in the world", never probabilities; lead with sticky and contestable, label pool
 shares are a "share of the swept space, uniform design measure; not a probability". The pair table holds only 1-D
 bins of x with the feasible y-extent; no 2-D cell counts exist in the export and none are drawn. Values are
 rounded to 6 significant digits (5 for level means and y-extents).
+
+### `engine_points.json`: point-level replay of the Sobol sweep (TypeScript `EnginePoints`, ~120 KB, lazy)
+
+Added in frontend contract 2.2.0 (additive). Produced by `m3_bridge.build_engine_points` from quant `frontier_points`
+(contract 2.2) after `engine.json`, only when that dataset exists. Loaded by `/engine/` §03 when it nears the viewport.
+
+```jsonc
+{
+  "contract_version": "2.2.0", "provenance": "CONDITIONAL",
+  "source": { "commit", "uncommitted_changes", "model_version", "integrity_checks",
+              "datasets": ["frontier_points.json", "frontier_sweep.json"] },
+  "label": "deterministic Sobol sweep order, not random draws; share of the swept space, not a probability",
+  "limitations": [], "note": "Coordinates rounded to 4 significant digits …",
+  "dimensions": ["overhead_eur", "resale_discount", "contestable_markup", "capital_rate_real", "energy_multiplier", "workload_scale"],
+  "points": [[…6 numbers…] × 1024],            // engine order (Gray-code Sobol, point 0 = origin), natural units
+  "sets": [{                                    // 24 = 3 scenarios × 2 bases × 2 measures × €5/€10 (mainstream)
+    "scenario_id", "basis", "tier_id", "measure", "fee_eur",
+    "feasible": { "2030-12": "0101…", "2033-12": "…", "2036-12": "…" },   // 1 = first reached at or before the deadline
+    "n_feasible": { "<deadline>": n }
+  }]
+}
+```
+
+Integrity checks (blocking; 541 at the current export): the design's dimensions equal
+`metadata.frontier_sweep.dimensions` in order and every point lies in the swept ranges; each 0/1 string has 1,024
+characters and agrees bit by bit with `first_reached_month_index ≤ deadline`; per set and deadline, the count of 1s =
+the set's `n_feasible` = `frontier_sweep.n_feasible`; every `frontier_sweep` row is matched exactly once; for every
+pair, slice counts, feasible counts and feasible y range recomputed from the exported coordinates equal the
+`frontier_sweep` bins (unit coordinates recovered on the 1/1024 Sobol lattice, binned exactly as the engine does).
+`first_reached_month_index` is checked but not shipped.
+
+### `engine_sd.json`: M4a investment loop (TypeScript `EngineSd`, ~36 KB, lazy, `/engine/` §04 only)
+
+Added in frontend contract 2.2.0 (additive). Produced by `m3_bridge.build_engine_sd` from `sd_capex_validation`,
+`sd_paths` and `sd_regimes` (quant contract 2.2). **Family routing:** from 2.2 every quant envelope carries `family`;
+`_read(folder, name, family="m3")` refuses a dataset of another family, so M3 builders never read `m4a_sd` datasets
+and the SD builder reads only `m4a_sd` (all three must share one SD `model_version`, `4a.*`).
+
+```jsonc
+{
+  "contract_version": "2.2.0", "family": "m4a_sd", "model_version": "4a.1.0",
+  "source": { "commit", "uncommitted_changes", "integrity_checks", "datasets": [] },
+  "status": { "m4a_system_dynamics": "PARTIAL", "threshold_regimes": "IMPLEMENTED" },   // from engine_manifest
+  "validation": {
+    "label": "pattern check, not empirical validation of 2026-2036 outcomes", "classification", "limitations": [],
+    "cutoff_quarter": "2024Q4", "cutoff_filed": "2025-03-31", "n_calibration": 24, "n_holdout": 7,
+    "fitted_growth", "calibration_mape", "holdout": { "sd" | "persistence" | "trend": { "mape", "mean_log_error", "rmse_usd" } },
+    "direction_agreement", "baseline_direction_agreement", "c3_note", "trend_growth", "growth_path",
+    "criteria": { "C1_…", "C2_…", "C3_…" }, "verdict": "FAIL", "tickers": ["AMZN", "GOOGL", "META", "MSFT", "ORCL"],
+    "quarters": [[quarter, split, observed_usd, sd_usd, persistence_usd|null, trend_usd|null, filed_max, [per filer]]],  // 31
+    "alternatives": [{ "id", "label", "supply_line_form", "growth_source", "mape", "rmse_usd", "direction", "sd_usd": [7] }],
+    "identification": [{ "parameter", "unit", "range", "default", "sse_spread", "status", "holdout_mape": [min, max] }],
+    "observed_source"
+  },
+  "paths": { "classification", "limitations": [], "units", "observed_calendar_2025_usd", "sensitivity_runs",
+    "runs": [{                         // 20 default runs: slow / steady / fast / pause / bust × life 3-6
+      "run_id", "scenario", "label", "life", "demand_growth", "z0", "target_utilization",
+      "orders_q": [44],                // nominal USD per calendar quarter 2026Q1..2036Q4 (sum of monthly orders), undeflated
+      "orders_2036", "overlay_2026": [[quarter, observed_usd, run_usd, gap_fraction]], "z_over_target_24m",
+      "spells": [[regime, start YYYY-MM, end YYYY-MM, months]], "months_in_regime": { "glut", "balanced", "shortage" }, "switches"
+    }] },
+  "regimes": { "classification", "limitations": [], "rule": { "variable", "glut_enter", "glut_exit", "shortage_exit",
+               "shortage_enter", "rental_multiplier", "allowance_pressure", "semantics" } }
+}
+```
+
+Integrity checks (blocking; 77 at 749b312): the five filers sum to every observed quarter; calibration quarters are
+≤ the cutoff quarter and filed ≤ the cutoff date, hold-out quarters after it, counts as declared; hold-out MAPE of the
+SD run, persistence and trend, the calibration MAPE and each alternative's MAPE recomputed from the quarter rows;
+C1–C3 and the verdict re-derived; every alternative label contains "not a test"; per run (all 36): status ok, 132
+months, quarterly orders reproduce `overlay_2026` and its gap fractions, the last 12 months reproduce `orders_2036`,
+the 2025 observed total reproduces the panel, stock residuals < 0.05; regimes: one rule for all runs with
+glut_enter < glut_exit < shortage_exit < shortage_enter, spells contiguous over 2026-01..2036-12, month counts =
+`months_in_regime` = the monthly regime series, and every switch crosses its threshold on perceived pressure. The 16
+sensitivity runs are checked but not shipped.
 
 ## Pending interfaces: what Codex needs to provide
 

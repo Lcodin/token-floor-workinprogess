@@ -521,3 +521,95 @@ export interface Engine {
     rows: FrontierRow[];
   };
 }
+
+/** engine_points.json (lazy, /engine/ §03 only): point-level replay of the Sobol frontier sweep (quant contract 2.2). */
+export interface EnginePointSet {
+  scenario_id: string;
+  basis: "Owned" | "Rental";
+  tier_id: string;
+  measure: "cost_feasible" | "commercial_feasible";
+  fee_eur: number;
+  /** deadline ("2030-12") → 0/1 string in point order: "1" = first reached at or before the deadline */
+  feasible: Record<string, string>;
+  n_feasible: Record<string, number>;
+}
+export interface EnginePoints {
+  contract_version: string;
+  provenance: string;
+  source: { commit: string | null; uncommitted_changes: boolean; model_version: string; integrity_checks: number; datasets: string[] };
+  /** "deterministic Sobol sweep order, not random draws; share of the swept space, not a probability" */
+  label: string;
+  limitations: string[];
+  note: string;
+  /** dimension ids, the column order of `points` */
+  dimensions: string[];
+  /** the 1,024 sweep points in the engine's own (Gray-code Sobol) order, natural units, 4 significant digits */
+  points: number[][];
+  sets: EnginePointSet[];
+}
+
+/** engine_sd.json (lazy, /engine/ §04 only): M4a investment loop (quant contract 2.2, family m4a_sd, model 4a.x). */
+export type SdRegime = "glut" | "balanced" | "shortage";
+export interface SdMetric {
+  mape: number;
+  mean_log_error: number;
+  rmse_usd: number;
+}
+export interface SdRun {
+  run_id: string;
+  scenario: string;
+  label: string;
+  life: number;
+  demand_growth: { base: number; overrides: unknown[] };
+  z0: number;
+  /** z*, the ASSUMED target utilization of the run (params.target_utilization); regime thresholds are on z_p, ratios are z_p / z* */
+  target_utilization: number;
+  /** nominal USD per calendar quarter, 2026Q1..2036Q4 (44 values; sum of monthly orders) */
+  orders_q: number[];
+  orders_2036: number;
+  /** [quarter, observed USD, run USD, gap fraction] for 2026Q1..Q3 */
+  overlay_2026: Array<[string, number, number, number]>;
+  z_over_target_24m: number | null;
+  /** [regime, start YYYY-MM, end YYYY-MM (inclusive), months] */
+  spells: Array<[SdRegime, string, string, number]>;
+  months_in_regime: Record<SdRegime, number>;
+  switches: number;
+}
+export interface EngineSd {
+  contract_version: string;
+  family: "m4a_sd";
+  model_version: string;
+  source: { commit: string | null; uncommitted_changes: boolean; integrity_checks: number; datasets: string[] };
+  status: { m4a_system_dynamics: ModuleStatus | null; threshold_regimes: ModuleStatus | null };
+  validation: {
+    classification: string;
+    limitations: string[];
+    label: string;
+    cutoff_quarter: string;
+    cutoff_filed: string;
+    n_calibration: number;
+    n_holdout: number;
+    fitted_growth: number;
+    calibration_mape: number;
+    holdout: { sd: SdMetric; persistence: SdMetric; trend: SdMetric };
+    direction_agreement: number;
+    baseline_direction_agreement: { persistence: number; trend: number };
+    c3_note: string;
+    trend_growth: number;
+    growth_path: { observed_annualised_growth_holdout: number; sd_annualised_growth_holdout: number; observed_peak_quarter: string; sd_peak_quarter: string; observed_qoq_declines: string[]; sd_qoq_declines: string[] };
+    criteria: Record<string, boolean>;
+    verdict: "PASS" | "FAIL";
+    tickers: string[];
+    /** [quarter, split, observed USD, SD history run USD, persistence USD | null, trend USD | null, last filing date, per-filer USD in `tickers` order] */
+    quarters: Array<[string, "calibration" | "holdout", number, number, number | null, number | null, string, number[]]>;
+    alternatives: Array<{ id: string; label: string; supply_line_form: string; growth_source: string; mape: number; rmse_usd: number; direction: number; sd_usd: number[] }>;
+    identification: Array<{ parameter: string; unit: string; range: [number, number]; default: number; sse_spread: number; status: string; holdout_mape: [number, number] }>;
+    observed_source: string;
+  };
+  paths: { classification: string; limitations: string[]; units: string; observed_calendar_2025_usd: number; runs: SdRun[]; sensitivity_runs: number };
+  regimes: {
+    classification: string;
+    limitations: string[];
+    rule: { variable: string; glut_enter: number; glut_exit: number; shortage_exit: number; shortage_enter: number; semantics: string; rental_multiplier: Record<SdRegime, number>; allowance_pressure: Record<SdRegime, number> };
+  };
+}

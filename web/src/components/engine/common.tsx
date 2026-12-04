@@ -7,7 +7,7 @@ import { Disclosure } from "@/components/ui";
 /** Status vocabulary of the engine manifest (QUANT_DATA_CONTRACT.md 2.1). Colours follow the design tokens. */
 export const STATUS_STYLE: Record<ModuleStatus, { label: string; stroke: string; text: string; dash?: string; desc: string }> = {
   IMPLEMENTED: { label: "Implemented", stroke: "#3ee6ff", text: "text-cyan", desc: "code, data files and tests exist in the engine repository" },
-  PARTIAL: { label: "Partial", stroke: "#3ee6ff", text: "text-cyan", dash: "6 4", desc: "partly implemented" },
+  PARTIAL: { label: "Partial", stroke: "#3ee6ff", text: "text-cyan", dash: "6 4", desc: "implemented and tested; validation failed or incomplete" },
   PLANNED: { label: "Planned", stroke: "#ffb547", text: "text-amber", dash: "5 4", desc: "on the approved roadmap; no code yet, needs explicit authorization" },
   REJECTED: { label: "Rejected", stroke: "#45546a", text: "text-mute", dash: "2 3", desc: "considered and rejected, with the reason recorded" },
 };
@@ -35,6 +35,8 @@ const SHORT: Record<string, string> = {
   m4a_system_dynamics: "M4a · System Dynamics loop",
   threshold_regimes: "Threshold regime switching",
   m5_abm: "M5 · Agent-Based Model",
+  // rejected: a short label in the box; the panel title and the aria-label keep the manifest name
+  dbn: "Dynamic Bayesian Network",
 };
 export const shortName = (id: string, name: string) => SHORT[id] ?? name;
 

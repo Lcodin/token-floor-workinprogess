@@ -29,7 +29,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-CONTRACT_VERSION = "2.1.0"
+CONTRACT_VERSION = "2.2.0"
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 CONFIG = ROOT / "config"
@@ -241,6 +241,16 @@ def main() -> None:
         print(f"  engine: {engine['source']['integrity_checks']} integrity checks passed; "
               f"{len(engine['manifest']['modules'])} modules, {len(engine['manifest']['edges'])} data-flow edges")
         write_json("engine.json", engine)
+        if (args.m3 / f"{m3_bridge.POINTS_DATASET}.json").exists():
+            points = m3_bridge.build_engine_points(args.m3, engine)
+            print(f"  engine points: {points['source']['integrity_checks']} integrity checks passed; "
+                  f"{len(points['points'])} points x {len(points['sets'])} sets")
+            write_json("engine_points.json", points)
+        if all((args.m3 / f"{d}.json").exists() for d in m3_bridge.SD_DATASETS):
+            sd = m3_bridge.build_engine_sd(args.m3, engine)
+            print(f"  engine SD: {sd['source']['integrity_checks']} integrity checks passed; "
+                  f"{len(sd['paths']['runs'])} default runs, verdict {sd['validation']['verdict']}")
+            write_json("engine_sd.json", sd)
     elif (OUT / "engine.json").exists():
         print(f"  engine: no contract 2.1 datasets at {args.m3}; keeping existing engine.json")
         engine = True
@@ -265,7 +275,11 @@ def main() -> None:
                   "m3_ensemble.json": ("M3 exhaustive scenario ensemble (exports/v2)"
                                        if m3 and (OUT / "m3_ensemble.json").exists() else None),
                   "engine.json": ("Engine manifest, grid variance decomposition and Sobol frontier sweep (exports/v2, "
-                                  "contract 2.1)" if engine else None)},
+                                  "contract 2.1)" if engine else None),
+                  "engine_points.json": ("Point-level replay of the Sobol frontier sweep (exports/v2 frontier_points, "
+                                         "contract 2.2)" if (OUT / "engine_points.json").exists() else None),
+                  "engine_sd.json": ("M4a investment loop: SEC capex pattern check, forward SD runs, threshold regimes "
+                                     "(exports/v2 family m4a_sd, contract 2.2)" if (OUT / "engine_sd.json").exists() else None)},
     })
 
 

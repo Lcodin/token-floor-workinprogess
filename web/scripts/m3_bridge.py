@@ -45,12 +45,17 @@ FEES = ("5", "10", "20", "100")
 MEASURES = ("cost_feasible", "commercial_feasible", "commercial_feasible_nominal")
 
 
-def _read(folder: Path, name: str) -> dict:
+def _read(folder: Path, name: str, family: str = "m3") -> dict:
+    """Read one quant export. Contract 2.x only; from 2.2 every envelope names its `family` (m3 / m4a_sd) and a
+    dataset is only read by the builder of its own family (envelopes before 2.2 carry no family and are M3)."""
     with (folder / f"{name}.json").open(encoding="utf-8") as fh:
         data = json.load(fh)
     version = str(data.get("contract_version", CONTRACT))
     if version.split(".")[0] != CONTRACT_MAJOR:
         raise SystemExit(f"Aborting: {name}.json is contract {version}, bridge expects {CONTRACT_MAJOR}.x")
+    fam = data.get("family", "m3")
+    if fam != family:
+        raise SystemExit(f"Aborting: {name}.json is family {fam!r}, read as {family!r}")
     return data
 
 
@@ -617,3 +622,320 @@ def build_engine(folder: Path) -> dict:
 
 def by_status(modules: list[dict], mid: str) -> str | None:
     return next((m["status"] for m in modules if m["id"] == mid), None)
+
+
+# ============================================================================== engine_points.json (contract 2.2, lazy)
+POINTS_DATASET = "frontier_points"
+REPLAY_LABEL = "deterministic Sobol sweep order, not random draws; share of the swept space, not a probability"
+
+
+def _month_index(ym: str) -> int:
+    y, m = ym.split("-")
+    return (int(y) - 2026) * 12 + int(m) - 1
+
+
+def build_engine_points(folder: Path, engine: dict) -> dict:
+    """Point-level replay of the Sobol frontier sweep, checked against frontier_sweep before it is written.
+
+    Checks: design dimensions = metadata.frontier_sweep dimensions (same order); 1,024 points inside the swept
+    ranges; per set and deadline, the 0/1 string count = the set's own n_feasible = frontier_sweep n_feasible; each
+    bit equals "first reached at or before the deadline"; every frontier_sweep row is matched exactly once; and for
+    every pair the per-slice point counts, feasible counts and feasible y extents recomputed from the exported
+    coordinates equal the frontier_sweep bins (so the dots and the whiskers describe the same points).
+    """
+    data = _read(folder, POINTS_DATASET)
+    if data.get("dataset") != POINTS_DATASET:
+        raise SystemExit(f"Aborting: {POINTS_DATASET}.json has dataset {data.get('dataset')!r}")
+    designs = [r for r in data["rows"] if r["kind"] == "design"]
+    sets = [r for r in data["rows"] if r["kind"] == "set"]
+    if len(designs) != 1 or len(sets) + 1 != len(data["rows"]):
+        raise SystemExit("Aborting: frontier_points must hold exactly one design row and only set rows besides it")
+    design = designs[0]
+    fd = engine["frontier"]["design"]
+    dim_ids = [d["id"] for d in fd["dimensions"]]
+    if design["dimensions"] != dim_ids:
+        raise SystemExit(f"Aborting: frontier_points dimensions {design['dimensions']} != sweep dimensions {dim_ids}")
+    pts = design["points"]
+    n = design["n_points"]
+    if len(pts) != n or n != fd["n_points"]:
+        raise SystemExit(f"Aborting: frontier_points has {len(pts)} points, sweep declares {fd['n_points']}")
+    checks = 0
+    lows = [d["low"] for d in fd["dimensions"]]
+    highs = [d["high"] for d in fd["dimensions"]]
+    for p in pts:
+        if len(p) != len(dim_ids) or any(not (lo - 1e-9 <= v <= hi * (1 + 1e-3)) for v, lo, hi in zip(p, lows, highs)):
+            raise SystemExit(f"Aborting: frontier point {p} outside the swept ranges")
+    checks += 1
+
+    deadlines = fd["deadlines"]
+    rows = {(r["scenario_id"], r["basis"], r["tier_id"], r["measure"], r["fee_eur"], r["deadline"]): r
+            for r in engine["frontier"]["rows"]}
+    matched = set()
+    n_bins = fd["bins_per_pair"]
+    col = {d: i for i, d in enumerate(dim_ids)}
+
+    def slice_of(v, k):
+        # The sweep is an unscrambled 1,024-point Sobol set, so each unit coordinate is a multiple of 1/1024. Recover
+        # it from the 4-significant-digit value, then bin exactly as the engine does (src/token_floor/frontier.py
+        # _pair_tables: int((low + u*span - low) / span * BINS)), float quirks at slice edges included.
+        lo, span = lows[k], highs[k] - lows[k]
+        u = round((v - lo) / span * n) / n
+        x = lo + u * span
+        if abs(x - v) > 5e-4 * abs(x) + 1e-12:
+            raise SystemExit(f"Aborting: point coordinate {v} is not on the {n}-point Sobol lattice")
+        return min(n_bins - 1, int((x - lo) / span * n_bins))
+
+    out_sets = []
+    for s in sets:
+        fr = s["first_reached_month_index"]
+        if len(fr) != n:
+            raise SystemExit("Aborting: first_reached_month_index length != n_points")
+        feas = {}
+        for dl in deadlines:
+            bits = s["feasible_by_deadline"].get(dl)
+            if bits is None or len(bits) != n or set(bits) - {"0", "1"}:
+                raise SystemExit(f"Aborting: feasible_by_deadline[{dl}] malformed")
+            cutoff = _month_index(dl)
+            for i, b in enumerate(bits):
+                if (b == "1") != (fr[i] is not None and fr[i] <= cutoff):
+                    raise SystemExit(f"Aborting: point {i} bit {b} disagrees with first reached {fr[i]} for {dl}")
+            key = (s["scenario_id"], s["basis"], s["tier_id"], s["measure"], s["threshold_eur"], dl)
+            row = rows.get(key)
+            if row is None:
+                raise SystemExit(f"Aborting: no frontier_sweep row for {key}")
+            nf = bits.count("1")
+            if not (nf == s["n_feasible"][dl] == row["n_feasible"]):
+                raise SystemExit(f"Aborting: {key} feasible count {nf} / set {s['n_feasible'][dl]} / sweep {row['n_feasible']}")
+            matched.add(key)
+            # per pair: slice counts and feasible y extents recomputed from the exported coordinates
+            for pr in row["pairs"]:
+                xi, yi = col[pr["x"]], col[pr["y"]]
+                acc = [[0, 0, None, None] for _ in range(n_bins)]
+                for p, b in zip(pts, bits):
+                    a = acc[slice_of(p[xi], xi)]
+                    a[0] += 1
+                    if b == "1":
+                        a[1] += 1
+                        y = p[yi]
+                        a[2] = y if a[2] is None else min(a[2], y)
+                        a[3] = y if a[3] is None else max(a[3], y)
+                tol = 1e-3 * (highs[yi] - lows[yi])
+                for i, (got, want) in enumerate(zip(acc, pr["bins"])):
+                    ok = got[0] == want[0] and got[1] == want[1] and all(
+                        (g is None and w is None) or (g is not None and w is not None and abs(g - w) <= tol)
+                        for g, w in zip(got[2:], want[2:]))
+                    if not ok:
+                        raise SystemExit(f"Aborting: {key} {pr['x']}x{pr['y']} slice {i}: points give {got}, sweep {want}")
+                checks += 1
+            feas[dl] = bits
+            checks += 1
+        out_sets.append({"scenario_id": s["scenario_id"], "basis": s["basis"], "tier_id": s["tier_id"],
+                         "measure": s["measure"], "fee_eur": s["threshold_eur"], "feasible": feas,
+                         "n_feasible": {dl: s["n_feasible"][dl] for dl in deadlines}})
+    if matched != set(rows):
+        raise SystemExit(f"Aborting: frontier_sweep rows without point data: {sorted(set(rows) - matched)}")
+    return {
+        "contract_version": data["contract_version"], "provenance": data["classification"],
+        "source": {"commit": engine["source"]["commit"], "uncommitted_changes": engine["source"]["uncommitted_changes"],
+                   "model_version": data["model_version"], "integrity_checks": checks,
+                   "datasets": [f"{POINTS_DATASET}.json", "frontier_sweep.json"]},
+        "label": REPLAY_LABEL, "limitations": data["limitations"], "note": design["note"],
+        "dimensions": dim_ids, "points": pts, "sets": out_sets,
+    }
+
+
+
+# ===================================================================== engine_sd.json (contract 2.2, family m4a_sd, lazy)
+SD_DATASETS = ("sd_capex_validation", "sd_paths", "sd_regimes")
+SD_LABEL = "pattern check, not empirical validation of 2026-2036 outcomes"
+SD_REGIMES = ("glut", "balanced", "shortage")
+
+
+def _mape(model, observed):
+    return sum(abs(m / o - 1) for m, o in zip(model, observed)) / len(observed)
+
+
+def _ym(index: int) -> str:
+    return f"{2026 + index // 12}-{index % 12 + 1:02d}"
+
+
+def build_engine_sd(folder: Path, engine: dict) -> dict:
+    """§04 of /engine/: the M4a investment loop. Pattern check on SEC capex, forward runs and regimes, re-checked here.
+
+    Checks: family m4a_sd and SD model version on all three envelopes; the five filers sum to every observed quarter;
+    the calibration / hold-out split honours the declared cutoff (quarter and filing date); hold-out MAPE of the SD run
+    and both baselines, the calibration MAPE and every alternative's MAPE recomputed from the quarter rows; criteria
+    and verdict re-derived; alternatives carry a "not a test" label; per run: 132 months, quarterly orders reproduce
+    the 2026 overlay and its gaps, 12-month 2036 orders reproduce the summary, observed 2025 total reproduces the panel,
+    stock residuals small; regimes: one rule, ordered thresholds, contiguous spells covering 2026-01..2036-12 whose
+    month counts equal months_in_regime and the monthly regime series, and every switch crosses its threshold.
+    """
+    val = _read(folder, "sd_capex_validation", "m4a_sd")
+    paths = _read(folder, "sd_paths", "m4a_sd")
+    regs = _read(folder, "sd_regimes", "m4a_sd")
+    versions = {d["model_version"] for d in (val, paths, regs)}
+    if len(versions) != 1 or not next(iter(versions)).startswith("4a"):
+        raise SystemExit(f"Aborting: SD model versions {versions}")
+    checks = 0
+    rows = val["rows"]
+    summary = next(r for r in rows if r["kind"] == "summary")
+    quarters = [r for r in rows if r["kind"] == "quarter"]
+    alts = [r for r in rows if r["kind"] == "alternative"]
+    observed = [r for r in rows if r["kind"] == "observed"]
+    if summary["label"] != SD_LABEL:
+        raise SystemExit(f"Aborting: sd_capex_validation label {summary['label']!r}")
+
+    # ---- observed panel: five filers sum to each calendar quarter
+    tickers = sorted({r["ticker"] for r in observed})
+    by_q: dict[str, dict] = defaultdict(dict)
+    for r in observed:
+        if r["ticker"] in by_q[r["calendar_quarter"]]:
+            raise SystemExit(f"Aborting: duplicate observed row {r['ticker']} {r['calendar_quarter']}")
+        by_q[r["calendar_quarter"]][r["ticker"]] = r["value_usd"]
+    qs = [q["quarter"] for q in quarters]
+    for q in quarters:
+        comp = by_q.get(q["quarter"], {})
+        if sorted(comp) != tickers or not _close(sum(comp.values()), q["observed_usd"], rel=1e-12):
+            raise SystemExit(f"Aborting: filers do not sum to observed capex in {q['quarter']}")
+        checks += 1
+    # ---- split honours the declared cutoff
+    cal = [q for q in quarters if q["split"] == "calibration"]
+    hold = [q for q in quarters if q["split"] == "holdout"]
+    if len(cal) != summary["n_calibration"] or len(hold) != summary["n_holdout"] or len(cal) + len(hold) != len(quarters):
+        raise SystemExit("Aborting: calibration / hold-out counts differ from the summary")
+    if any(q["quarter"] > summary["cutoff_quarter"] or q["filed_max"] > summary["cutoff_filed"] for q in cal):
+        raise SystemExit("Aborting: a calibration quarter is past the declared cutoff")
+    if any(q["quarter"] <= summary["cutoff_quarter"] for q in hold) or summary["fitted"]["max_filed_used"] > summary["cutoff_filed"]:
+        raise SystemExit("Aborting: hold-out / cutoff inconsistent")
+    checks += 1
+    # ---- MAPEs recomputed; criteria and verdict re-derived
+    obs_h = [q["observed_usd"] for q in hold]
+    mapes = {}
+    for k in ("sd", "persistence", "trend"):
+        mapes[k] = _mape([q[f"{k}_usd"] for q in hold], obs_h)
+        if not _close(mapes[k], summary["holdout"][k]["mape"], rel=1e-9):
+            raise SystemExit(f"Aborting: hold-out MAPE {k} {mapes[k]} != {summary['holdout'][k]['mape']}")
+        checks += 1
+    if not _close(_mape([q["sd_usd"] for q in cal], [q["observed_usd"] for q in cal]), summary["calibration_fit"]["mape"], rel=1e-9):
+        raise SystemExit("Aborting: calibration MAPE does not recompute")
+    crit = summary["criteria"]
+    if crit["C1_sd_holdout_mape_at_most_25pct"] != (mapes["sd"] <= 0.25) or \
+            crit["C2_sd_beats_both_baselines"] != (mapes["sd"] < mapes["persistence"] and mapes["sd"] < mapes["trend"]) or \
+            crit["C3_direction_agreement_at_least_80pct"] != (summary["direction_agreement"] >= 0.8):
+        raise SystemExit("Aborting: pattern-check criteria do not re-derive")
+    if summary["verdict"] != ("PASS" if all(crit.values()) else "FAIL"):
+        raise SystemExit(f"Aborting: verdict {summary['verdict']} does not follow from the criteria")
+    checks += 2
+    out_alts = []
+    for a in alts:
+        if "not a test" not in a["label"]:
+            raise SystemExit(f"Aborting: alternative {a['id']} lacks a 'not a test' label")
+        if len(a["sd_usd"]) != len(hold) or not _close(_mape(a["sd_usd"], obs_h), a["holdout"]["mape"], rel=1e-9):
+            raise SystemExit(f"Aborting: alternative {a['id']} MAPE does not recompute")
+        out_alts.append({"id": a["id"], "label": a["label"], "supply_line_form": a["supply_line_form"],
+                         "growth_source": a["growth_source"], "mape": a["holdout"]["mape"],
+                         "rmse_usd": a["holdout"]["rmse_usd"], "direction": a["direction_agreement"],
+                         "sd_usd": [_sig(v) for v in a["sd_usd"]]})
+        checks += 1
+    ident = [{"parameter": r["parameter"], "unit": r["unit"], "range": r["range"], "default": r["default"],
+              "sse_spread": r["sse_spread"], "status": r["status"],
+              "holdout_mape": [min(p["holdout_mape"] for p in r["points"]), max(p["holdout_mape"] for p in r["points"])]}
+             for r in rows if r["kind"] == "identification"]
+
+    # ---- forward runs: default variants (5 scenarios x lives 3-6); sensitivity runs are summarised only
+    calendar_2025 = sum(q["observed_usd"] for q in quarters if q["quarter"].startswith("2025"))
+    runs = []
+    reg_by = {r["run_id"]: r for r in regs["rows"]}
+    rule = None
+    for r in paths["rows"]:
+        if r["status"] != "ok":
+            raise SystemExit(f"Aborting: SD run {r['run_id']} status {r['status']}")
+        orders = r["series"]["orders_usd"]
+        if len(orders) != 132 or len(r["regime"]) != 132:
+            raise SystemExit(f"Aborting: SD run {r['run_id']} is not 132 months")
+        quarterly = [sum(orders[i:i + 3]) for i in range(0, 132, 3)]
+        sm = r["summary"]
+        for k, ov in enumerate(sm["overlay_2026"]):
+            if ov["quarter"] != f"2026Q{k + 1}" or not _close(quarterly[k], ov["sd_usd"], rel=1e-5) or \
+                    not _close(ov["observed_usd"], by_q_sum(by_q, ov["quarter"]), rel=1e-12) or \
+                    abs(ov["sd_usd"] / ov["observed_usd"] - 1 - ov["gap_fraction"]) > 1e-5:
+                raise SystemExit(f"Aborting: {r['run_id']} 2026 overlay does not reproduce ({ov['quarter']})")
+        if not _close(sum(orders[-12:]), sm["orders_2036_usd"], rel=1e-5) or not _close(sm["observed_calendar_2025_usd"], calendar_2025, rel=1e-9):
+            raise SystemExit(f"Aborting: {r['run_id']} 2036 orders / 2025 observed total do not reproduce")
+        if any(abs(v) > 0.05 for v in r["stock_check"].values()):
+            raise SystemExit(f"Aborting: {r['run_id']} stock residual {r['stock_check']}")
+        # ---- regimes of this run
+        g = reg_by.get(r["run_id"])
+        if g is None:
+            raise SystemExit(f"Aborting: no sd_regimes row for {r['run_id']}")
+        rule = rule or g["rule"]
+        if g["rule"] != rule:
+            raise SystemExit("Aborting: regime rule differs between runs")
+        cursor, counts = 0, dict.fromkeys(SD_REGIMES, 0)
+        for sp in g["spells"]:
+            if sp["start_month"] != _ym(cursor) or sp["regime"] not in SD_REGIMES:
+                raise SystemExit(f"Aborting: {r['run_id']} spells not contiguous at {sp}")
+            if r["regime"][cursor:cursor + sp["months"]] != [sp["regime"]] * sp["months"]:
+                raise SystemExit(f"Aborting: {r['run_id']} monthly regime differs from spell {sp}")
+            cursor += sp["months"]
+            if sp["end_month"] != _ym(cursor - 1):
+                raise SystemExit(f"Aborting: {r['run_id']} spell end {sp}")
+            counts[sp["regime"]] += sp["months"]
+        if cursor != 132 or counts != g["months_in_regime"] or g["switches"] != len(g["spells"]) - 1:
+            raise SystemExit(f"Aborting: {r['run_id']} regime months do not add up")
+        zp = r["series"]["perceived_pressure"]
+        for t in range(1, 132):
+            a, b = r["regime"][t - 1], r["regime"][t]
+            if a == b:
+                continue
+            ok = ((b == "shortage" and zp[t] >= rule["shortage_enter"] - 1e-6) or (b == "glut" and zp[t] <= rule["glut_enter"] + 1e-6)
+                  or (b == "balanced" and ((a == "shortage" and zp[t] < rule["shortage_exit"] + 1e-6) or (a == "glut" and zp[t] > rule["glut_exit"] - 1e-6))))
+            if not ok:
+                raise SystemExit(f"Aborting: {r['run_id']} switch {a}->{b} at {_ym(t)} does not cross its threshold (z_p {zp[t]})")
+        checks += 1
+        if r["variant"] != "default":
+            continue
+        runs.append({
+            "run_id": r["run_id"], "scenario": r["sd_scenario_id"], "label": r["scenario_label"], "life": r["life_years"],
+            "demand_growth": r["demand_growth"], "z0": r["initial"]["z0"], "target_utilization": r["params"]["target_utilization"],
+            "orders_q": [_sig(v, 5) for v in quarterly],                  # USD per calendar quarter 2026Q1..2036Q4
+            "orders_2036": sm["orders_2036_usd"], "overlay_2026": [[o["quarter"], o["observed_usd"], o["sd_usd"], o["gap_fraction"]] for o in sm["overlay_2026"]],
+            "z_over_target_24m": sm.get("z_over_target_last_24_months"),
+            "spells": [[sp["regime"], sp["start_month"], sp["end_month"], sp["months"]] for sp in g["spells"]],
+            "months_in_regime": g["months_in_regime"], "switches": g["switches"],
+        })
+    if not (rule["glut_enter"] < rule["glut_exit"] < rule["shortage_exit"] < rule["shortage_enter"]):
+        raise SystemExit(f"Aborting: regime thresholds out of order {rule}")
+    checks += 1
+    status = {m["id"]: m["status"] for m in engine["manifest"]["modules"]}
+    return {
+        "contract_version": paths["contract_version"], "family": "m4a_sd", "model_version": paths["model_version"],
+        "source": {"commit": engine["source"]["commit"], "uncommitted_changes": engine["source"]["uncommitted_changes"],
+                   "integrity_checks": checks, "datasets": [f"{d}.json" for d in SD_DATASETS]},
+        "status": {"m4a_system_dynamics": status.get("m4a_system_dynamics"), "threshold_regimes": status.get("threshold_regimes")},
+        "validation": {
+            "classification": val["classification"], "limitations": val["limitations"], "label": summary["label"],
+            "cutoff_quarter": summary["cutoff_quarter"], "cutoff_filed": summary["cutoff_filed"],
+            "n_calibration": summary["n_calibration"], "n_holdout": summary["n_holdout"],
+            "fitted_growth": summary["fitted"]["growth"], "calibration_mape": summary["calibration_fit"]["mape"],
+            "holdout": summary["holdout"], "direction_agreement": summary["direction_agreement"],
+            "baseline_direction_agreement": summary["baseline_direction_agreement"], "c3_note": summary["c3_note"],
+            "trend_growth": summary["trend_annual_growth_calibration"], "growth_path": summary["growth_path"],
+            "criteria": crit, "verdict": summary["verdict"],
+            "tickers": tickers,
+            # [quarter, split, observed, sd, persistence, trend, filed_max, [per filer in `tickers` order]]
+            "quarters": [[q["quarter"], q["split"], q["observed_usd"], _sig(q["sd_usd"]), q["persistence_usd"] and _sig(q["persistence_usd"]),
+                          q["trend_usd"] and _sig(q["trend_usd"]), q["filed_max"], [by_q[q["quarter"]][t] for t in tickers]] for q in quarters],
+            "alternatives": out_alts, "identification": ident,
+            "observed_source": "SEC EDGAR XBRL company facts, first-reported values, retrieved "
+                               + max(r["retrieved"] for r in observed),
+        },
+        "paths": {"classification": paths["classification"], "limitations": paths["limitations"], "units": paths["units"]["orders_usd"],
+                  "observed_calendar_2025_usd": calendar_2025, "runs": runs,
+                  "sensitivity_runs": len(paths["rows"]) - len(runs)},
+        "regimes": {"classification": regs["classification"], "limitations": regs["limitations"], "rule": rule},
+    }
+
+
+def by_q_sum(by_q: dict, quarter: str) -> float:
+    return sum(by_q.get(quarter, {}).values())

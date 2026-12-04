@@ -183,13 +183,18 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
     longest data-flow distance, planned modules continue the roadmap order, rejected modules in a compact lane under
     the planned columns (label to their left; on phones a row with the label above). Status styling: IMPLEMENTED
     solid cyan; PARTIAL dashed cyan; PLANNED dashed amber; REJECTED faint, dotted, struck through, reason in the
-    `title`, the `aria-label` and the detail panel. Node titles use a short label except rejected modules, which show
-    the manifest name in both box and panel. Edges are exactly `manifest.edges` (drawn on with `pathLength`);
+    `title`, the `aria-label` and the detail panel. Boxes use a short label ("Dynamic Bayesian Network" for the
+    rejected DBN, ≥ 4 px clear of its status line); the panel title and `aria-label` keep the manifest name. Cycles
+    (M4a SD loop ⇄ threshold regimes) are found depth-first in manifest order; the closing edge is ignored for
+    layering and drawn as a return arc below the boxes (desktop) or up the margin on the target's side (phones). Edges are exactly `manifest.edges` (drawn on with `pathLength`);
     particles (CSS `offset-path`, the `travel` keyframe) run only on edges between implemented modules, only while the
     map is on screen, never under reduced motion. Edges that would cross a node are routed along the boxes' lower edge
     (desktop) or the right margin (mobile). **No roadmap line is drawn inside the map**: the roadmap is the
-    `RoadmapStrip` above it (M3 → M3.1 → M4a → M5 ABM · destination; 2 × 2 grid on phones). Below 760 px the layout
-    turns vertical and the "N eq." count is dropped so status lines never wrap.
+    `RoadmapStrip` above it (M3 → M3.1 → M4a → M5 ABM · destination): one non-wrapping row from 1024 px (module
+    names stack below 1280 px; `overflow-x-auto` fallback), a 2 × 2 grid without arrows below 1024 px, so no arrow
+    ever ends a wrapped row. A stage with some built modules reads "partly implemented" (dashed cyan). Below 760 px
+    the map turns vertical with at most two boxes per row (a wider layer continues on the next row) and the "N eq."
+    count is dropped so status lines never wrap. No dashed rule is drawn above the rejected lane.
   - Module detail: summary, rejection reason, numbered equations (`Equation`: plain text with `^(…)` superscripts and
     ` * ` as ×; no maths library; phones show the first two with "Show all N equations"), inputs with "← module"
     chips from edge evidence, outputs with "feeds →" chips, source files, commits or commit note, data files, tests,
@@ -208,16 +213,59 @@ USD panels inside EUR sections carry a "USD · … · not converted" chip.
     2 below, "< 0.01%" for tiny positives, "> 99.9%" rather than rounding a below-100% share up.
   - `FrontierExplorer`: scenario / basis / measure / plan / deadline. Left: "Share of the swept space that reached
     the plan by <deadline>" (AnimatedNumber), "Not a probability" chip and verbatim label, deadline bars, scenario ×
-    basis table (folded on phones). Right: frontier table for a chosen pair: 8 equal x slices, column tint and an
-    "n/N" count per slice (every other count below 520 px), a thin whisker with end caps for the y range of points
-    that reached the plan (opacity ∝ the slice share; with ≤ 2 points only the end ticks), captioned "range of
-    feasible y in the slice, not a feasible region"; boundary points as ringed dots with hover coordinates. Below
-    520 px the y title sits above the plot. No 2-D cells are drawn (the export has none); a point-level replay
-    waits for a per-point sweep export and is never simulated in the browser. Minimal box per dimension with swept
-    range; takeaway "… has reached €5 at least once … by Dec 2030 …".
+    basis table (folded on phones). Right: **sweep replay** for a chosen pair. `engine_points.json` loads lazily
+    (600 px before the section); the 1,024 exported points appear in the engine's own Gray-code Sobol order at their
+    exported coordinates (`data-i` = engine index), filled emerald if the 0/1 string says reached by the deadline,
+    hollow grey-blue if not. Labelled verbatim "deterministic Sobol sweep order, not random draws; share of the swept
+    space, not a probability". A counter ("869 reached · 1,024/1,024 replayed = 84.9% · equals the export") counts
+    the drawn bits and confirms the final count against both `frontier_sweep.n_feasible` and the set's own count.
+    The replay runs once (~5 s, eased) only while the plot is on screen (pauses off screen, resumes), never loops;
+    "Replay" restarts it; under reduced motion the final state is shown and Replay is disabled. Changing the
+    deadline recolours instantly; changing set or pair replays. Underneath: the 8 equal x slices with a light tint
+    and an "n/N" count per slice (every other count below 520 px); "Slice whiskers" (off by default, `aria-pressed`)
+    adds the y range of points that reached the plan (≤ 2 points: end ticks only; "range of feasible y in the
+    slice, not a feasible region"). Boundary points (ringed) appear after the replay; hovering any dot shows its six
+    coordinates. Without points data the slice view with whiskers is shown, with the reason. Below 520 px the y title
+    sits above the plot. Minimal box per dimension with swept range; takeaway "… has reached €5 at least once … by
+    Dec 2030 …".
+  - **§04 `SdLoop`** (`components/engine/SdLoop.tsx`, data `engine_sd.json`, lazy 800 px before the section):
+    (a) pattern-check panel: observed five-filer quarterly capex 2019Q1–2026Q3 (ink line and dots, OBSERVED badge),
+    the official SD history run (cyan, drawn on), persistence (dashed grey-blue) and trend (dotted violet) over the
+    hold-out only (dashed lines fade in: `pathLength` would erase the dash); the hold-out is tinted with the cutoff
+    rule labelled "cutoff 2024Q4 · filed ≤ 2025-03-31"; hovering a quarter lists the five filers. Beside it the verdict
+    box (FAIL in `--color-red`, "The model did not beat simple baselines on its own pre-declared hold-out."), the
+    MAPE / RMSE / direction table and C1–C3 pass/fail. Alternatives and the identification table sit in a closed
+    disclosure with their exported "not a test" labels verbatim (amber text). (b) forward runs: scenario and life
+    (3–6 yr) controls; quarterly orders on a log axis (nominal USD, undeflated, stated), observed 2025Q1–2026Q3 as dots,
+    zero-order quarters drawn at a stated $10bn floor, de-overlapped end labels; the 2026 overlay table (gaps in red)
+    and 2036 annual orders bars against the $411.5bn filed in 2025 with the export's unconstrained-orders caveat.
+    (c) regime bands per scenario (glut #5b8cff, balanced #45546a, shortage red), "months in each regime" counts, the
+    `sd_regimes` persistent-shortage limitation verbatim in a box, the hysteresis rule in a fold. (d) a takeaway built
+    from the data and a source line with the bridge's check count. Badges: OBSERVED (capex), ASSUMED (behaviour),
+    the manifest status chips PARTIAL / IMPLEMENTED; PARTIAL means "implemented and tested; validation failed or
+    incomplete".
+    fd7 additions: the section lead opens with a data-built answer (`sdAnswer`: "No. On 7 quarters it never saw
+    (2025Q1–2026Q3), the loop missed filed capex by 43.4% … worse than … the last quarter before the cutoff (38.0%) or
+    … the calibration trend (39.0%)."). The forward-runs and regime panel headers carry a red "loop FAILED its hold-out
+    (see above)" chip whenever the verdict is FAIL. The 2036 tile header reads "unconstrained by financing, energy,
+    chips · not a forecast" (amber) directly above the bars. Glosses (`GLOSS`, `<abbr title>` on desktop plus inline
+    text): MAPE → "Avg % miss", RMSE → "$ miss", persistence = every hold-out quarter equal to the last pre-cutoff
+    quarter (the quant baseline is flat, not a rolling last-quarter), trend = log-linear fit on the calibration
+    quarters, z_p = demand pressure, z* = ASSUMED target utilization, hysteresis = different thresholds to enter and
+    leave. Thresholds are labelled on z_p with the z_p/z* ratio derived from the exported run parameter
+    `target_utilization` (0.75): "shortage entered at z_p ≥ 1.05 (= 1.40 × target z* 0.75)". Runs whose only spell is
+    shortage (Steady, Fast) carry "starts in shortage by construction (z0 solved from 2025Q4 capex)". The
+    identification table has its own disclosure. Forward log chart: non-finite values break the line, ≤ 0 sit on the
+    floor. §03 replay: once it finishes, the minimal-box edges for the plotted pair fade in (dashed cyan, e.g.
+    "box ≤ €3.77"; only edges more than 1% inside the swept range).
   - `MobileFold` (common.tsx): reading notes (how links are derived, how the decomposition works, how to read the
     frontier table, sweep design) are inline from 640 px and in closed disclosures on phones. Section header badges
-    are hidden on phones (the panels carry the same badges). Target: /engine/ ≤ 7,500 px tall at 390 px (7,473).
+    are hidden on phones (the panels carry the same badges). Phones also: the module detail opens only after a module is
+    tapped (a one-line hint before), the frontier minimal box is a disclosure, §04 criteria / notes / units / source
+    are folds and its charts are 215 px tall. Height at 390 px: 7,473 (2.1, three sections) → 9,625 with §04 → 9,824
+    after fd7 (accepted about 9,600; the mandated chips, glosses, threshold labels and notes add ~200 px; phones skip
+    the takeaway's hold-out recap, which the lead now states). Desktop 1440: 7,573 px. Phone map: skip edges run
+    orthogonally through the row gaps and down the right margin (outside every box).
 - **CausalSection**: SVG network of 13 nodes and 19 edges.
   - Edge kinds: identity (solid cyan), model (solid blue) and hypothetical (dotted violet, round caps; fades in
     rather than drawing on, because `pathLength` would overwrite the dash).
@@ -266,7 +314,9 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
   - Map base geometry is cached.
   - The fx loop runs only while the map is on screen and the tab is visible.
   - Canvas DPR is capped.
-  - `engine.json` (~340 KB) loads only on `/engine/`.
+  - `engine.json` (~350 KB) loads only on `/engine/`; `engine_points.json` (~120 KB) only when §03 nears the viewport;
+    `engine_sd.json` (~36 KB) only when §04 nears it.
+    The replay renders memoised `<circle>` elements and slices them per frame (no per-frame re-creation).
   - `scenarios.json` (~300 KB) loads once; `m3_paths.json` (~1 MB) loads on `/lab` and near the research M3
     block; `m3_ensemble.json` (~2.5 MB) loads only when an ensemble block nears the viewport (`useDataset(key, enabled)`).
   - Charts are SVG with memoised scales.
@@ -282,8 +332,9 @@ Hardware, energy, life and demand need the engine; a disclosure in the lab expla
 
 ## 8. Outstanding
 
-- M3 and `engine.json` are wired to quant contract 2.1.0 (engine `9800c4a`, model 3.2.0); re-run the exporter with
-  `--m3 …/exports/v2` after any engine change. Two M3.1 modules carry no commit hash yet (manifest `commit_note`).
+- M3, `engine.json`, `engine_points.json` and `engine_sd.json` are wired to quant contract 2.2.0 at `749b312`
+  (M3 model 3.2.0, SD model 4a.1.0), exported from quant `dcd4e4d` (the manifest records 749b312 for both M4a
+  modules); re-run the exporter with `--m3 …/exports/v2` after any engine change.
 - Verified geography and capacity data for map nodes (contract, pending §1).
 - Visual regression tests; Lighthouse pass; OG images and social cards before any public launch.
 - The brief referenced two visual-reference screenshots. They were not attached, so the art direction here is

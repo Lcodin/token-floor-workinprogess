@@ -5,6 +5,9 @@ import { AnimatedNumber, Badge, EmptyState, Loading, SectionHeader } from "@/com
 import { FrontierExplorer, NOT_PROBABILITY } from "@/components/engine/FrontierExplorer";
 import { ModuleMap } from "@/components/engine/ModuleMap";
 import { GRID_COPY, VarianceBars } from "@/components/engine/VarianceBars";
+import { SdLoop, sdAnswer } from "@/components/engine/SdLoop";
+import { useRef } from "react";
+import { useInView } from "@/lib/motion";
 import { useDataset } from "@/lib/data";
 import type { ModuleStatus } from "@/lib/contract";
 
@@ -13,7 +16,7 @@ export function EnginePage() {
   return (
     <div className="pb-10">
       <div className="mx-auto max-w-[1480px] px-5 pt-24 md:px-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end xl:grid-cols-[minmax(0,1fr)_auto]">
         <div className="max-w-3xl">
           <div className="eyebrow mb-4 flex items-center gap-3">
             <Cpu size={13} className="text-cyan" /> The engine
@@ -23,7 +26,7 @@ export function EnginePage() {
           </h1>
           <p className="mt-5 text-[15px] leading-relaxed text-ink-2">
             Which models the project runs, how their outputs feed one another and the equations each implements, read from the engine&apos;s own manifest. Then what the engine finds:
-            which declared assumptions drive the 2036 fee, and where in the swept assumption space a €5 or €10 plan is reached.
+            which declared assumptions drive the 2036 fee, where in the swept assumption space a €5 or €10 plan is reached, and how the investment loop fares against filed capex.
           </p>
         </div>
         {st.status === "ready" && <Counts statuses={st.data.manifest.modules.map((m) => m.status)} edges={st.data.manifest.edges.length} />}
@@ -91,9 +94,52 @@ export function EnginePage() {
             />
             <FrontierExplorer e={st.data} />
           </section>
+          <SdSection />
         </>
       )}
     </div>
+  );
+}
+
+/** §04 loads engine_sd.json (~36 KB) only when the section nears the viewport. */
+function SdSection() {
+  const ref = useRef<HTMLElement>(null);
+  const near = useInView(ref, { threshold: 0, margin: "800px" });
+  const st = useDataset("engine_sd", near);
+  return (
+    <section ref={ref} id="investment" className="mx-auto max-w-[1480px] scroll-mt-16 px-5 pt-12 md:px-8 md:pt-28">
+      <SectionHeader
+        index="04"
+        eyebrow="Investment loop (System Dynamics) · M4a"
+        title={
+          <>
+            Does the loop explain the <em className="text-cyan">capex boom</em>?
+          </>
+        }
+        lede={
+          <>
+            {st.status === "ready" && <strong className="font-normal text-ink">{sdAnswer(st.data)} </strong>}
+            <span className="hidden sm:inline">
+              The loop is a monthly stock-and-flow model: it orders capacity from perceived demand pressure, builds it through a construction delay and retires it after a fixed life.{" "}
+            </span>
+            Below, first the check against five filers&apos; quarterly capex, then five ASSUMED demand paths run to 2036.
+          </>
+        }
+        right={
+          <div className="hidden gap-1.5 md:flex">
+            <Badge kind="OBSERVED" />
+            <Badge kind="ASSUMED" />
+          </div>
+        }
+      />
+      {st.status === "ready" ? (
+        <SdLoop sd={st.data} />
+      ) : st.status === "missing" ? (
+        <EmptyState title="engine_sd.json not available">{st.error}. Run the exporter with --m3 pointing at quant contract 2.2 exports.</EmptyState>
+      ) : (
+        <Loading label="Loading the investment loop" />
+      )}
+    </section>
   );
 }
 
@@ -101,13 +147,13 @@ function Counts({ statuses, edges }: { statuses: ModuleStatus[]; edges: number }
   const n = (s: ModuleStatus) => statuses.filter((x) => x === s).length;
   const items: Array<[string, number, string]> = [
     ["modules in the manifest", statuses.length, "text-ink"],
-    ["implemented", n("IMPLEMENTED") + n("PARTIAL"), "text-cyan"],
+    [n("PARTIAL") ? `implemented (${n("PARTIAL")} partial)` : "implemented", n("IMPLEMENTED") + n("PARTIAL"), "text-cyan"],
     ["planned", n("PLANNED"), "text-amber"],
     ["rejected", n("REJECTED"), "text-mute"],
     ["data-flow links", edges, "text-ink"],
   ];
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-8 lg:flex-nowrap lg:pb-1">
+    <div className="grid grid-cols-3 gap-x-5 gap-y-4 sm:grid-cols-5 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-6 lg:pb-1 xl:flex xl:flex-nowrap xl:gap-x-8">
       {items.map(([k, v, cls]) => (
         <div key={k}>
           <div className={`text-2xl sm:text-3xl ${cls}`}>
