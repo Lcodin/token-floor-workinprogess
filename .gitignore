@@ -4,3 +4,7 @@ data/raw/private/
 .plot-deps/
 .mpl-cache/
 .playwright-mcp/
+.worktrees/
+web/out/
+node_modules/
+.next/
