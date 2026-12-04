@@ -1,0 +1,26 @@
+{
+  "schema_version": "2",
+  "contract_version": "2.0.0",
+  "model_version": "3.1.0",
+  "dataset": "metadata",
+  "units": {
+    "seed": "integer",
+    "simulation_count": "draws per case",
+    "horizon": "calendar years"
+  },
+  "provenance": [
+    "config/m3.json",
+    "config/m2.json",
+    "config/m2_2_events.json",
+    "data/processed/m3/energy_windows.json",
+    "data/processed/m1_2/gpt_oss_tail.csv",
+    "data/processed/m1_1/reference_costs.csv"
+  ],
+  "classification": "MIXED",
+  "limitations": [
+    "Conditional on named ASSUMED scenario, tier and consumer settings. Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights). They carry no information about overall uncertainty and must not be shown as an uncertainty band; they are not probabilities. Money is real 2026 EUR net of VAT (HICP deflator) unless a field says nominal. Years are December snapshots."
+  ],
+  "rows":[
+{"seed":20261204,"mode":"exact","contract_version":"2.0.0","price_level":"real EUR at 2026 prices (euro-area HICP), net of VAT","simulation_count":14,"path_limit":14,"sampling_frame":"eia_or_industrial_price","deflator":"CPIAUCNS (electricity analogue); euro-area HICP ASSUMED path (EUR outputs)","library_size":14,"baseline_commit":"776d3f2","scenario_ids":["abundance","balanced","scarcity"],"tier_ids":["mainstream","premium"],"input_sha256":{"config/m2.json":"12937c44f12ebc1be1ded2a02d9add07d90fcb320762ef6d408456855866b767","config/m2_2_events.json":"7c06de4564c9007b897fe8ab21ee02a303d848363a4806416759c4de752e9972","config/m2_parameters.json":"9718cf393e0fd6e5a4156cfab5e7cba2f577ca372898fb6f6c8c4eeb4eeb9060","config/m3.json":"a3049d01651d2a86c4e9ce0ddb90a1b4160a89d797bd583a5c8932535ea40f8e","config/m3_evidence.json":"fdefb5a6010acbb5ee6385cb51c9429c9ae37b2541179a1a3d9bd95845d5bfa8","config/m3_geography.json":"409f58378f8d451c378ed94b28923b242fa6361262cfc2723e5156b48ef74e9a","data/processed/m1_1/reference_costs.csv":"6a30084850567b5e0ede544bbda9ed1fe68a61df438f11099f1535e537584752","data/processed/m1_2/gpt_oss_tail.csv":"0cb4a866d72e2aa35e605ce544c964e8a1534687e2056084b1f5ade6dadb3420","data/processed/m2_1/access.csv":"644e423a53edb74b5fa103d6c9a81a1a8343e4a1452ec6bd4fc8058f00922e2e","data/processed/m2_1/observations.csv":"a57bb9d61441f6f4d1aabd91011287b624a36cb12b3a148906c5a2d890977473","data/processed/m2_1/prices.csv":"0dca9c05d3233a2a0cb7ca04de19a4c60ed46cf74bc82af09a8f58dca7bee507","data/processed/m2_1/sources.csv":"24fabbd5234a894d99c738595cb80336c9c662dc37e7f49208d453649de370b2","data/processed/m3/energy_windows.json":"0ac4ef1701d63042174e0166692e637ad39923508cedf863247fcff58abd8b4b","data/raw/m3/cpi_manifest.json":"0674be42be2e9e86ae6a719c0a5db7c28066095a43b39621ded17006c4a7b0d8","data/raw/m3/manifest.json":"28b4d74a09c10a70de4f3371e2bd637e7eb0476a2aeb925a52f071ce08c6a041"},"configuration_name":"m3.json","annual_sampling":"December monthly snapshot","horizon":[2026,2036],"datasets":["analogue_support","break_even_overhead","causal_edges","cost_breakdown","ensemble_paths","ensemble_physical","ensemble_settings","ensemble_summary","ensemble_thresholds","event_impacts","events","evidence","geographic_nodes","historical_prices","metadata","overview","paths","sampler_check","scenarios","sensitivity","thresholds","tiers","trajectories"],"historical_predictive_validation":"INCONCLUSIVE","sources_of_uncertainty":["CPI-deflated electricity analogue selection (owned fleet only)"],"unweighted_scenarios":true,"default_setting":{"anchor_indexation":"nominal_sticky","hicp":0.02,"step_reset_threshold":0.15,"pricing_regime":"sticky","contestable_markup":0.2,"proportional_rho":1.0,"resale":"discount","resale_discount":0.0,"fleet_sizing":"right_sized","entrant_overhead":null,"model_rd_eur":null,"anchor_tax_basis":"net_of_vat","vat_rate":0.21},"ensemble":{"design":"Full factorial, exhaustively enumerated (never sampled): pricing x resale x overhead_multiplier, crossed with every frozen electricity analogue, per scenario x basis x tier. Anchor indexation and HICP apply only to anchor-based (sticky) pricing; the contestable regime is cost-plus, so they are not crossed with it. Shares over this grid are design-dependent and are not probabilities.","enumeration":"exhaustive","sampling":null,"settings_per_case":96,"analogues":14,"cases":12,"grid_points_per_case":1344,"grid_points_total":16128,"dimensions":{"pricing":["sticky_real","sticky_nominal_h2","sticky_nominal_h3","sticky_reset_h2","sticky_reset_h3","contestable_m20","contestable_m50","contestable_m100"],"resale":["d0","d10","d50","market"],"overhead_multiplier":[0.5,1,2]},"share_semantics":"share of the declared grid; depends on grid design; not a probability"}}
+  ]
+}

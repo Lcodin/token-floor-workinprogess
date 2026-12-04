@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-floor/exports/v1/overview.schema.json",
+  "$id": "token-floor/exports/v2/overview.schema.json",
   "title": "TOKEN-FLOOR M3 export: overview",
   "type": "object",
   "required": [
     "schema_version",
+    "contract_version",
     "model_version",
     "dataset",
     "units",
@@ -15,7 +16,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1"
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
     },
     "model_version": {
       "type": "string"
@@ -38,7 +42,8 @@
         "OBSERVED",
         "ESTIMATED",
         "ASSUMED",
-        "MIXED"
+        "MIXED",
+        "CONDITIONAL"
       ]
     },
     "limitations": {
@@ -159,6 +164,10 @@
             "type": "integer",
             "minimum": 0
           },
+          "not_full_service_draws": {
+            "type": "integer",
+            "minimum": 0
+          },
           "unknown_service_draws": {
             "type": "integer",
             "minimum": 0
@@ -171,6 +180,7 @@
           "count",
           "full_service_draws",
           "metrics",
+          "not_full_service_draws",
           "scenario_id",
           "snapshot_month",
           "substitutability",

@@ -58,7 +58,13 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
     (life sweep in M2.3). See DECISIONS #17.
 11. **Feasibility is not monotone.** Report first-reached month with last infeasible month and spells; never
     "feasible from". Rental ignores `energy_shock`; Demand surge equals No events in consumer outputs; residual
-    capacity is assumed sold at sustainable cost.
+    capacity is assumed sold at sustainable cost. M3 (DECISIONS #33, #39-#40): fleets are right-sized, so resold
+    spare per subscriber is at most 0.75 × one node's capacity per subscriber (Owned and Rental); a resale discount
+    or at-market resale (inverse demand at the spare quantity) charges the shortfall to subscribers. The oversized
+    fleet is the sensitivity variant `fleet_not_right_sized` only.
+12. **M3 money is real 2026 EUR net of VAT** (euro-area HICP, ASSUMED 2%/yr). The default anchor is
+    `nominal_sticky`: the nominal €20 sticker stays fixed and erodes in real terms. €5/10/20/100 are real 2026 EUR.
+    Capital rates are real (Fisher). EUR/USD 0.9 is a real rate under relative PPP (DECISIONS #30-#31).
 
 ## 4. Status
 - **Done:** M0 → M1.2 → M2 engine → M2.1 consumer panel and feasibility (two QuantReviewer passes, PASS WITH FIXES applied).
@@ -73,12 +79,18 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 - **M2.3 completed:** [life sensitivity and historical validation](reports/M2_3_validation.md).
   Owned monthly fees required at the initial date span EUR 3.70–4.73. The frozen panel has 19 repeated
   USD prices, zero repeat EUR targets and zero eligible M2.2 cost or fee targets. Predictive verdict INCONCLUSIVE.
-- **M3 built 2026-12-04, awaiting review before M4:** [report](reports/M3_validation.md). Only owned
-  electricity is replayed (14 CPI-deflated EIA Oregon windows, exact enumeration); everything else is an ASSUMED,
-  unweighted scenario (Abundance / Balanced / Scarcity × mainstream / premium baskets). Spreads are tiny; scenario
-  choice dominates. No posted €5/€10 plan in any scenario; no case within 30% of cost. Exports `exports/v1`,
-  contract `QUANT_DATA_CONTRACT.md`. QuantReviewer: PASS WITH FIXES, applied (DECISIONS #20-#28).
-- **Next:** review of M3 → M4 public platform. Each milestone needs explicit authorization.
+- **M3 v2 closed 2026-12-04 (QuantReviewer second pass: PASS, minor text fixes R1-R4 applied):** [report](reports/M3_validation.md).
+  v1 review fixes plus the owner-approved v2 extension (DECISIONS #29-#38): real 2026 EUR with nominal-sticky
+  anchors, resale of spare capacity, overhead grid, `sticky` / `contestable_low_tier` / `proportional` regimes, real
+  capital rates, Oregon 2025 electricity anchor. Monte Carlo layer = exact replay of 14 electricity analogues; the
+  scenario ensemble exhaustively enumerates 96 ASSUMED settings × 14 analogues per case (shares of a declared grid,
+  never probabilities). Review fixes F1-F14 applied (DECISIONS #39-#43). Sticky pricing excludes posted €5 by
+  construction; an explicit contestable entrant, posted = (baskets × cost + overhead) × (1+m), posts €5 on owned
+  hardware from 2026-01 with overhead ≤ €2 and m ≤ 0.5 (a cost-plus rule: b·c + overhead ≤ €5/(1+m), not market evidence), on rented hardware from 2028-10 (Abundance) / 2031-03
+  (Balanced) at m 0.2 and €1 (rent held flat). Exports `exports/v2`, contract 2.0.0.
+- **Next (owner-approved roadmap toward Agent-Based Modeling):** M3.1 exact factorial variance decomposition, Sobol
+  frontier sweep, exact whole-node spare, engine manifest → M4a System Dynamics investment loop + threshold regimes →
+  M5 oligopoly pricing game (ABM), gated by pattern-oriented validation; probabilistic DBN rejected. M4 public platform. Each milestone needs explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
 
 ## 5. Map
@@ -94,7 +106,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 | M2.2 contract / simulator | src/token_floor/{events,simulator}.py; config/m2_2_events.json; scripts/run_m2_2.py |
 | Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
 | Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
-| M3 engine / exports | src/token_floor/m3.py; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v1 (QUANT_DATA_CONTRACT.md) |
+| M3 engine / exports | src/token_floor/m3.py; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v2 (QUANT_DATA_CONTRACT.md) |
 | Reports | reports/M*_*.md |
 
 ## 6. Agent workflow

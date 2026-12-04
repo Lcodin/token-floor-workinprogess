@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/ensemble_thresholds.schema.json",
+  "title": "TOKEN-FLOOR M3 export: ensemble_thresholds",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "ensemble_thresholds"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "setting_id": {
+            "type": "string"
+          },
+          "thresholds": {
+            "type": "object",
+            "required": [
+              "cost_feasible",
+              "commercial_feasible",
+              "commercial_feasible_nominal"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "5",
+                "10",
+                "20",
+                "100"
+              ],
+              "properties": {
+                "5": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    ]
+                  }
+                },
+                "10": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    ]
+                  }
+                },
+                "20": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    ]
+                  }
+                },
+                "100": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "spell_free": {
+            "type": "object",
+            "required": [
+              "cost_feasible",
+              "commercial_feasible",
+              "commercial_feasible_nominal"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "5",
+                "10",
+                "20",
+                "100"
+              ],
+              "properties": {
+                "5": {
+                  "type": "boolean"
+                },
+                "10": {
+                  "type": "boolean"
+                },
+                "20": {
+                  "type": "boolean"
+                },
+                "100": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "setting_id",
+          "spell_free",
+          "thresholds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

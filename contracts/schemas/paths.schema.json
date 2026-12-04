@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-floor/exports/v1/paths.schema.json",
+  "$id": "token-floor/exports/v2/paths.schema.json",
   "title": "TOKEN-FLOOR M3 export: paths",
   "type": "object",
   "required": [
     "schema_version",
+    "contract_version",
     "model_version",
     "dataset",
     "units",
@@ -15,7 +16,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1"
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
     },
     "model_version": {
       "type": "string"
@@ -38,7 +42,8 @@
         "OBSERVED",
         "ESTIMATED",
         "ASSUMED",
-        "MIXED"
+        "MIXED",
+        "CONDITIONAL"
       ]
     },
     "limitations": {
@@ -107,6 +112,24 @@
                     "null"
                   ]
                 },
+                "commercial_fee_nominal_eur": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "resale_shortfall_eur": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "subscriber_share_of_capacity": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
                 "capacity_baskets": {
                   "type": [
                     "number",
@@ -143,6 +166,9 @@
                     "null"
                   ]
                 },
+                "capacity_short": {
+                  "type": "boolean"
+                },
                 "fee_premium_fraction": {
                   "type": [
                     "number",
@@ -169,14 +195,18 @@
               },
               "required": [
                 "capacity_baskets",
+                "capacity_short",
                 "commercial_fee_eur",
+                "commercial_fee_nominal_eur",
                 "cost_proximity",
                 "equilibrium_usd_per_basket",
                 "fee_premium_fraction",
                 "full_service",
                 "jobs_served",
                 "requested_baskets",
+                "resale_shortfall_eur",
                 "sessions_served",
+                "subscriber_share_of_capacity",
                 "substitutability",
                 "sustainable_fee_eur",
                 "unit_cost_eur",

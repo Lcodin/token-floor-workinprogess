@@ -1,18 +1,19 @@
 {
-  "schema_version": "1",
-  "model_version": "3.0.0",
+  "schema_version": "2",
+  "contract_version": "2.0.0",
+  "model_version": "3.1.0",
   "dataset": "tiers",
   "units": {
-    "anchor": "net EUR/subscriber/30 days at the 2026 price level",
+    "anchor": "EUR/subscriber/30 days net of VAT, January 2026 sticker",
     "margin": "fraction",
     "human_sessions": "sessions/subscriber/30 days",
     "agent_jobs": "jobs/subscriber/30 days",
-    "overhead": "EUR/subscriber/30 days at the 2026 price level",
+    "overhead": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
     "subscribers": "people",
     "subscriber_elasticity": "dimensionless absolute elasticity",
-    "premium_eur": "net EUR/subscriber/30 days at the 2026 price level",
-    "wtp_ceiling": "net EUR/subscriber/30 days at the 2026 price level",
-    "subsidy_eur": "net EUR/subscriber/30 days at the 2026 price level"
+    "premium_eur": "posted price, real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "wtp_ceiling": "posted price, real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "subsidy_eur": "posted price, real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days"
   },
   "provenance": [
     "config/m3.json",
@@ -24,7 +25,7 @@
   ],
   "classification": "ASSUMED",
   "limitations": [
-    "Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights) under fixed scenario assumptions. They are not probabilities of future prices; scenario choice dominates. Values are at the 2026 price level: every input is held at its 2026 value. Years are December snapshots."
+    "Conditional on named ASSUMED scenario, tier and consumer settings. Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights). They carry no information about overall uncertainty and must not be shown as an uncertainty band; they are not probabilities. Money is real 2026 EUR net of VAT (HICP deflator) unless a field says nominal. Years are December snapshots."
   ],
   "rows":[
 {"id":"mainstream","tier_id":"mainstream","label":"Mainstream reference basket","anchor":20,"human_sessions":100,"agent_jobs":5,"subscribers":100000,"overhead":2,"margin":0.2,"wtp_ceiling":25,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0,"classification":"ASSUMED"},

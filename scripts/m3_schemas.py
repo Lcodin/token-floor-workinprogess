@@ -1,4 +1,4 @@
-"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v1. Standard library only.
+"""JSON Schemas (draft 2020-12) for the M3 static exports in exports/v2 (contract 2.0.0). Standard library only.
 
 Every dataset shares one envelope; each declares the required keys and types of its rows. Missing values are
 `null`, never zero, so most numeric fields admit null explicitly.
@@ -11,7 +11,16 @@ STR_N = {"type": ["string", "null"]}
 BOOL_N = {"type": ["boolean", "null"]}
 YEAR = {"type": "integer", "minimum": 2026, "maximum": 2036}
 MONTH_N = {"type": ["string", "null"], "pattern": r"^\d{4}-\d{2}$"}
-CLASS = {"enum": ["OBSERVED", "ESTIMATED", "ASSUMED", "MIXED"]}
+CLASS = {"enum": ["OBSERVED", "ESTIMATED", "ASSUMED", "MIXED", "CONDITIONAL"]}
+FEES = ["5", "10", "20", "100"]
+ARR11 = {"type": "array", "items": NUM, "minItems": 11, "maxItems": 11}
+ARR132 = {"type": "array", "items": NUM, "minItems": 132, "maxItems": 132}
+MIN_MAX = {"type": "object", "required": ["min", "max"], "properties": {"min": NUM, "max": NUM}, "additionalProperties": False}
+
+
+def FEE_MAP(value):
+    return {"type": "object", "required": FEES, "properties": {f: value for f in FEES}, "additionalProperties": False}
+
 BASIS = {"enum": ["Owned", "Rental"]}
 DIM = {"scenario_id": STR, "basis": BASIS, "tier_id": STR}
 STATS = {"type": "object", "required": ["n", "mean", "min", "p05", "p50", "p95", "max"],
@@ -19,6 +28,9 @@ STATS = {"type": "object", "required": ["n", "mean", "min", "p05", "p50", "p95",
                         "p95": NUM, "max": NUM},
          "additionalProperties": False}
 FEE_FLAGS = {"type": "object", "additionalProperties": BOOL_N}
+DATES = {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {
+    "type": "object", "required": ["first_reached", "last_infeasible"],
+    "properties": {"first_reached": MONTH_N, "last_infeasible": MONTH_N}, "additionalProperties": False}}}
 
 
 def obj(props, required=None, extra=True):
@@ -29,13 +41,14 @@ def obj(props, required=None, extra=True):
 def envelope(name, row):
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": f"token-floor/exports/v1/{name}.schema.json",
+        "$id": f"token-floor/exports/v2/{name}.schema.json",
         "title": f"TOKEN-FLOOR M3 export: {name}",
         "type": "object",
-        "required": ["schema_version", "model_version", "dataset", "units", "provenance", "classification",
-                     "limitations", "rows"],
+        "required": ["schema_version", "contract_version", "model_version", "dataset", "units", "provenance",
+                     "classification", "limitations", "rows"],
         "properties": {
-            "schema_version": {"const": "1"},
+            "schema_version": {"const": "2"},
+            "contract_version": {"const": "2.0.0"},
             "model_version": STR,
             "dataset": {"const": name},
             "units": {"type": "object"},
@@ -49,8 +62,11 @@ def envelope(name, row):
 
 
 ANNUAL = obj({"year": YEAR, "unit_cost_eur": NUM, "sustainable_fee_eur": NUM, "commercial_fee_eur": NUM,
+              "commercial_fee_nominal_eur": NUM, "resale_shortfall_eur": NUM,
+              "subscriber_share_of_capacity": NUM,
               "capacity_baskets": NUM, "requested_baskets": NUM, "sessions_served": NUM, "jobs_served": NUM,
-              "equilibrium_usd_per_basket": NUM, "full_service": BOOL_N, "fee_premium_fraction": NUM,
+              "equilibrium_usd_per_basket": NUM, "full_service": BOOL_N, "capacity_short": {"type": "boolean"},
+              "fee_premium_fraction": NUM,
               "cost_proximity": {"type": "object", "required": ["10", "20", "30"], "additionalProperties": BOOL_N},
               "substitutability": {"type": "null"}}, extra=False)
 SUMMARY_ROW = obj({**DIM, "year": YEAR, "snapshot_month": {"type": "string", "pattern": r"^\d{4}-12$"},
@@ -61,6 +77,7 @@ SUMMARY_ROW = obj({**DIM, "year": YEAR, "snapshot_month": {"type": "string", "pa
                    "substitutability": {"type": "null"},
                    "metrics": {"type": "object", "additionalProperties": STATS},
                    "full_service_draws": {"type": "integer", "minimum": 0},
+                   "not_full_service_draws": {"type": "integer", "minimum": 0},
                    "unknown_service_draws": {"type": "integer", "minimum": 0}})
 IMPACT = obj({"baseline": NUM, "adjusted": NUM, "absolute_delta": NUM, "percent_delta": NUM,
               "n_pairs": {"type": "integer", "minimum": 0}, "n_percent": {"type": "integer", "minimum": 0}})
@@ -90,13 +107,13 @@ ROWS = {
     "paths": obj({**DIM, "path_index": {"type": "integer", "minimum": 0}, "window_id": {"type": ["integer", "null"]},
                   "draws": {"type": "integer", "minimum": 1},
                   "annual": {"type": "array", "items": ANNUAL, "minItems": 11, "maxItems": 11}}),
-    "distributions": obj({**DIM, "year": YEAR, "metric": {"enum": ["unit_cost_eur", "sustainable_fee_eur",
-                                                                    "commercial_fee_eur"]},
+    "analogue_support": obj({**DIM, "year": YEAR, "metric": {"enum": ["unit_cost_eur", "sustainable_fee_eur",
+                                                                       "commercial_fee_eur", "commercial_fee_nominal_eur"]},
                           "count": {"type": "integer", "minimum": 1},
                           "support": {"type": "array", "items": obj({"value": {"type": "number"},
                                                                      "draws": {"type": "integer", "minimum": 1}},
                                                                     extra=False)}}),
-    "thresholds": obj({**DIM, "measure": {"enum": ["cost_feasible", "commercial_feasible"]},
+    "thresholds": obj({**DIM, "measure": {"enum": ["cost_feasible", "commercial_feasible", "commercial_feasible_nominal"]},
                        "threshold_eur": {"type": "number"}, "count": {"type": "integer", "minimum": 1},
                        "histories": {"type": "array", "minItems": 1, "items": obj({
                            "first_reached": MONTH_N, "last_infeasible": MONTH_N,
@@ -111,10 +128,48 @@ ROWS = {
                            "subscriber_account": {"type": "object", "additionalProperties": NUM}}),
     "event_impacts": obj({**DIM, "event_id": STR, "year": YEAR,
                           "metrics": {"type": "object", "additionalProperties": IMPACT}}),
-    "sensitivity": obj({**DIM, "year": YEAR, "parameter": STR, "assumed_value": {"type": "number"}, "control": STR,
+    "sensitivity": obj({**DIM, "year": YEAR, "parameter": STR, "assumed_value": {"type": ["number", "string"]},
+                        "control": STR,
                         "baseline": {"type": "object", "additionalProperties": NUM},
-                        "adjusted": {"type": "object", "additionalProperties": NUM}}),
-    "convergence": obj({**DIM, "year": YEAR, "metric": STR, "n": {"type": "integer", "minimum": 1}, "seed": INT,
+                        "adjusted": {"type": "object", "additionalProperties": NUM},
+                        "baseline_thresholds": DATES, "adjusted_thresholds": DATES}),
+    "break_even_overhead": obj({**DIM, "first_month": {"const": "2026-01"}, "months": {"const": 132},
+                                "count": {"type": "integer", "minimum": 1},
+                                "min_eur": FEE_MAP(ARR132), "max_eur": FEE_MAP(ARR132),
+                                "capacity_short_draws": {"type": "array", "items": {"type": "integer", "minimum": 0},
+                                                         "minItems": 132, "maxItems": 132}}, extra=False),
+    "ensemble_settings": obj({"setting_id": STR, **DIM, "pricing_id": STR,
+                              "pricing_regime": {"enum": ["sticky", "contestable_low_tier", "proportional"]},
+                              "anchor_indexation": {"enum": ["nominal_sticky", "real_constant", "step_reset", None]},
+                              "hicp": NUM, "hicp_for_nominal": {"type": "number"}, "contestable_markup": NUM,
+                              "resale_id": STR,
+                              "resale": {"enum": ["discount", "market"]}, "resale_discount": NUM,
+                              "overhead_multiplier": {"type": "number", "exclusiveMinimum": 0},
+                              "overhead_eur": {"type": "number", "minimum": 0}}, extra=False),
+    "ensemble_physical": obj({**DIM, "window_ids": {"type": "array", "items": {"type": ["integer", "null"]},
+                                                     "minItems": 1},
+                              "requested_baskets": {"type": "number"}, "unit_cost_eur": ARR11,
+                              "capacity_baskets": ARR11}, extra=False),
+    "ensemble_paths": obj({"setting_id": STR,
+                           "window_ids": {"type": "array", "minItems": 1, "items": {
+                               "type": "array", "items": {"type": ["integer", "null"]}, "minItems": 1}},
+                           "sustainable_fee_eur": {"type": "array", "items": ARR11, "minItems": 1},
+                           "commercial_fee_eur": {"type": "array", "items": ARR11, "minItems": 1}}, extra=False),
+    "ensemble_thresholds": obj({"setting_id": STR, "thresholds": {
+        "type": "object", "required": ["cost_feasible", "commercial_feasible", "commercial_feasible_nominal"],
+        "additionalProperties": FEE_MAP({"type": "array", "minItems": 1, "items": {
+            "type": "array", "minItems": 3, "maxItems": 3,
+            "prefixItems": [MONTH_N, MONTH_N, {"type": "integer", "minimum": 1}]}})},
+        "spell_free": {"type": "object", "required": ["cost_feasible", "commercial_feasible", "commercial_feasible_nominal"],
+                       "additionalProperties": FEE_MAP({"type": "boolean"})}}, extra=False),
+    "ensemble_summary": obj({**DIM, "year": YEAR, "snapshot_month": {"type": "string", "pattern": r"^\d{4}-12$"},
+                             "grid_points": {"type": "integer", "minimum": 1},
+                             "share_cost_feasible": FEE_MAP(NUM), "share_commercial_feasible": FEE_MAP(NUM),
+                             "share_commercial_feasible_nominal": FEE_MAP(NUM),
+                             "by_pricing_regime": {"type": "object"},
+                             "sustainable_fee_eur": {"type": "object", "additionalProperties": NUM},
+                             "commercial_fee_eur": {"type": "object", "additionalProperties": NUM}}, extra=False),
+    "sampler_check": obj({**DIM, "year": YEAR, "metric": STR, "n": {"type": "integer", "minimum": 1}, "seed": INT,
                         "estimate": NUM, "exact_finite_mean": NUM, "library_size": {"type": "integer", "minimum": 1},
                         "absolute_error": NUM}),
     "geographic_nodes": obj({"id": STR, "label": STR, "country": STR_N, "region": STR_N,
@@ -158,7 +213,11 @@ ROWS = {
                      "datasets": {"type": "array", "items": STR},
                      "historical_predictive_validation": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]},
                      "sources_of_uncertainty": {"type": "array", "items": STR},
-                     "unweighted_scenarios": {"const": True}}),
+                     "unweighted_scenarios": {"const": True}, "contract_version": {"const": "2.0.0"},
+                     "price_level": STR, "default_setting": {"type": "object"},
+                     "ensemble": {"type": "object", "required": ["enumeration", "sampling", "settings_per_case",
+                                                                 "analogues", "grid_points_total", "share_semantics"],
+                                  "properties": {"enumeration": {"const": "exhaustive"}, "sampling": {"type": "null"}}}}),
 }
 
 

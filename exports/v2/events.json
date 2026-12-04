@@ -1,12 +1,13 @@
 {
-  "schema_version": "1",
-  "model_version": "3.0.0",
+  "schema_version": "2",
+  "contract_version": "2.0.0",
+  "model_version": "3.1.0",
   "dataset": "events",
   "units": {
     "start_month": "months after January 2026",
     "duration_months": "months; null denotes open-ended hold",
     "persistence": "fraction of peak after recovery",
-    "severity": "per channel (config/m2_parameters.json); pipeline_nodes_added in nodes"
+    "severity": "per channel (config/m2_parameters.json); pipeline_nodes_added in nodes; capital_rate_added in real fraction/yr"
   },
   "provenance": [
     "config/m3.json",
@@ -18,7 +19,7 @@
   ],
   "classification": "ASSUMED",
   "limitations": [
-    "Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights) under fixed scenario assumptions. They are not probabilities of future prices; scenario choice dominates. Values are at the 2026 price level: every input is held at its 2026 value. Years are December snapshots."
+    "Conditional on named ASSUMED scenario, tier and consumer settings. Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights). They carry no information about overall uncertainty and must not be shown as an uncertainty band; they are not probabilities. Money is real 2026 EUR net of VAT (HICP deflator) unless a field says nominal. Years are December snapshots."
   ],
   "rows":[
 {"id":"price_war","label":"Competitive subscription price war","start_month":24,"ramp_months":3,"duration_months":12,"recovery_months":6,"persistence":0,"severity":{"fee_markdown":0.25},"mechanism":["Competitive pressure","Unfunded subscription markdown","Posted fee","Budget-supported usage"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["price_war.stage.0","price_war.stage.1","price_war.stage.2","price_war.stage.3"],"edge_ids":["price_war:price_war.stage.0>price_war.stage.1","price_war:price_war.stage.1>price_war.stage.2","price_war:price_war.stage.2>price_war.stage.3"]},
@@ -29,6 +30,6 @@
 {"id":"deployment","label":"Accelerated infrastructure deployment","start_month":12,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"pipeline_nodes_added":4},"mechanism":["Accelerated deployment","Additional complete pipeline nodes","Available capacity","Allocation and conditional fee"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["deployment.stage.0","deployment.stage.1","deployment.stage.2","deployment.stage.3"],"edge_ids":["deployment:deployment.stage.0>deployment.stage.1","deployment:deployment.stage.1>deployment.stage.2","deployment:deployment.stage.2>deployment.stage.3"]},
 {"id":"efficiency","label":"Inference efficiency breakthrough","start_month":36,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"speed_gain":0.6},"mechanism":["Serving improvement","Throughput at fixed quality and tail limits","Cost and capacity","Conditional fee"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["efficiency.stage.0","efficiency.stage.1","efficiency.stage.2","efficiency.stage.3"],"edge_ids":["efficiency:efficiency.stage.0>efficiency.stage.1","efficiency:efficiency.stage.1>efficiency.stage.2","efficiency:efficiency.stage.2>efficiency.stage.3"]},
 {"id":"compute_demand","label":"Compute demand shock","start_month":18,"ramp_months":6,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"demand_shock":1},"mechanism":["External compute demand","Structural demand at anchor","Theoretical market price","Consumer allocation held fixed"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["compute_demand.stage.0","compute_demand.stage.1","compute_demand.stage.2","compute_demand.stage.3"],"edge_ids":["compute_demand:compute_demand.stage.0>compute_demand.stage.1","compute_demand:compute_demand.stage.1>compute_demand.stage.2","compute_demand:compute_demand.stage.2>compute_demand.stage.3"]},
-{"id":"financing","label":"Credit tightening delays commissioning","start_month":24,"ramp_months":3,"duration_months":18,"recovery_months":12,"persistence":0,"severity":{"grid_delay":30},"mechanism":["Financing constraint","Assumed commissioning delay","Available capacity","Allocation and conditional fee"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["financing.stage.0","financing.stage.1","financing.stage.2","financing.stage.3"],"edge_ids":["financing:financing.stage.0>financing.stage.1","financing:financing.stage.1>financing.stage.2","financing:financing.stage.2>financing.stage.3"]}
+{"id":"financing","label":"Credit tightening delays commissioning","start_month":24,"ramp_months":3,"duration_months":18,"recovery_months":12,"persistence":0,"severity":{"grid_delay":30,"capital_rate_added":0.03},"mechanism":["Financing constraint","Assumed commissioning delay and +3 pp real cost of capital on the whole owned fleet (upper bound, no vintages)","Available capacity and owned amortization","Allocation and conditional fee"],"classification":"ASSUMED","geographic_node_ids":[],"stage_node_ids":["financing.stage.0","financing.stage.1","financing.stage.2","financing.stage.3"],"edge_ids":["financing:financing.stage.0>financing.stage.1","financing:financing.stage.1>financing.stage.2","financing:financing.stage.2>financing.stage.3"]}
   ]
 }

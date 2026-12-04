@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-floor/exports/v1/sensitivity.schema.json",
+  "$id": "token-floor/exports/v2/sensitivity.schema.json",
   "title": "TOKEN-FLOOR M3 export: sensitivity",
   "type": "object",
   "required": [
     "schema_version",
+    "contract_version",
     "model_version",
     "dataset",
     "units",
@@ -15,7 +16,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1"
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
     },
     "model_version": {
       "type": "string"
@@ -38,7 +42,8 @@
         "OBSERVED",
         "ESTIMATED",
         "ASSUMED",
-        "MIXED"
+        "MIXED",
+        "CONDITIONAL"
       ]
     },
     "limitations": {
@@ -74,7 +79,10 @@
             "type": "string"
           },
           "assumed_value": {
-            "type": "number"
+            "type": [
+              "number",
+              "string"
+            ]
           },
           "control": {
             "type": "string"
@@ -96,12 +104,74 @@
                 "null"
               ]
             }
+          },
+          "baseline_thresholds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "first_reached",
+                  "last_infeasible"
+                ],
+                "properties": {
+                  "first_reached": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}-\\d{2}$"
+                  },
+                  "last_infeasible": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}-\\d{2}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "adjusted_thresholds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "first_reached",
+                  "last_infeasible"
+                ],
+                "properties": {
+                  "first_reached": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}-\\d{2}$"
+                  },
+                  "last_infeasible": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}-\\d{2}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
           }
         },
         "required": [
           "adjusted",
+          "adjusted_thresholds",
           "assumed_value",
           "baseline",
+          "baseline_thresholds",
           "basis",
           "control",
           "parameter",

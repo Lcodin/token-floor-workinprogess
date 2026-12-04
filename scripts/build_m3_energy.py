@@ -63,10 +63,12 @@ def build():
         "coverage": [years[0], years[-1]], "source": "data/raw/m3/manifest.json",
         "method": ("Each contiguous 11-year window with complete EIA and CPI-U years once, ascending by start year. "
                    "The engine replays a window as its real relative path, (price/CPI)(year k) / (price/CPI)(first "
-                   "year), multiplying config/m2.json energy_usd_kwh. Windows are enumerated exactly or drawn whole "
+                   "year), multiplying the scenario's energy_usd_kwh anchor (config/m3.json). Windows are enumerated exactly or drawn whole "
                    "with replacement."),
         "limitations": ("Overlapping historical retail-sector averages. Equal window weights have no predictive "
-                        "calibration. The 2015 start is excluded because the 2025 CPI-U annual average is missing."),
+                        "calibration. The 2015 start is excluded: the frozen FRED CPIAUCNS annual file leaves 2025 blank "
+                        "because October 2025 was never published. BLS computes its official 2025 annual average from "
+                        "the 11 published months; that value has not been frozen here from a primary source."),
         "windows": windows,
     }
 

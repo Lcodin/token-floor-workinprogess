@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/ensemble_settings.schema.json",
+  "title": "TOKEN-FLOOR M3 export: ensemble_settings",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "ensemble_settings"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "setting_id": {
+            "type": "string"
+          },
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "pricing_id": {
+            "type": "string"
+          },
+          "pricing_regime": {
+            "enum": [
+              "sticky",
+              "contestable_low_tier",
+              "proportional"
+            ]
+          },
+          "anchor_indexation": {
+            "enum": [
+              "nominal_sticky",
+              "real_constant",
+              "step_reset",
+              null
+            ]
+          },
+          "hicp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "hicp_for_nominal": {
+            "type": "number"
+          },
+          "contestable_markup": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "resale_id": {
+            "type": "string"
+          },
+          "resale": {
+            "enum": [
+              "discount",
+              "market"
+            ]
+          },
+          "resale_discount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overhead_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "overhead_eur": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "anchor_indexation",
+          "basis",
+          "contestable_markup",
+          "hicp",
+          "hicp_for_nominal",
+          "overhead_eur",
+          "overhead_multiplier",
+          "pricing_id",
+          "pricing_regime",
+          "resale",
+          "resale_discount",
+          "resale_id",
+          "scenario_id",
+          "setting_id",
+          "tier_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

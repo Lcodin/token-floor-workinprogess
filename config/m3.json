@@ -1,13 +1,15 @@
 {
-  "model_version": "3.0.0",
+  "model_version": "3.1.0",
   "classification": "ASSUMED",
   "as_of": "2026-12-04",
-  "source": "DECISIONS.md (M3), config/m2.json, config/m2_2_events.json",
-  "units": "Net nominal EUR per subscriber per 30 days. Basket is one million generated tokens with the profile's matched input burden.",
+  "source": "DECISIONS.md (M3 #20-#43), config/m2.json, config/m2_2_events.json",
+  "structural_defaults": {"energy_usd_kwh": 0.082},
+  "defaults": {"anchor_indexation":"nominal_sticky","hicp":0.02,"step_reset_threshold":0.15,"pricing_regime":"sticky","contestable_markup":0.2,"proportional_rho":1.0,"resale":"discount","resale_discount":0.0,"fleet_sizing":"right_sized","entrant_overhead":null,"model_rd_eur":null,"anchor_tax_basis":"net_of_vat","vat_rate":0.21},
+  "units": "Real EUR at 2026 prices (euro-area HICP deflator, January 2026 = 1), net of VAT, per subscriber per 30 days. The EUR 5/10/20/100 thresholds are real 2026 EUR. Nominal posted prices are reported separately. Basket is one million generated tokens with the profile's matched input burden.",
   "scenarios": {
-    "abundance": {"label":"Infrastructure Abundance","annual_speed_gain":0.30,"pass_through":1.0,"scarcity_surcharge":0,"events":["deployment"]},
-    "balanced": {"label":"Balanced Growth","annual_speed_gain":0.15,"pass_through":0.5,"scarcity_surcharge":0,"events":[]},
-    "scarcity": {"label":"Infrastructure Scarcity","annual_speed_gain":0.0,"pass_through":0.0,"scarcity_surcharge":2,"events":["export_restrictions","construction_restrictions"]}
+    "abundance": {"label":"Infrastructure Abundance","annual_speed_gain":0.30,"pass_through":1.0,"scarcity_surcharge":0,"events":["deployment"],"structural":{"capital_rate":0.04}},
+    "balanced": {"label":"Balanced Growth","annual_speed_gain":0.15,"pass_through":0.5,"scarcity_surcharge":0,"events":[],"structural":{"capital_rate":0.06}},
+    "scarcity": {"label":"Infrastructure Scarcity","annual_speed_gain":0.0,"pass_through":0.0,"scarcity_surcharge":2,"events":["export_restrictions","construction_restrictions"],"structural":{"capital_rate":0.11}}
   },
   "tiers": {
     "mainstream": {"label":"Mainstream reference basket","anchor":20,"human_sessions":100,"agent_jobs":5,"subscribers":100000,"overhead":2,"margin":0.2,"wtp_ceiling":25,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0},
@@ -22,6 +24,27 @@
     "deployment": {"label":"Accelerated infrastructure deployment","start_month":12,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"pipeline_nodes_added":4},"mechanism":["Accelerated deployment","Additional complete pipeline nodes","Available capacity","Allocation and conditional fee"]},
     "efficiency": {"label":"Inference efficiency breakthrough","start_month":36,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"speed_gain":0.6},"mechanism":["Serving improvement","Throughput at fixed quality and tail limits","Cost and capacity","Conditional fee"]},
     "compute_demand": {"label":"Compute demand shock","start_month":18,"ramp_months":6,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"demand_shock":1},"mechanism":["External compute demand","Structural demand at anchor","Theoretical market price","Consumer allocation held fixed"]},
-    "financing": {"label":"Credit tightening delays commissioning","start_month":24,"ramp_months":3,"duration_months":18,"recovery_months":12,"persistence":0,"severity":{"grid_delay":30},"mechanism":["Financing constraint","Assumed commissioning delay","Available capacity","Allocation and conditional fee"]}
+    "financing": {"label":"Credit tightening delays commissioning","start_month":24,"ramp_months":3,"duration_months":18,"recovery_months":12,"persistence":0,"severity":{"grid_delay":30,"capital_rate_added":0.03},"mechanism":["Financing constraint","Assumed commissioning delay and +3 pp real cost of capital on the whole owned fleet (upper bound, no vintages)","Available capacity and owned amortization","Allocation and conditional fee"]}
+  },
+  "ensemble": {
+    "classification": "ASSUMED",
+    "design": "Full factorial, exhaustively enumerated (never sampled): pricing x resale x overhead_multiplier, crossed with every frozen electricity analogue, per scenario x basis x tier. Anchor indexation and HICP apply only to anchor-based (sticky) pricing; the contestable regime is cost-plus, so they are not crossed with it. Shares over this grid are design-dependent and are not probabilities.",
+    "pricing": [
+      {"id":"sticky_real","pricing_regime":"sticky","anchor_indexation":"real_constant","hicp":0.02},
+      {"id":"sticky_nominal_h2","pricing_regime":"sticky","anchor_indexation":"nominal_sticky","hicp":0.02},
+      {"id":"sticky_nominal_h3","pricing_regime":"sticky","anchor_indexation":"nominal_sticky","hicp":0.03},
+      {"id":"sticky_reset_h2","pricing_regime":"sticky","anchor_indexation":"step_reset","hicp":0.02},
+      {"id":"sticky_reset_h3","pricing_regime":"sticky","anchor_indexation":"step_reset","hicp":0.03},
+      {"id":"contestable_m20","pricing_regime":"contestable_low_tier","contestable_markup":0.2},
+      {"id":"contestable_m50","pricing_regime":"contestable_low_tier","contestable_markup":0.5},
+      {"id":"contestable_m100","pricing_regime":"contestable_low_tier","contestable_markup":1.0}
+    ],
+    "resale": [
+      {"id":"d0","resale":"discount","resale_discount":0.0},
+      {"id":"d10","resale":"discount","resale_discount":0.1},
+      {"id":"d50","resale":"discount","resale_discount":0.5},
+      {"id":"market","resale":"market"}
+    ],
+    "overhead_multiplier": [0.5, 1, 2]
   }
 }

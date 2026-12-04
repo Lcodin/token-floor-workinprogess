@@ -1,0 +1,29 @@
+{
+  "schema_version": "2",
+  "contract_version": "2.0.0",
+  "model_version": "3.1.0",
+  "dataset": "scenarios",
+  "units": {
+    "annual_speed_gain": "annual fraction",
+    "pass_through": "fraction",
+    "scarcity_surcharge": "posted price, real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "structural.capital_rate": "real fraction/yr"
+  },
+  "provenance": [
+    "config/m3.json",
+    "config/m2.json",
+    "config/m2_2_events.json",
+    "data/processed/m3/energy_windows.json",
+    "data/processed/m1_2/gpt_oss_tail.csv",
+    "data/processed/m1_1/reference_costs.csv"
+  ],
+  "classification": "ASSUMED",
+  "limitations": [
+    "Conditional on named ASSUMED scenario, tier and consumer settings. Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights). They carry no information about overall uncertainty and must not be shown as an uncertainty band; they are not probabilities. Money is real 2026 EUR net of VAT (HICP deflator) unless a field says nominal. Years are December snapshots."
+  ],
+  "rows":[
+{"id":"abundance","scenario_id":"abundance","label":"Infrastructure Abundance","annual_speed_gain":0.3,"pass_through":1.0,"scarcity_surcharge":0,"events":["deployment"],"structural":{"capital_rate":0.04},"classification":"ASSUMED"},
+{"id":"balanced","scenario_id":"balanced","label":"Balanced Growth","annual_speed_gain":0.15,"pass_through":0.5,"scarcity_surcharge":0,"events":[],"structural":{"capital_rate":0.06},"classification":"ASSUMED"},
+{"id":"scarcity","scenario_id":"scarcity","label":"Infrastructure Scarcity","annual_speed_gain":0.0,"pass_through":0.0,"scarcity_surcharge":2,"events":["export_restrictions","construction_restrictions"],"structural":{"capital_rate":0.11},"classification":"ASSUMED"}
+  ]
+}

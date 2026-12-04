@@ -134,3 +134,51 @@ Codex started M3 on branch `quant-m3-codex` (worktree `.worktrees/quant-m3-codex
 
 Regenerate: `python scripts/build_m3_energy.py && python scripts/build_m3_registry.py && python scripts/export_m3.py --schema-out contracts/schemas`.
 Next: owner review of M3 (AGENTS.md gate) → M4. The frontend (`frontend-claude`) can consume `exports/v1` via the mapping in QUANT_DATA_CONTRACT.md; not yet wired.
+
+## M3 v2 update (4 Dec 2026)
+
+The owner authorized the QuantReviewer second-review fixes (QR1-QR11) and the Economist v2 extension on 2026-12-04.
+QuantBuilder implemented both in the worktree `.worktrees/quant-m3-codex` (branch `quant-m3-codex`, base 776d3f2).
+**Not committed; awaiting QuantReviewer re-review.** M2 engine files are unchanged.
+
+| Item | Now |
+|---|---|
+| Price level | Real 2026 EUR net of VAT (HICP 2% ASSUMED, 3% stress); nominal posted price exported; thresholds real |
+| Anchor | `nominal_sticky` default; `real_constant`, `step_reset` (15%) options |
+| Pricing | `sticky` (v1 mechanism, floor identity published), `contestable_low_tier` (m 0.2/0.5/1.0), `proportional` (sensitivity only) |
+| Resale of spare capacity | discount d 0/0.1/0.5 or at the M2 clearing price; shortfall charged to subscribers |
+| Overhead | grid ×0.5/1/2 (mainstream €1/2/4); Netflix USD 2.24/member-month ESTIMATED; Stripe 1.5% + €0.25 OBSERVED; `model_rd_eur` null |
+| Capital and energy | real rates 4% / 6% / 11%; financing +3 pp (upper bound); electricity anchor 0.082 USD/kWh (Oregon 2025, OBSERVED) |
+| Ensemble | 96 ASSUMED settings × 14 analogues per case, exhaustively enumerated (16,128 paths); shares of a declared grid, not probabilities (DECISIONS #36) |
+| Exports | `exports/v2` (23 datasets, about 5.2 MB), contract 2.0.0; `exports/v1` removed from the tree (kept at 776d3f2) |
+| Docs | reports/M3_validation.md, QUANT_DATA_CONTRACT.md, DECISIONS #29-#38, DATA_GAPS, BRAIN §3-§4 |
+| Tests | `python -m unittest discover -s tests` → 112 tests, OK (1 pre-existing skip), about 170 s |
+
+Headline: under the sticky regime a posted €5 plan is excluded by construction (floor identity). Under a
+contestable low tier, a posted €5 mainstream plan exists on owned hardware from 2026-01 with overhead ≤ €2 and a 20%
+markup; on rented hardware not before 2030-01 (Abundance) or 2033-06 (Balanced), and never with a 50% resale
+discount or at-market resale. Regenerate: `python scripts/build_m3_energy.py && python scripts/build_m3_registry.py
+&& python scripts/export_m3.py --schema-out contracts/schemas`. Next: QuantReviewer re-review, commit by the main
+session, then the owner's M3 gate before M4.
+
+## M3 v2.1 review fixes (4 Dec 2026)
+
+QuantReviewer re-review: PASS WITH FIXES. F1-F14 applied in the same worktree, **not committed**, M2 engine untouched
+(DECISIONS #39-#43).
+
+| Fix | Now |
+|---|---|
+| F1/F5 right-sized fleet | Resold spare ≤ 0.75 × one node's capacity per subscriber (Owned and Rental); `fleet_not_right_sized` is a sensitivity variant only; no credit above 0.75 × capacity |
+| F2 market resale | d = max(0, 1 − min(c, P_inv(Q_spare))/c); right-sized d = 0 everywhere; not-right-sized Abundance Rental d > 0 from 2031-07, 0.230 in Dec 2036 |
+| F3 contestable entrant | posted = (baskets × c + entrant overhead) × (1+m), margin 0, no resale shortfall; resale-invariant; no cost proximity |
+| F4 | shortfall capped at avoidable cost c − marginal × FX |
+| F6-F12, F14 | energy label, Hyperion press lead, CoreWeave 10-K, "Enumerated analogue layer", `hicp_for_nominal`, shares by regime, `spell_free`, c_ref control note, metadata MIXED |
+| F13 | pinned values and dates (tests) |
+| Exports | `exports/v2` regenerated, 5,570,191 bytes; registry 170 parameters |
+| Tests | `python -m unittest discover -s tests` → 114 tests, OK (1 pre-existing skip) |
+
+Headline: posted = (baskets × cost + entrant overhead) × (1+m). A posted €5 mainstream plan exists on owned hardware
+from 2026-01 with entrant overhead ≤ €2 and m ≤ 0.5; on rented hardware from 2028-10 (Abundance) / 2031-03 (Balanced)
+at m 0.2 and €1 overhead, with the H100 rent held flat in real terms; never with €4 overhead or in Rental Scarcity.
+Default-setting sustainable fees, posted sticky prices and break-even overheads are unchanged. Next: QuantReviewer
+second re-review, commit by the main session, then the owner's M3 gate before M4.

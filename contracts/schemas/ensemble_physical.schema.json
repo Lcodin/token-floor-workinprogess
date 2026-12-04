@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "token-floor/exports/v1/convergence.schema.json",
-  "title": "TOKEN-FLOOR M3 export: convergence",
+  "$id": "token-floor/exports/v2/ensemble_physical.schema.json",
+  "title": "TOKEN-FLOOR M3 export: ensemble_physical",
   "type": "object",
   "required": [
     "schema_version",
+    "contract_version",
     "model_version",
     "dataset",
     "units",
@@ -15,13 +16,16 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1"
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
     },
     "model_version": {
       "type": "string"
     },
     "dataset": {
-      "const": "convergence"
+      "const": "ensemble_physical"
     },
     "units": {
       "type": "object"
@@ -38,7 +42,8 @@
         "OBSERVED",
         "ESTIMATED",
         "ASSUMED",
-        "MIXED"
+        "MIXED",
+        "CONDITIONAL"
       ]
     },
     "limitations": {
@@ -65,58 +70,52 @@
           "tier_id": {
             "type": "string"
           },
-          "year": {
-            "type": "integer",
-            "minimum": 2026,
-            "maximum": 2036
+          "window_ids": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "minItems": 1
           },
-          "metric": {
-            "type": "string"
+          "requested_baskets": {
+            "type": "number"
           },
-          "n": {
-            "type": "integer",
-            "minimum": 1
+          "unit_cost_eur": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "minItems": 11,
+            "maxItems": 11
           },
-          "seed": {
-            "type": "integer"
-          },
-          "estimate": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "exact_finite_mean": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "library_size": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "absolute_error": {
-            "type": [
-              "number",
-              "null"
-            ]
+          "capacity_baskets": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "minItems": 11,
+            "maxItems": 11
           }
         },
         "required": [
-          "absolute_error",
           "basis",
-          "estimate",
-          "exact_finite_mean",
-          "library_size",
-          "metric",
-          "n",
+          "capacity_baskets",
+          "requested_baskets",
           "scenario_id",
-          "seed",
           "tier_id",
-          "year"
+          "unit_cost_eur",
+          "window_ids"
         ],
-        "additionalProperties": true
+        "additionalProperties": false
       }
     }
   },

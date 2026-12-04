@@ -1,0 +1,45 @@
+{
+  "schema_version": "2",
+  "contract_version": "2.0.0",
+  "model_version": "3.1.0",
+  "dataset": "sampler_check",
+  "units": {
+    "unit_cost_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT per matched basket",
+    "sustainable_fee_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "commercial_fee_eur": "posted price, real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "commercial_fee_nominal_eur": "posted price, nominal EUR of that month, net of VAT, per subscriber/30 days",
+    "resale_shortfall_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days charged for spare capacity resold below cost",
+    "subscriber_share_of_capacity": "fraction of fleet capacity used by subscribers (requested / capacity)",
+    "inference_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "overhead_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days",
+    "capacity_baskets": "matched baskets/subscriber/30 days",
+    "requested_baskets": "matched baskets/subscriber/30 days",
+    "sessions_served": "human sessions/subscriber/30 days",
+    "jobs_served": "agent jobs/subscriber/30 days",
+    "equilibrium_usd_per_basket": "USD per matched basket at 2026 prices, theoretical M2 shadow price",
+    "break_even_overhead_eur": "real EUR at 2026 prices (euro-area HICP), net of VAT/subscriber/30 days: overhead at which the sustainable fee equals the fee",
+    "threshold_eur": "real 2026 EUR/subscriber/30 days (commercial_feasible_nominal: nominal EUR)"
+  },
+  "provenance": [
+    "config/m3.json",
+    "config/m2.json",
+    "config/m2_2_events.json",
+    "data/processed/m3/energy_windows.json",
+    "data/processed/m1_2/gpt_oss_tail.csv",
+    "data/processed/m1_1/reference_costs.csv"
+  ],
+  "classification": "CONDITIONAL",
+  "limitations": [
+    "Sampler sanity check: seeded with-replacement draws versus the exact library mean. Measures sampling error of the code path only; it is not validation evidence."
+  ],
+  "rows":[
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":1,"seed":20261204,"estimate":3.001672072168,"exact_finite_mean":3.001938583012241,"library_size":14,"absolute_error":0.000266510844241008},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":16,"seed":20261204,"estimate":3.002002727711906,"exact_finite_mean":3.001938583012241,"library_size":14,"absolute_error":6.414469966475878e-05},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":256,"seed":20261204,"estimate":3.001945653087114,"exact_finite_mean":3.001938583012241,"library_size":14,"absolute_error":7.070074872661536e-06},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":4096,"seed":20261204,"estimate":3.0019420709265625,"exact_finite_mean":3.001938583012241,"library_size":14,"absolute_error":3.487914321365082e-06},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":1,"seed":20261204,"estimate":8.75836036084,"exact_finite_mean":8.759692915061205,"library_size":14,"absolute_error":0.0013325542212054842},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":16,"seed":20261204,"estimate":8.76001363855953,"exact_finite_mean":8.759692915061205,"library_size":14,"absolute_error":0.00032072349832468205},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":256,"seed":20261204,"estimate":8.75972826543557,"exact_finite_mean":8.759692915061205,"library_size":14,"absolute_error":3.535037436463995e-05},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":4096,"seed":20261204,"estimate":8.759710354632814,"exact_finite_mean":8.759692915061205,"library_size":14,"absolute_error":1.7439571609045856e-05}
+  ]
+}

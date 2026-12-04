@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v2/break_even_overhead.schema.json",
+  "title": "TOKEN-FLOOR M3 export: break_even_overhead",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "break_even_overhead"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED",
+        "CONDITIONAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "first_month": {
+            "const": "2026-01"
+          },
+          "months": {
+            "const": 132
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "min_eur": {
+            "type": "object",
+            "required": [
+              "5",
+              "10",
+              "20",
+              "100"
+            ],
+            "properties": {
+              "5": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "10": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "20": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "100": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              }
+            },
+            "additionalProperties": false
+          },
+          "max_eur": {
+            "type": "object",
+            "required": [
+              "5",
+              "10",
+              "20",
+              "100"
+            ],
+            "properties": {
+              "5": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "10": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "20": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              },
+              "100": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "minItems": 132,
+                "maxItems": 132
+              }
+            },
+            "additionalProperties": false
+          },
+          "capacity_short_draws": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 132,
+            "maxItems": 132
+          }
+        },
+        "required": [
+          "basis",
+          "capacity_short_draws",
+          "count",
+          "first_month",
+          "max_eur",
+          "min_eur",
+          "months",
+          "scenario_id",
+          "tier_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
