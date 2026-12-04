@@ -25,6 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 CONTRACT = "2.0.0"
+CONTRACT_MAJOR = "2"  # additive minor versions (e.g. 2.1.0) are accepted; their extra datasets are ignored
 METRICS = {
     "sustainable": "sustainable_fee_eur",
     "commercial": "commercial_fee_eur",
@@ -42,8 +43,9 @@ MEASURES = ("cost_feasible", "commercial_feasible", "commercial_feasible_nominal
 def _read(folder: Path, name: str) -> dict:
     with (folder / f"{name}.json").open(encoding="utf-8") as fh:
         data = json.load(fh)
-    if data.get("contract_version", CONTRACT) != CONTRACT:
-        raise SystemExit(f"Aborting: {name}.json is contract {data.get('contract_version')}, bridge expects {CONTRACT}")
+    version = str(data.get("contract_version", CONTRACT))
+    if version.split(".")[0] != CONTRACT_MAJOR:
+        raise SystemExit(f"Aborting: {name}.json is contract {version}, bridge expects {CONTRACT_MAJOR}.x")
     return data
 
 
