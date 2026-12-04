@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/paths.schema.json",
+  "title": "TOKEN-FLOOR M3 export: paths",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "paths"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "path_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "window_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "draws": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "annual": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "minimum": 2026,
+                  "maximum": 2036
+                },
+                "unit_cost_eur": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sustainable_fee_eur": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "commercial_fee_eur": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "capacity_baskets": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "requested_baskets": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sessions_served": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "jobs_served": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "equilibrium_usd_per_basket": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "full_service": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "fee_premium_fraction": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "cost_proximity": {
+                  "type": "object",
+                  "required": [
+                    "10",
+                    "20",
+                    "30"
+                  ],
+                  "additionalProperties": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "substitutability": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "capacity_baskets",
+                "commercial_fee_eur",
+                "cost_proximity",
+                "equilibrium_usd_per_basket",
+                "fee_premium_fraction",
+                "full_service",
+                "jobs_served",
+                "requested_baskets",
+                "sessions_served",
+                "substitutability",
+                "sustainable_fee_eur",
+                "unit_cost_eur",
+                "year"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 11,
+            "maxItems": 11
+          }
+        },
+        "required": [
+          "annual",
+          "basis",
+          "draws",
+          "path_index",
+          "scenario_id",
+          "tier_id",
+          "window_id"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

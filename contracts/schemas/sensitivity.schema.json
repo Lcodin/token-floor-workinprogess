@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/sensitivity.schema.json",
+  "title": "TOKEN-FLOOR M3 export: sensitivity",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "sensitivity"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2026,
+            "maximum": 2036
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "assumed_value": {
+            "type": "number"
+          },
+          "control": {
+            "type": "string"
+          },
+          "baseline": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "adjusted": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "adjusted",
+          "assumed_value",
+          "baseline",
+          "basis",
+          "control",
+          "parameter",
+          "scenario_id",
+          "tier_id",
+          "year"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -73,8 +73,12 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 - **M2.3 completed:** [life sensitivity and historical validation](reports/M2_3_validation.md).
   Owned monthly fees required at the initial date span EUR 3.70–4.73. The frozen panel has 19 repeated
   USD prices, zero repeat EUR targets and zero eligible M2.2 cost or fee targets. Predictive verdict INCONCLUSIVE.
-- **Next:** M3 constrained Monte Carlo → M4 public platform. Each milestone needs
-  explicit authorization.
+- **M3 built 2026-12-04, awaiting review before M4:** [report](reports/M3_validation.md). Only owned
+  electricity is replayed (14 CPI-deflated EIA Oregon windows, exact enumeration); everything else is an ASSUMED,
+  unweighted scenario (Abundance / Balanced / Scarcity × mainstream / premium baskets). Spreads are tiny; scenario
+  choice dominates. No posted €5/€10 plan in any scenario; no case within 30% of cost. Exports `exports/v1`,
+  contract `QUANT_DATA_CONTRACT.md`. QuantReviewer: PASS WITH FIXES, applied (DECISIONS #20-#28).
+- **Next:** review of M3 → M4 public platform. Each milestone needs explicit authorization.
 - **Live status, latest tests and commits:** HANDOFF.md.
 
 ## 5. Map
@@ -90,6 +94,7 @@ unlimited)? Inference economics is an intermediate layer, not the goal.
 | M2.2 contract / simulator | src/token_floor/{events,simulator}.py; config/m2_2_events.json; scripts/run_m2_2.py |
 | Dashboard | `python -m streamlit run dashboard/app.py` (dark, English, backend results only) |
 | Tests | `python -m unittest discover -s tests` (unittest, not pytest) |
+| M3 engine / exports | src/token_floor/m3.py; config/m3*.json; `python scripts/export_m3.py --schema-out contracts/schemas` → exports/v1 (QUANT_DATA_CONTRACT.md) |
 | Reports | reports/M*_*.md |
 
 ## 6. Agent workflow

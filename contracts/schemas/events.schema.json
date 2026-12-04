@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/events.schema.json",
+  "title": "TOKEN-FLOOR M3 export: events",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "events"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "start_month": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ramp_months": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_months": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "recovery_months": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "persistence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "severity": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "mechanism": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "classification": {
+            "const": "ASSUMED"
+          },
+          "geographic_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stage_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "edge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "classification",
+          "duration_months",
+          "edge_ids",
+          "geographic_node_ids",
+          "id",
+          "label",
+          "mechanism",
+          "persistence",
+          "ramp_months",
+          "recovery_months",
+          "severity",
+          "stage_node_ids",
+          "start_month"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

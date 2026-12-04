@@ -1,0 +1,13 @@
+{
+  "provider": "U.S. Bureau of Labor Statistics via Federal Reserve Bank of St. Louis (FRED)",
+  "series_id": "CPIAUCNS",
+  "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2001-01-01&coed=2025-12-31&fq=Annual&fam=avg",
+  "retrieved_at": "2026-12-04T10:24:38Z",
+  "license": "BLS data are public domain; FRED attribution requested.",
+  "sha256": "6a1e511747cf2fd5eea401bf0ff54992dadb349094ce69fd7bb2ae9fe7ee457f",
+  "unit": "index 1982-84=100, annual average of monthly values, not seasonally adjusted",
+  "geography": "United States, all urban consumers (CPI-U)",
+  "coverage": "2001-2024 annual; 2025 blank in source because the October 2025 monthly value was not published",
+  "classification": "OBSERVED",
+  "use": "Deflator only: converts the EIA Oregon nominal electricity path into a real relative path."
+}

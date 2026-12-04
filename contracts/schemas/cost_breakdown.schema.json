@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/cost_breakdown.schema.json",
+  "title": "TOKEN-FLOOR M3 export: cost_breakdown",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "cost_breakdown"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2026,
+            "maximum": 2036
+          },
+          "components_eur_per_basket": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "subscriber_account": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "basis",
+          "components_eur_per_basket",
+          "scenario_id",
+          "subscriber_account",
+          "tier_id",
+          "year"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

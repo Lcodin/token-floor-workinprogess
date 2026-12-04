@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "model_version": "3.0.0",
+  "dataset": "convergence",
+  "units": {
+    "unit_cost_eur": "EUR per matched basket at the 2026 price level",
+    "sustainable_fee_eur": "net EUR/subscriber/30 days at the 2026 price level",
+    "commercial_fee_eur": "net EUR/subscriber/30 days at the 2026 price level",
+    "inference_eur": "EUR/subscriber/30 days at the 2026 price level",
+    "overhead_eur": "EUR/subscriber/30 days at the 2026 price level",
+    "capacity_baskets": "matched baskets/subscriber/30 days",
+    "requested_baskets": "matched baskets/subscriber/30 days",
+    "sessions_served": "human sessions/subscriber/30 days",
+    "jobs_served": "agent jobs/subscriber/30 days",
+    "equilibrium_usd_per_basket": "USD per matched basket at the 2026 price level, theoretical shadow price"
+  },
+  "provenance": [
+    "config/m3.json",
+    "config/m2.json",
+    "config/m2_2_events.json",
+    "data/processed/m3/energy_windows.json",
+    "data/processed/m1_2/gpt_oss_tail.csv",
+    "data/processed/m1_1/reference_costs.csv"
+  ],
+  "classification": "ESTIMATED",
+  "limitations": [
+    "Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights) under fixed scenario assumptions. They are not probabilities of future prices; scenario choice dominates. Values are at the 2026 price level: every input is held at its 2026 value. Years are December snapshots."
+  ],
+  "rows":[
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":1,"seed":20261204,"estimate":2.9731174782247094,"exact_finite_mean":2.9735074940943305,"library_size":14,"absolute_error":0.00039001586962106316},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":16,"seed":20261204,"estimate":2.9736013643865227,"exact_finite_mean":2.9735074940943305,"library_size":14,"absolute_error":9.387029219221077e-05},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":256,"seed":20261204,"estimate":2.9735178405453637,"exact_finite_mean":2.9735074940943305,"library_size":14,"absolute_error":1.0346451033260706e-05},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"mainstream","year":2036,"metric":"sustainable_fee_eur","n":4096,"seed":20261204,"estimate":2.9735125983591915,"exact_finite_mean":2.9735074940943305,"library_size":14,"absolute_error":5.1042648610000185e-06},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":1,"seed":20261204,"estimate":8.615587391123546,"exact_finite_mean":8.617537470471651,"library_size":14,"absolute_error":0.0019500793481057599},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":16,"seed":20261204,"estimate":8.618006821932614,"exact_finite_mean":8.617537470471651,"library_size":14,"absolute_error":0.0004693514609623861},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":256,"seed":20261204,"estimate":8.617589202726819,"exact_finite_mean":8.617537470471651,"library_size":14,"absolute_error":5.17322551676358e-05},
+{"scenario_id":"balanced","basis":"Owned","tier_id":"premium","year":2036,"metric":"sustainable_fee_eur","n":4096,"seed":20261204,"estimate":8.617562991795957,"exact_finite_mean":8.617537470471651,"library_size":14,"absolute_error":2.5521324305444182e-05}
+  ]
+}

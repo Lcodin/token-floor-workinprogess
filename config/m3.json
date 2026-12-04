@@ -1,0 +1,27 @@
+{
+  "model_version": "3.0.0",
+  "classification": "ASSUMED",
+  "as_of": "2026-12-04",
+  "source": "DECISIONS.md (M3), config/m2.json, config/m2_2_events.json",
+  "units": "Net nominal EUR per subscriber per 30 days. Basket is one million generated tokens with the profile's matched input burden.",
+  "scenarios": {
+    "abundance": {"label":"Infrastructure Abundance","annual_speed_gain":0.30,"pass_through":1.0,"scarcity_surcharge":0,"events":["deployment"]},
+    "balanced": {"label":"Balanced Growth","annual_speed_gain":0.15,"pass_through":0.5,"scarcity_surcharge":0,"events":[]},
+    "scarcity": {"label":"Infrastructure Scarcity","annual_speed_gain":0.0,"pass_through":0.0,"scarcity_surcharge":2,"events":["export_restrictions","construction_restrictions"]}
+  },
+  "tiers": {
+    "mainstream": {"label":"Mainstream reference basket","anchor":20,"human_sessions":100,"agent_jobs":5,"subscribers":100000,"overhead":2,"margin":0.2,"wtp_ceiling":25,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0},
+    "premium": {"label":"Premium usage basket","anchor":100,"human_sessions":200,"agent_jobs":40,"subscribers":20000,"overhead":5,"margin":0.2,"wtp_ceiling":125,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0}
+  },
+  "events": {
+    "price_war": {"label":"Competitive subscription price war","start_month":24,"ramp_months":3,"duration_months":12,"recovery_months":6,"persistence":0,"severity":{"fee_markdown":0.25},"mechanism":["Competitive pressure","Unfunded subscription markdown","Posted fee","Budget-supported usage"]},
+    "export_restrictions": {"label":"Semiconductor export restrictions","start_month":12,"ramp_months":6,"duration_months":36,"recovery_months":24,"persistence":0.5,"severity":{"export_loss":0.4},"mechanism":["Export restriction","Accessible nodes","Capacity","Allocation and conditional fee"]},
+    "gpu_tariff": {"label":"GPU import tariff","start_month":12,"ramp_months":3,"duration_months":24,"recovery_months":12,"persistence":0.25,"severity":{"gpu_tariff":0.25,"rental_pass":0.4},"mechanism":["Import duty","Owned acquisition or quoted rent","Inference expenditure","Conditional fee"]},
+    "electricity": {"label":"Electricity price shock","start_month":24,"ramp_months":3,"duration_months":12,"recovery_months":12,"persistence":0,"severity":{"energy_shock":1},"mechanism":["Power purchase price","Owned electricity expense","Inference expenditure","Conditional fee"]},
+    "construction_restrictions": {"label":"Data centre construction restrictions","start_month":6,"ramp_months":0,"duration_months":24,"recovery_months":0,"persistence":0,"severity":{"grid_delay":30},"mechanism":["Construction restriction","Pipeline commissioning delay","Available capacity","Allocation and conditional fee"]},
+    "deployment": {"label":"Accelerated infrastructure deployment","start_month":12,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"pipeline_nodes_added":4},"mechanism":["Accelerated deployment","Additional complete pipeline nodes","Available capacity","Allocation and conditional fee"]},
+    "efficiency": {"label":"Inference efficiency breakthrough","start_month":36,"ramp_months":12,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"speed_gain":0.6},"mechanism":["Serving improvement","Throughput at fixed quality and tail limits","Cost and capacity","Conditional fee"]},
+    "compute_demand": {"label":"Compute demand shock","start_month":18,"ramp_months":6,"duration_months":null,"recovery_months":0,"persistence":0,"severity":{"demand_shock":1},"mechanism":["External compute demand","Structural demand at anchor","Theoretical market price","Consumer allocation held fixed"]},
+    "financing": {"label":"Credit tightening delays commissioning","start_month":24,"ramp_months":3,"duration_months":18,"recovery_months":12,"persistence":0,"severity":{"grid_delay":30},"mechanism":["Financing constraint","Assumed commissioning delay","Available capacity","Allocation and conditional fee"]}
+  }
+}

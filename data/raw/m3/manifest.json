@@ -1,0 +1,17 @@
+﻿{
+  "provider": "U.S. Energy Information Administration",
+  "series_id": "eia_or_industrial_price",
+  "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=annual&data%5B0%5D=price&facets%5Bstateid%5D%5B%5D=OR&facets%5Bsectorid%5D%5B%5D=IND&end=2025&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=asc&length=500",
+  "retrieved_at": "2026-12-04T08:22:51Z",
+  "http_status": 200,
+  "license": "EIA-authored US government data, public domain; credit EIA.",
+  "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "sha256": "c8836829439dcf6bc89c7bcc4f02419954f5a14a6f708c46da30b0617445d235",
+  "unit": "nominal US cents/kWh",
+  "geography": "Oregon, United States",
+  "sector": "industrial",
+  "coverage": "2001–2025 annual",
+  "classification": "OBSERVED",
+  "source_description": "EIA electricity sales to ultimate customers; Forms EIA-826, EIA-861 and EIA-861M.",
+  "uncertainty": "Sector revenue per unit sold; aggregation, mix and later revisions affect comparability. No procurement invoice or forward distribution."
+}

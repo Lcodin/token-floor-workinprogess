@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "model_version": "3.0.0",
+  "dataset": "tiers",
+  "units": {
+    "anchor": "net EUR/subscriber/30 days at the 2026 price level",
+    "margin": "fraction",
+    "human_sessions": "sessions/subscriber/30 days",
+    "agent_jobs": "jobs/subscriber/30 days",
+    "overhead": "EUR/subscriber/30 days at the 2026 price level",
+    "subscribers": "people",
+    "subscriber_elasticity": "dimensionless absolute elasticity",
+    "premium_eur": "net EUR/subscriber/30 days at the 2026 price level",
+    "wtp_ceiling": "net EUR/subscriber/30 days at the 2026 price level",
+    "subsidy_eur": "net EUR/subscriber/30 days at the 2026 price level"
+  },
+  "provenance": [
+    "config/m3.json",
+    "config/m2.json",
+    "config/m2_2_events.json",
+    "data/processed/m3/energy_windows.json",
+    "data/processed/m1_2/gpt_oss_tail.csv",
+    "data/processed/m1_1/reference_costs.csv"
+  ],
+  "classification": "ASSUMED",
+  "limitations": [
+    "Spreads describe a finite library of 14 historical electricity analogues (CPI-deflated, equal ASSUMED weights) under fixed scenario assumptions. They are not probabilities of future prices; scenario choice dominates. Values are at the 2026 price level: every input is held at its 2026 value. Years are December snapshots."
+  ],
+  "rows":[
+{"id":"mainstream","tier_id":"mainstream","label":"Mainstream reference basket","anchor":20,"human_sessions":100,"agent_jobs":5,"subscribers":100000,"overhead":2,"margin":0.2,"wtp_ceiling":25,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0,"classification":"ASSUMED"},
+{"id":"premium","tier_id":"premium","label":"Premium usage basket","anchor":100,"human_sessions":200,"agent_jobs":40,"subscribers":20000,"overhead":5,"margin":0.2,"wtp_ceiling":125,"subsidy_eur":0,"subscriber_elasticity":0,"premium_eur":0,"classification":"ASSUMED"}
+  ]
+}

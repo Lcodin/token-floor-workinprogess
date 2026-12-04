@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/metadata.schema.json",
+  "title": "TOKEN-FLOOR M3 export: metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "metadata"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seed": {
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "exact",
+              "sampled"
+            ]
+          },
+          "deflator": {
+            "type": "string"
+          },
+          "simulation_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path_limit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sampling_frame": {
+            "type": "string"
+          },
+          "library_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "baseline_commit": {
+            "type": "string"
+          },
+          "scenario_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tier_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "input_sha256": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "configuration_name": {
+            "type": "string"
+          },
+          "annual_sampling": {
+            "type": "string"
+          },
+          "horizon": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "historical_predictive_validation": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE"
+            ]
+          },
+          "sources_of_uncertainty": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unweighted_scenarios": {
+            "const": true
+          }
+        },
+        "required": [
+          "annual_sampling",
+          "baseline_commit",
+          "configuration_name",
+          "datasets",
+          "deflator",
+          "historical_predictive_validation",
+          "horizon",
+          "input_sha256",
+          "library_size",
+          "mode",
+          "path_limit",
+          "sampling_frame",
+          "scenario_ids",
+          "seed",
+          "simulation_count",
+          "sources_of_uncertainty",
+          "tier_ids",
+          "unweighted_scenarios"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

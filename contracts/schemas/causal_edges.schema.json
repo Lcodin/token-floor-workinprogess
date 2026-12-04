@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/causal_edges.schema.json",
+  "title": "TOKEN-FLOOR M3 export: causal_edges",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "causal_edges"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "direction": {
+            "const": "origin_to_destination"
+          },
+          "mechanism": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "model_transmission",
+              "hypothetical_geographic_context"
+            ]
+          },
+          "estimated_magnitude": {
+            "type": "null"
+          },
+          "lag_months": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration_months": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "classification": {
+            "const": "ASSUMED"
+          },
+          "scenario_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "classification",
+          "destination",
+          "direction",
+          "duration_months",
+          "estimated_magnitude",
+          "event_id",
+          "evidence",
+          "id",
+          "lag_months",
+          "mechanism",
+          "origin",
+          "role",
+          "scenario_ids",
+          "uncertainty"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

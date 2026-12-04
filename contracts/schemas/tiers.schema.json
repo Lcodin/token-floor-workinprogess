@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/tiers.schema.json",
+  "title": "TOKEN-FLOOR M3 export: tiers",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "tiers"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "human_sessions": {
+            "type": "number",
+            "minimum": 0
+          },
+          "agent_jobs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "subscribers": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "overhead": {
+            "type": "number"
+          },
+          "margin": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "wtp_ceiling": {
+            "type": "number"
+          },
+          "subsidy_eur": {
+            "type": "number"
+          },
+          "subscriber_elasticity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "premium_eur": {
+            "type": "number"
+          },
+          "classification": {
+            "const": "ASSUMED"
+          }
+        },
+        "required": [
+          "agent_jobs",
+          "anchor",
+          "classification",
+          "human_sessions",
+          "id",
+          "label",
+          "margin",
+          "overhead",
+          "premium_eur",
+          "subscriber_elasticity",
+          "subscribers",
+          "subsidy_eur",
+          "tier_id",
+          "wtp_ceiling"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

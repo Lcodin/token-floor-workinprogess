@@ -117,3 +117,20 @@ costs and capacities, all 240 fee-threshold summaries, the 19 USD targets and te
 At EUR 5 the tightest Owned case allows EUR 2.2189 overhead per subscriber-month. Predictive
 validation remains INCONCLUSIVE. M3 requires authorization and a defensible source for any
 sampling distribution. Reproduction commands and the two output files are linked in the report.
+
+## M3 update (4 Dec 2026)
+
+Codex started M3 on branch `quant-m3-codex` (worktree `.worktrees/quant-m3-codex`) and ran out of quota. Claude Code completed it.
+
+| Deliverable | Codex left | Now |
+|---|---|---|
+| M3 engine (`src/token_floor/m3.py`) | Core paths, commercial mechanism, shocks, thresholds | Real (CPI-deflated) relative electricity replay from the engine baseline; frozen-source window verification; exact enumeration plus seeded sampler |
+| Evidence registry (`config/m3_evidence.json`) | 141 parameters | + CPI deflator; window library 2001-2014 |
+| Scenarios, tiers, shocks (`config/m3.json`) | Done | Unchanged |
+| Geography (`config/m3_geography.json`) | 3 sourced nodes | Taiwan link resolved; Oregon level labelled ASSUMED |
+| Exports `exports/v1` + `contracts/schemas` | Exporter only; schema module missing | 17 datasets, schemas, cost proximity, December snapshot labels |
+| QUANT_DATA_CONTRACT.md, reports/M3_validation.md, DECISIONS, DATA_GAPS, BRAIN | Missing | Done |
+| Tests | 13 written, 5 failing | 100 tests OK (1 pre-existing skip) |
+
+Regenerate: `python scripts/build_m3_energy.py && python scripts/build_m3_registry.py && python scripts/export_m3.py --schema-out contracts/schemas`.
+Next: owner review of M3 (AGENTS.md gate) → M4. The frontend (`frontend-claude`) can consume `exports/v1` via the mapping in QUANT_DATA_CONTRACT.md; not yet wired.

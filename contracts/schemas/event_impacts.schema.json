@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/event_impacts.schema.json",
+  "title": "TOKEN-FLOOR M3 export: event_impacts",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "event_impacts"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2026,
+            "maximum": 2036
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "baseline": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "adjusted": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "absolute_delta": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "percent_delta": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "n_pairs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "n_percent": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "absolute_delta",
+                "adjusted",
+                "baseline",
+                "n_pairs",
+                "n_percent",
+                "percent_delta"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "basis",
+          "event_id",
+          "metrics",
+          "scenario_id",
+          "tier_id",
+          "year"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

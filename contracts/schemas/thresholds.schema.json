@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-floor/exports/v1/thresholds.schema.json",
+  "title": "TOKEN-FLOOR M3 export: thresholds",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "dataset",
+    "units",
+    "provenance",
+    "classification",
+    "limitations",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "const": "thresholds"
+    },
+    "units": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "classification": {
+      "enum": [
+        "OBSERVED",
+        "ESTIMATED",
+        "ASSUMED",
+        "MIXED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string"
+          },
+          "basis": {
+            "enum": [
+              "Owned",
+              "Rental"
+            ]
+          },
+          "tier_id": {
+            "type": "string"
+          },
+          "measure": {
+            "enum": [
+              "cost_feasible",
+              "commercial_feasible"
+            ]
+          },
+          "threshold_eur": {
+            "type": "number"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "histories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "first_reached": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "last_infeasible": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "feasible_every_month_from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "unknown_months": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "infeasible_spells": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^\\d{4}-\\d{2}$"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "draws": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "draws",
+                "feasible_every_month_from",
+                "first_reached",
+                "infeasible_spells",
+                "last_infeasible",
+                "unknown_months"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "basis",
+          "count",
+          "histories",
+          "measure",
+          "scenario_id",
+          "threshold_eur",
+          "tier_id"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
