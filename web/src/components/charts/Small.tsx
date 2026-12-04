@@ -21,7 +21,7 @@ const stagger = (p: number, i: number, n: number, span = 0.55) => {
 /* ------------------------------------------------------------------------------------ Tornado */
 export interface TornadoRow {
   label: string;
-  low: number | null; // delta vs reference (e.g. months), null = not reached
+  low: number | null; // delta vs reference (e.g. months); null = no data, 0 = no shift (shown via note)
   high: number | null;
   lowLabel: string;
   highLabel: string;
@@ -31,12 +31,20 @@ export interface TornadoRow {
 export function Tornado({ rows, unit, replay, domain }: { rows: TornadoRow[]; unit: string; replay?: unknown; domain?: [number, number] }) {
   const { ref, p, width } = useChartClock(replay);
   const [hov, setHov] = useState<number | null>(null);
-  const L = 150;
-  const iw = Math.max(50, width - L - 24);
+  // Narrow screens stack each row: label line, full-width bar, then end labels (earlier left, later right).
+  const stacked = width > 0 && width < 560;
+  const L = stacked ? 0 : 150;
+  // Reserve gutters wide enough for the longest end label on each side, so labels are never clipped.
+  const CH = 6.3; // px per character at 10px tabular figures (conservative)
+  const gL = stacked ? 0 : Math.ceil(Math.max(0, ...rows.filter((r) => r.low !== null && r.low < 0).map((r) => r.lowLabel.length)) * CH) + 8;
+  const gR = stacked ? 0 : Math.ceil(Math.max(0, ...rows.map((r) => (r.high !== null && r.high > 0 ? r.highLabel.length : r.note && !r.low && !r.high ? r.note.length : 0))) * CH) + 8;
+  const iw = Math.max(50, width - L - 4);
   const ext = domain ?? [Math.min(-1, ...rows.flatMap((r) => [r.low ?? 0, r.high ?? 0])), Math.max(1, ...rows.flatMap((r) => [r.low ?? 0, r.high ?? 0]))];
   const m = Math.max(Math.abs(ext[0]), Math.abs(ext[1]));
-  const x = scaleLinear().domain([-m, m]).range([0, iw]);
-  const rh = 30;
+  const x = scaleLinear().domain([-m, m]).range([gL, Math.max(gL + 40, iw - gR)]);
+  const lh = stacked ? 20 : 0; // label line above the bar in stacked mode
+  const bh = stacked ? 20 : 30;
+  const rh = bh + lh + (stacked ? 16 : 0); // + end-label line below the bar in stacked mode
   return (
     <div ref={ref} className="w-full">
       {width > 0 && (
@@ -46,14 +54,22 @@ export function Tornado({ rows, unit, replay, domain }: { rows: TornadoRow[]; un
             {rows.map((r, i) => {
               const k = stagger(p, i, rows.length);
               const y = i * rh;
+              const by = y + lh;
               const bar = (v: number | null, color: string, lab: string) => {
-                if (v === null) return null;
+                if (v === null || v === 0) return null;
                 const x0 = x(0);
                 const x1 = x0 + (x(v) - x0) * k;
                 return (
                   <g>
-                    <rect x={Math.min(x0, x1)} y={y + 6} width={Math.abs(x1 - x0)} height={rh - 12} fill={color} fillOpacity={hov === i ? 0.95 : 0.7} rx={1} />
-                    <text x={v >= 0 ? x1 + 5 : x1 - 5} y={y + rh / 2} dy="0.32em" textAnchor={v >= 0 ? "start" : "end"} className="num fill-ink-2 text-[10px]" style={{ opacity: k }}>
+                    <rect x={Math.min(x0, x1)} y={by + (stacked ? 4 : 6)} width={Math.abs(x1 - x0)} height={bh - (stacked ? 8 : 12)} fill={color} fillOpacity={hov === i ? 0.95 : 0.7} rx={1} />
+                    <text
+                      x={stacked ? (v >= 0 ? iw : 1) : v >= 0 ? x1 + 5 : x1 - 5}
+                      y={stacked ? by + bh + 8 : by + bh / 2}
+                      dy="0.32em"
+                      textAnchor={stacked ? (v >= 0 ? "end" : "start") : v >= 0 ? "start" : "end"}
+                      className="num fill-ink-2 text-[10px]"
+                      style={{ opacity: k }}
+                    >
                       {lab}
                     </text>
                   </g>
@@ -62,13 +78,19 @@ export function Tornado({ rows, unit, replay, domain }: { rows: TornadoRow[]; un
               return (
                 <g key={r.label} onPointerEnter={() => setHov(i)} onPointerLeave={() => setHov(null)}>
                   <rect x={-L} y={y} width={L + iw} height={rh} fill={hov === i ? "rgba(62,230,255,0.04)" : "transparent"} />
-                  <text x={-10} y={y + rh / 2} dy="0.32em" textAnchor="end" className="fill-ink-2 text-[11px]">
-                    {r.label}
-                  </text>
+                  {stacked ? (
+                    <text x={0} y={y + 14} className="fill-ink-2 text-[11px]">
+                      {r.label}
+                    </text>
+                  ) : (
+                    <text x={-10} y={y + rh / 2} dy="0.32em" textAnchor="end" className="fill-ink-2 text-[11px]">
+                      {r.label}
+                    </text>
+                  )}
                   {bar(r.low, "#34e0a1", r.lowLabel)}
                   {bar(r.high, "#ffb547", r.highLabel)}
-                  {r.low === null && r.high === null && r.note && (
-                    <text x={x(0) + 6} y={y + rh / 2} dy="0.32em" className="num fill-mute text-[10px]">
+                  {!r.low && !r.high && r.note && (
+                    <text x={x(0) + 6} y={by + bh / 2} dy="0.32em" className="num fill-mute text-[10px]">
                       {r.note}
                     </text>
                   )}

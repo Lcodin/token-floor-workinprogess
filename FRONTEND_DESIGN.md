@@ -75,13 +75,21 @@ One word per concept, everywhere:
 | Cost basis | **Owned \| Rental** | Never "GPU rental", "Owned GPUs" or Rental first. Owned is emerald, Rental cyan. |
 | M3 scenario | **Abundance \| Balanced \| Scarcity** | Short ids; the full label appears in the explainer line. |
 | M3 usage basket | **Mainstream (N baskets) \| Premium (N baskets)** | N comes from `requested_baskets` in the data. |
-| Efficiency | **0%/yr \| 30%/yr** | |
+| Efficiency | **0%/yr \| 30%/yr** | Exactly this text everywhere (no "progress" suffix). Values are the engine's efficiency case ids. |
 
 Every radiogroup (`Segmented`) has a unique `aria-label` on its page, prefixed by its owner: "Lab cost basis",
 "M3 cost basis", "Sensitivity cost basis", "Map cost basis", "Economics cost basis", "Trajectories cost basis",
-"Commodity cost basis". The M3 basis adopts the lab basis on mount and whenever a lab preset is chosen.
+"Commodity cost basis"; efficiency toggles are "Trajectories efficiency", "Commodity efficiency",
+"Life-sweep efficiency" on `/` and "Lab efficiency" on `/lab`. The life-sweep toggle shares the Commodity section's
+state (one efficiency case per section; either toggle moves both). On `/lab` the lab cost basis drives the M3 and
+Sensitivity bases: they adopt it on mount, whenever it changes and whenever a preset is chosen; each can still be
+changed locally afterwards. A `Segmented` inside a flex column is wrapped in `self-start` so its track sizes to
+its content.
 Sensitivity parameter ids map to plain labels ("Efficiency progress / yr", "Commercial margin",
-"Overhead €/month", "FX (ASSUMED)", "Subscribers", "Cost of capital (Owned)", "Workload rebound").
+"Overhead €/month", "FX (ASSUMED)", "Subscribers", "Cost of capital (Owned)", "Workload rebound"). Tornado rows
+with no shift read "same month"; when the reference is Jan 2026 the panel notes "cannot be earlier than Jan 2026".
+Tornado end labels get reserved gutters (≥560 px) or a stacked label / bar / end-label layout (<560 px) and are
+never clipped. Small M3 spreads print "none" below 1e-6 and "< €0.0001" when positive but below 4 decimals.
 USD panels inside EUR sections carry a "USD · … · not converted" chip.
 
 ## 4. Motion system (`web/src/lib/motion.ts`)

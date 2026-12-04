@@ -79,7 +79,7 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <Segmented label="Commodity cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
-        <Segmented label="Baseline efficiency" value={eff} onChange={setEff} options={[{ value: EFF_ZERO, label: "0%/yr progress" }, { value: EFF_30, label: "30%/yr progress" }]} />
+        <Segmented label="Commodity efficiency" value={eff} onChange={setEff} options={[{ value: EFF_ZERO, label: "0%/yr" }, { value: EFF_30, label: "30%/yr" }]} />
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -140,7 +140,7 @@ function Body({ scen, life }: { scen: Scenarios; life: Life }) {
         </Panel>
       </div>
 
-      <LifePanel life={life} />
+      <LifePanel life={life} eff={eff} setEff={setEff} />
     </div>
   );
 }
@@ -281,8 +281,9 @@ function Curve({ scen, a, basis, eff }: { scen: Scenarios; a: Assumptions; basis
   );
 }
 
-function LifePanel({ life }: { life: Life }) {
-  const [eff, setEff] = useState(0);
+// The life-sweep efficiency follows the section toggle (shared state): one efficiency case per section.
+function LifePanel({ life, eff: effCase, setEff: setEffCase }: { life: Life; eff: string; setEff: (v: string) => void }) {
+  const eff = effCase === EFF_30 ? 0.3 : 0;
   const [sel, setSel] = useState<[number, number]>([4, 0]);
   const lives = [...new Set(life.rows.map((r) => r.life_years))].sort();
   const rates = [...new Set(life.rows.map((r) => r.capital_rate_per_year))].sort((x, y) => x - y);
@@ -303,7 +304,7 @@ function LifePanel({ life }: { life: Life }) {
     return `rgba(${c[0]},${c[1]},${c[2]},${v > 5 ? 0.95 : 0.75})`;
   };
   return (
-    <Panel ticks title="Owned hardware · accounting life × cost of capital (M2.3 sweep)" meta={<Segmented size="sm" label="Efficiency" value={String(eff)} onChange={(v) => setEff(Number(v))} options={[{ value: "0", label: "0%/yr" }, { value: "0.3", label: "30%/yr" }]} />}>
+    <Panel ticks title="Owned hardware · accounting life × cost of capital (M2.3 sweep)" meta={<Segmented size="sm" label="Life-sweep efficiency" value={effCase} onChange={setEffCase} options={[{ value: EFF_ZERO, label: "0%/yr" }, { value: EFF_30, label: "30%/yr" }]} />}>
       <div className="grid gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <div className="mb-2 flex items-center justify-between text-[11px] text-mute">

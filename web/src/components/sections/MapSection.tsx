@@ -263,7 +263,10 @@ function ScenarioPrice({
           )}
         </div>
         <div className="flex flex-col gap-4 border-t border-line p-4 lg:border-l lg:border-t-0">
-          <Segmented label="Map cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
+          {/* self-start: size the track to its content instead of stretching across the flex column */}
+          <div className="self-start">
+            <Segmented label="Map cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
+          </div>
           <div>
             <div className="eyebrow mb-1 text-[10px]!">Peak change in sustainable fee</div>
             {unchanged ? (

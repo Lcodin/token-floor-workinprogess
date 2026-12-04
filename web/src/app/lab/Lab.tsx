@@ -1,7 +1,7 @@
 "use client";
 
 import { FlaskConical } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Tornado, type TornadoRow } from "@/components/charts/Small";
 import { AnimatedNumber, Badge, Disclosure, EmptyState, Loading, Panel, ReplayButton, Segmented, Slider, Switch } from "@/components/ui";
 import { M3Explorer } from "@/components/m3/M3Explorer";
@@ -116,7 +116,7 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
             </div>
             <div className="space-y-2">
               <div className="eyebrow text-[9px]!">Technological efficiency</div>
-              <Segmented label="Efficiency" value={st.eff} onChange={(v) => set({ eff: v })} options={[{ value: EFF_ZERO, label: "0%/yr" }, { value: EFF_30, label: "30%/yr" }]} />
+              <Segmented label="Lab efficiency" value={st.eff} onChange={(v) => set({ eff: v })} options={[{ value: EFF_ZERO, label: "0%/yr" }, { value: EFF_30, label: "30%/yr" }]} />
             </div>
             <div className="space-y-2">
               <div className="eyebrow text-[9px]!">Competitive intensity → commercial regime</div>
@@ -222,7 +222,7 @@ function LabBody({ scen, sens, m3 }: { scen: Scenarios; sens: Sensitivity; m3: M
       </section>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <TornadoPanel sens={sens} />
+        <TornadoPanel sens={sens} labBasis={st.basis} syncKey={presetNonce} />
         <Panel ticks title="Three prices, kept apart">
           <div className="space-y-4 p-5 text-[13px] leading-relaxed text-ink-2">
             <Def c="#34e0a1" k="Inference cost" v="Load × engine cost per basket. What serving the subscriber's work costs the provider in compute." />
@@ -324,12 +324,15 @@ const PARAM_VALUE: Record<string, (v: number) => string> = {
   "capital_rate (Owned only)": (v) => `${Math.round(v * 100)}%`,
 };
 
-function TornadoPanel({ sens }: { sens: Sensitivity }) {
-  const [basis, setBasis] = useState<Basis>("Rental");
+/** Follows the lab cost basis (on change and on every preset); the local toggle can still override it afterwards. */
+function TornadoPanel({ sens, labBasis, syncKey }: { sens: Sensitivity; labBasis: Basis; syncKey: number }) {
+  const [basis, setBasis] = useState<Basis>(labBasis);
+  useEffect(() => setBasis(labBasis), [labBasis, syncKey]);
   const [fee, setFee] = useState(5);
   const rows = sens.rows.filter((r) => r.basis === basis && r.fee_eur === fee);
   const ref = rows.find((r) => r.parameter === "reference");
   const horizonEnd = "2037-01";
+  const scenStart = "2026-01";
   // Missing data stays missing: a null first-reached yields no bar. "not reached" is drawn to the end of the horizon.
   const delta = (fr: string | null): number | null => {
     if (!ref?.first_reached || fr === null) return null;
@@ -350,10 +353,13 @@ function TornadoPanel({ sens }: { sens: Sensitivity }) {
     const hi = rs.reduce((m, x) => (x.d > m.d ? x : m), rs[0]);
     const val = (x: typeof lo) => (x.r.value === null ? "—" : (PARAM_VALUE[p] ?? String)(x.r.value));
     const lab = (x: typeof lo) => `${val(x)} → ${x.r.first_reached?.startsWith("not") ? "never" : monthLabel(x.r.first_reached)}`;
-    return { label, low: lo.d < 0 ? lo.d : 0, high: hi.d > 0 ? hi.d : 0, lowLabel: lo.d < 0 ? lab(lo) : "", highLabel: hi.d > 0 ? lab(hi) : "" };
+    const same = lo.d >= 0 && hi.d <= 0;
+    return { label, low: lo.d < 0 ? lo.d : 0, high: hi.d > 0 ? hi.d : 0, lowLabel: lo.d < 0 ? lab(lo) : "", highLabel: hi.d > 0 ? lab(hi) : "", note: same ? "same month" : undefined };
   });
   const allZero = tRows.every((r) => !r.low && !r.high);
   const refFirst = ref?.first_reached ? (ref.first_reached.startsWith("not") ? "not by Dec 2036" : monthLabel(ref.first_reached)) : "—";
+  // The horizon starts in Jan 2026, so a reference already reached then cannot move earlier.
+  const atStart = ref?.first_reached === scenStart;
   const spellRows = rows.filter((r) => r.feasible_every_month_from && r.first_reached && !r.first_reached.startsWith("not") && r.feasible_every_month_from !== r.first_reached);
   return (
     <Panel ticks title={`Parameter sensitivity · €${fee} · ${basis} · No events`} meta={<Badge kind="CONDITIONAL" />}>
@@ -361,7 +367,10 @@ function TornadoPanel({ sens }: { sens: Sensitivity }) {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Segmented size="sm" label="Sensitivity cost basis" value={basis} onChange={setBasis} options={[{ value: "Owned", label: "Owned" }, { value: "Rental", label: "Rental" }]} />
           <Segmented size="sm" label="Sensitivity tier" value={String(fee)} onChange={(v) => setFee(Number(v))} options={[{ value: "5", label: "€5" }, { value: "10", label: "€10" }]} />
-          <span className="num text-[11px] text-mute">reference first reached: {refFirst}</span>
+          <span className="num text-[11px] text-mute">
+            reference first reached: {refFirst}
+            {atStart && " · cannot be earlier than Jan 2026"}
+          </span>
         </div>
         {allZero ? (
           <EmptyState title="No movement">

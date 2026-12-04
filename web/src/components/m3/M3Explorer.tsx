@@ -21,6 +21,8 @@ const METRIC: Record<Metric, { label: string; short: string; color: string; fmt:
 };
 /** Small differences need more decimals than levels: never print a real spread as €0.00. */
 function fine(metric: Metric, v: number): string {
+  if (Math.abs(v) < 1e-6) return "none";
+  if (Math.abs(v) < 0.00005) return metric === "capacity" ? "< 0.0001 bk" : "< €0.0001";
   const d = Math.abs(v) >= 0.1 ? 2 : Math.abs(v) >= 0.001 ? 3 : 4;
   return metric === "capacity" ? `${v.toFixed(Math.max(1, d))} bk` : `€${v.toFixed(d)}`;
 }
@@ -48,14 +50,14 @@ function monthFromIndex(i: number): string {
 
 const SCENARIO_SHORT: Record<string, string> = { abundance: "Abundance", balanced: "Balanced", scarcity: "Scarcity" };
 
-/** `basis` + `syncKey`: the lab's basis is adopted on mount and whenever a lab preset is chosen (syncKey changes). */
+/** `basis` + `syncKey`: the lab's basis is adopted on mount, whenever the lab basis changes and whenever a lab preset is
+ * chosen (syncKey changes). The local toggle can still override it afterwards. */
 export function M3Explorer({ m3, scenarioId, basis: labBasis, syncKey }: { m3: M3Paths; scenarioId?: string; basis?: Basis; syncKey?: number }) {
   const [scenario, setScenario] = useState(scenarioId ?? "balanced");
   const [basis, setBasis] = useState<Basis>(labBasis ?? "Owned");
   useEffect(() => {
     if (labBasis) setBasis(labBasis);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [syncKey]);
+  }, [labBasis, syncKey]);
   const [tier, setTier] = useState("mainstream");
   const [metric, setMetric] = useState<Metric>("sustainable");
   useEffect(() => {
@@ -450,7 +452,7 @@ function DeltaBars({ years, values, metric, replay, empty }: { years: number[]; 
   }
   return (
     <div ref={ref}>
-      <svg width="100%" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`Yearly change in ${metric}, from ${fmt(-maxAbs)} to ${fmt(maxAbs)}`}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`Yearly change in ${IMPACT_LABEL[metric]}, from ${fmt(-maxAbs)} to ${fmt(maxAbs)}`}>
         <line x1={G - 4} x2={W - 6} y1={mid} y2={mid} stroke="#26374f" />
         <line x1={G - 4} x2={G - 4} y1={8} y2={H - 8} stroke="#1c2a3f" />
         <text x={G - 8} y={8} dy="0.32em" textAnchor="end" className="num fill-current text-[10px] text-mute">
