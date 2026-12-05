@@ -21,7 +21,7 @@ export function Footer() {
             investment or purchasing advice.
           </p>
           <p className="mt-3 text-[12px] text-mute">
-            <a href="https://github.com/Lcodin/token-floor" className="hover:text-cyan">Source on GitHub</a>
+            <a href="https://github.com/Lcodin/token-floor-workinprogess" className="hover:text-cyan">Source on GitHub</a>
             {" · "}Code MIT · Data and reports CC BY 4.0
           </p>
         </div>
