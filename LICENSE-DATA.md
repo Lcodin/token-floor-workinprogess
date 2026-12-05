@@ -22,7 +22,7 @@ licensed separately under the MIT licence in `LICENSE`.
 
 ### Attribution
 
-Please credit: **"TOKEN-FLOOR (https://github.com/Lcodin/token-floor), commit <SHA>, licensed CC BY 4.0"**, and indicate if you made
+Please credit: **"TOKEN-FLOOR (https://github.com/Lcodin/token-floor-workinprogess), commit <SHA>, licensed CC BY 4.0"**, and indicate if you made
 changes. Outputs are conditional scenarios, not forecasts or probabilities. Please do not present them as forecasts or
 probabilities when you reuse them.
 

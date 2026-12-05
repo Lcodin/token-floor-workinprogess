@@ -7,7 +7,7 @@ fall through 2036, and when AI could become an affordable, Spotify-like mass-mar
 €5–10, €100-level capability at €20, or practically unlimited use. Inference economics (the cost of serving tokens on
 GPUs) is an intermediate layer, not the goal.
 
-**Website:** https://lcodin.github.io/token-floor/
+**Website:** https://lcodin.github.io/token-floor-workinprogess/
 
 **Branches:** `quant-m3-codex` (default) holds the engine, data, reports and the frozen M5 pre-registration; `frontend-claude` holds the public website in `web/`; `gh-pages` holds the built site.
 
@@ -136,7 +136,7 @@ and `web/scripts/export_frontend_data.py`. The data contracts are [QUANT_DATA_CO
 
 - **Code** (`src/`, `scripts/`, `tests/`, `dashboard/`, `web/` source and build scripts): [MIT](LICENSE).
 - **Derived data, exports and reports** (`data/processed/`, `exports/`, `web/public/data/`, `reports/`, and
-  `config/` scenario files): [CC BY 4.0](LICENSE-DATA.md). Please cite as "TOKEN-FLOOR, https://github.com/Lcodin/token-floor, commit <SHA>".
+  `config/` scenario files): [CC BY 4.0](LICENSE-DATA.md). Please cite as "TOKEN-FLOOR, https://github.com/Lcodin/token-floor-workinprogess, commit <SHA>".
 - **Third-party source data keeps its own terms.** SEC EDGAR filings and EIA and BLS series are US-government public
   domain. Provider prices and allowances are cited facts with short quotations and dated URLs. The LiteLLM price maps are
   MIT (`data/raw/LITELLM-LICENSE`), the world-atlas topology is ISC (`web/public/geo/LICENSE-world-atlas.txt`), and
